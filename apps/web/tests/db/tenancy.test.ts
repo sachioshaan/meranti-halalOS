@@ -233,6 +233,10 @@ const EXPECTED: Record<string, { roles: string[]; kind: string | null }> = {
   'product.manage': { roles: ['halal_executive', 'quality_assurance', 'rnd', 'organization_admin'], kind: null },
   'bom.edit': { roles: ['halal_executive', 'quality_assurance', 'rnd'], kind: null },
   'bom.approve': { roles: ['halal_executive'], kind: null },
+  'cert.manage': { roles: ['halal_executive', 'quality_assurance', 'procurement', 'organization_admin'], kind: null },
+  'application.edit': { roles: ['halal_executive', 'quality_assurance', 'rnd', 'food_premises_pic', 'oem_factory_qa', 'brand_owner_qa'], kind: null },
+  'application.file': { roles: ['halal_executive', 'restaurant_hq'], kind: null },
+  'task.manage': { roles: ['halal_executive', 'quality_assurance', 'procurement', 'rnd', 'organization_admin'], kind: null },
 };
 const ROLE_HOME: Record<string, string> = {
   organization_admin: ORG.buyerA, halal_executive: ORG.buyerA, quality_assurance: ORG.buyerA, procurement: ORG.buyerA,

@@ -27,3 +27,11 @@ export async function permissions(org: string, actions: string[]): Promise<Recor
   );
   return out;
 }
+
+export type Member = { user_id: string; display_name: string; role: string };
+export async function directory(org: string): Promise<Member[]> {
+  const supabase = await createClient();
+  if (!supabase) return [];
+  const { data } = await supabase.rpc('org_member_directory', { p_org: org });
+  return (data ?? []) as Member[];
+}

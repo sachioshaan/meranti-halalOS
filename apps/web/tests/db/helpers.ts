@@ -19,6 +19,7 @@ export const FAC = {
   buyerAPlant: '00000000-0000-4000-8000-00000000a101',
   buyerAOutlet: '00000000-0000-4000-8000-00000000a102',
   buyerBPlant: '00000000-0000-4000-8000-00000000b101',
+  premOutlet: '00000000-0000-4000-8000-00000000a901',
 } as const;
 
 export function uid(n: number) {

@@ -38,6 +38,8 @@ const PERSONAS = [
   ['maya', 'Maya Omar', 'OEM-A', 'oem_factory_qa'], ['bela', 'Bela Hassan', 'BRAND-A', 'brand_owner_qa'],
   ['sachio', 'Sachio Lim', 'PLATFORM', 'platform_operator'],
   ['admin.a', 'Buyer A Admin', 'BUY-A', 'organization_admin'],
+  // Kampung Kitchen (food premises): same people hold a second membership, so the organization switcher has two entries.
+  ['siti', 'Siti Aminah', 'PREM-A', 'food_premises_pic'], ['rahim', 'Rahim Idris', 'PREM-A', 'restaurant_hq'],
 ];
 
 const admin = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
