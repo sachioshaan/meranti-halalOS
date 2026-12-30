@@ -1,0 +1,41 @@
+# MERANTI Rebuild: Decisions Log
+
+Rule: every deviation from `MERANTI_Kiro_Cloud_Knowledgebase_and_Workplan` is recorded here. Status values: DECIDED (by a named person, for demo scope), OPEN (needs a human), BLOCKED.
+Names follow the people's own spelling: Chio (technical lead), Ryo (CEO), Aina (halal expert). Source documents spell Chio's name "Chino"; that spelling is kept only inside direct quotes.
+
+## Decided
+
+| ID | Decision | By / date | Scope and caveats |
+|---|---|---|---|
+| D-01 | **G7 interpreted: keep the UI and flows, rebuild the code (Option B).** Build a new typed app (TypeScript, Next.js on Vercel, Supabase) as vertical slices. The existing demo stays as specification, regression oracle and fallback until a slice reaches parity. | Chio, 30 Dec 2026 | Why: the current demo is one 838 KB `index.html` with 623 global functions, wrapper chains and browser-side authorization (see `ARCHITECTURE_CURRENT.md`). It cannot be hardened for production. Ryo has not yet confirmed this reading of "recreate" (work plan I5). |
+| D-02 | Stack: Supabase (Postgres, Auth, Storage) with Next.js on Vercel. Django/AWS (TSD OD-01, ADR-001, ADR-005) is not used for this demo. | Chio, 30 Dec 2026 | Demo scope only. Chio's written acknowledgement for any release beyond preview is still required (work plan S2, I4). Hosting (ADR-010), identity (ADR-007) and region (ADR-006) stay formally OPEN. |
+| D-03 | Environments: a dev-only Supabase project and a dev-only OpenAI key. Nothing from Production is reused. Preview and Development get dev credentials only. | Chio, 30 Dec 2026 | Matches TSD 14.1. |
+| D-04 | Priority: the web app first, the Chrome extension afterwards (Phase 4). | Chio, 30 Dec 2026 | |
+| D-05 | Floating demo panel: "Demo Only" and "Fill with Demo Data" move out of page content into one collapsible floating panel, shown only when `NEXT_PUBLIC_DEMO_MODE=true`. AI-generated, simulated and awaiting-review labels (AI5) stay inline. | Chio request, 30 Dec 2026 | Proposed design accepted implicitly; confirm when building. |
+| D-06 | Language review: no "machine-drafted, review pending" labels on BM and JP strings for now. The missing native review is listed under known issues (T5.5). | Chio, 30 Dec 2026 | |
+| D-07 | Repository layout: this repo (`sachioshaan/meranti-halalOS`) is the home of the rebuild. The imported demo source keeps its layout. `Docs/` was renamed `references/` to avoid a case collision with `docs/`. The zips move out of the repo later, at Chio's request. | Chio, 30 Dec 2026 | The zip carried no git history. Source commit `b3ebdcc` is taken from the Update Log and is unverified. |
+| D-08 | OCR direction: two adapters behind `DocumentProcessor`: OpenAI vision/PDF input (default) and browser-side `pdf.js` + `tesseract.js` (free fallback). Vendor choice is still decided by evaluation (T3.8). | Proposed, 30 Dec 2026 | Free-tier limits (Vercel Hobby, Supabase Free) to be re-checked against current docs before building. |
+
+## Open
+
+| ID | Item | Owner | Blocks |
+|---|---|---|---|
+| O-01 | G7 / I5: Ryo confirms "recreate" means keep UI and flows, rebuild the code | Ryo | Release beyond preview |
+| O-02 | S2 / I4: Chio's written acknowledgement of Supabase against the TSD's Django/AWS direction | Chio | Release beyond preview |
+| O-03 | X5 / I8: written permission or confirmed terms of use for automating the real JAKIM / MYeHALAL portal | Ryo, Aina | T4.11 (real portal) |
+| O-04 | I7: sanitised snapshots of the MYeHALAL application form | Aina | T4.4 (mock portal fidelity) |
+| O-05 | OCR vendor selection after the evaluation report (OD-05, OD-06) | Ryo, Chio, Aina | Any real-document processing |
+| O-06 | OD-11: PDPA and cross-border data position | Ryo, Chio | Any real customer data |
+| O-07 | OD-22 / OD-23: first target segment and scheme rollout order | Ryo | Scheme depth |
+| O-08 | I9 / I12: halal expert review of scheme rules, field mappings, full text of Circulars 3/2026 and 1/2026 | Aina | Any "validated" claim |
+| O-09 | I3: OpenAI project key with spend limit and data-controls statement (dev only) | Chio | T2.1 |
+| O-10 | I2: Supabase dev project, region (Singapore is tentative in ADR-006) | Chio | T0.4, Phase 1 |
+| O-11 | Branch protection on `main` of this repo; the plan tier may not allow it | Chio | T0.4 |
+| O-12 | Two-person release gate: production release needs both Ryo and Chio (TSD 14, ADR-012) | Ryo, Chio | Any merge to `main` of a release |
+
+## Working rules recorded from the source documents
+- No merge to `main` and no Production deployment without explicit approval for that release. An agent never approves or merges its own work.
+- Agents write SQL migrations. A human runs them against the dev project (TSD 14.2).
+- Synthetic data only until O-05 and O-06 are decided.
+- All halal rules stay `VALIDATION REQUIRED` until Aina signs off.
+- Implementation levels are reported per feature as L1 to L5. This work targets L4 for database and AI and never claims L5.

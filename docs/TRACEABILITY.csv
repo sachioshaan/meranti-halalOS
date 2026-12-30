@@ -1,0 +1,77 @@
+requirement_id,name,source,owner,priority,current_demo_status (Ver 2.8),rebuild_status,pr_commit,acceptance_criteria,actual_result,evidence,remaining_risk
+OS01,My Work,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS02,Company / Premise,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS03,Users / Roles,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS04,Scheme Setup,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS05,Application,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS06,Renewal,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS07,Certificate Repository,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS08,Ingredients / Inputs,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS09,Suppliers,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS10,Products / Services,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS11,Document Intelligence,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS12,Audit,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS13,CAPA,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS14,Training,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS15,Halal Governance,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS16,Risk & Control,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS17,Change,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS18,Traceability,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS19,Approval Workflow,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS20,Audit Log,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS21,Task Automation,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS22,Reporting,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS23,Data Onboarding,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+OS24,Regulatory References,Bible 1.0 s07 / TSD 0.4 s5.1,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (variable depth; browser-local),NOT STARTED,,AC-OS01-25,,,Not yet re-verified in rebuild
+CN01,Organization Network,Bible 1.0 s08 / TSD 0.4 s5.2,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (depth varies; browser-local),NOT STARTED,,AC-CN01-20,,,Not yet re-verified in rebuild
+CN02,Business Relationships,Bible 1.0 s08 / TSD 0.4 s5.2,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (depth varies; browser-local),NOT STARTED,,AC-CN01-20,,,Not yet re-verified in rebuild
+CN03,Supplier Product Profiles,Bible 1.0 s08 / TSD 0.4 s5.2,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (depth varies; browser-local),NOT STARTED,,AC-CN01-20,,,Not yet re-verified in rebuild
+CN04,Document Exchange,Bible 1.0 s08 / TSD 0.4 s5.2,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (depth varies; browser-local),NOT STARTED,,AC-CN01-20,,,Not yet re-verified in rebuild
+CN05,Document Updates,Bible 1.0 s08 / TSD 0.4 s5.2,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (depth varies; browser-local),NOT STARTED,,AC-CN01-20,,,Not yet re-verified in rebuild
+CN06,Change Events,Bible 1.0 s08 / TSD 0.4 s5.2,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (depth varies; browser-local),NOT STARTED,,AC-CN01-20,,,Not yet re-verified in rebuild
+CN07,Recipient Mapping,Bible 1.0 s08 / TSD 0.4 s5.2,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (depth varies; browser-local),NOT STARTED,,AC-CN01-20,,,Not yet re-verified in rebuild
+CN08,Change Impact,Bible 1.0 s08 / TSD 0.4 s5.2,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (depth varies; browser-local),NOT STARTED,,AC-CN01-20,,,Not yet re-verified in rebuild
+CN09,Permissioned Sharing,Bible 1.0 s08 / TSD 0.4 s5.2,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (depth varies; browser-local),NOT STARTED,,AC-CN01-20,,,Not yet re-verified in rebuild
+CN10,Exchange Tasks,Bible 1.0 s08 / TSD 0.4 s5.2,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (depth varies; browser-local),NOT STARTED,,AC-CN01-20,,,Not yet re-verified in rebuild
+CN11,OEM Collaboration,Bible 1.0 s08 / TSD 0.4 s5.2,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (depth varies; browser-local),NOT STARTED,,AC-CN01-20,,,Not yet re-verified in rebuild
+CN12,Network Analytics,Bible 1.0 s08 / TSD 0.4 s5.2,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED (depth varies; browser-local),NOT STARTED,,AC-CN01-20,,,Not yet re-verified in rebuild
+SC01,Food & Beverage Products,Bible 1.0 s03 / TSD 0.4 s2.5,TBD (Chio/Ryo/Aina),P0,"DEMO IMPLEMENTED (depth under review; VALIDATION REQUIRED, no halal expert review)",NOT STARTED,,AC-SC01-09,,,Not yet re-verified in rebuild; no halal expert review
+SC02,Food Premises,Bible 1.0 s03 / TSD 0.4 s2.5,TBD (Chio/Ryo/Aina),P0,"DEMO IMPLEMENTED (depth under review; VALIDATION REQUIRED, no halal expert review)",NOT STARTED,,AC-SC01-09,,,Not yet re-verified in rebuild; no halal expert review
+SC03,Cosmetic Products,Bible 1.0 s03 / TSD 0.4 s2.5,TBD (Chio/Ryo/Aina),P0,"DEMO IMPLEMENTED (depth under review; VALIDATION REQUIRED, no halal expert review)",NOT STARTED,,AC-SC01-09,,,Not yet re-verified in rebuild; no halal expert review
+SC04,Pharmaceutical Products,Bible 1.0 s03 / TSD 0.4 s2.5,TBD (Chio/Ryo/Aina),P0,"DEMO IMPLEMENTED (depth under review; VALIDATION REQUIRED, no halal expert review)",NOT STARTED,,AC-SC01-09,,,Not yet re-verified in rebuild; no halal expert review
+SC05,Consumer Goods Products,Bible 1.0 s03 / TSD 0.4 s2.5,TBD (Chio/Ryo/Aina),P0,"DEMO IMPLEMENTED (depth under review; VALIDATION REQUIRED, no halal expert review)",NOT STARTED,,AC-SC01-09,,,Not yet re-verified in rebuild; no halal expert review
+SC06,Logistics Services,Bible 1.0 s03 / TSD 0.4 s2.5,TBD (Chio/Ryo/Aina),P0,"DEMO IMPLEMENTED (depth under review; VALIDATION REQUIRED, no halal expert review)",NOT STARTED,,AC-SC01-09,,,Not yet re-verified in rebuild; no halal expert review
+SC07,Slaughterhouses,Bible 1.0 s03 / TSD 0.4 s2.5,TBD (Chio/Ryo/Aina),P0,"DEMO IMPLEMENTED (depth under review; VALIDATION REQUIRED, no halal expert review)",NOT STARTED,,AC-SC01-09,,,Not yet re-verified in rebuild; no halal expert review
+SC08,Contract Manufacturing / OEM,Bible 1.0 s03 / TSD 0.4 s2.5,TBD (Chio/Ryo/Aina),P0,"DEMO IMPLEMENTED (depth under review; VALIDATION REQUIRED, no halal expert review)",NOT STARTED,,AC-SC01-09,,,Not yet re-verified in rebuild; no halal expert review
+SC09,Medical Device Products,Bible 1.0 s03 / TSD 0.4 s2.5,TBD (Chio/Ryo/Aina),P0,"DEMO IMPLEMENTED (depth under review; VALIDATION REQUIRED, no halal expert review)",NOT STARTED,,AC-SC01-09,,,Not yet re-verified in rebuild; no halal expert review
+MA01,Assistant: Retrieve,Bible 1.0 s09,TBD (Chio/Ryo/Aina),P0,"DEMO IMPLEMENTED / SIMULATED (deterministic, no LLM)",NOT STARTED,,AC-MA01-08,,,Not yet re-verified in rebuild
+MA02,Assistant: Renew,Bible 1.0 s09,TBD (Chio/Ryo/Aina),P0,"DEMO IMPLEMENTED / SIMULATED (deterministic, no LLM)",NOT STARTED,,AC-MA01-08,,,Not yet re-verified in rebuild
+MA03,Assistant: Apply,Bible 1.0 s09,TBD (Chio/Ryo/Aina),P0,"DEMO IMPLEMENTED / SIMULATED (deterministic, no LLM)",NOT STARTED,,AC-MA01-08,,,Not yet re-verified in rebuild
+MA04,Assistant: Sync,Bible 1.0 s09,TBD (Chio/Ryo/Aina),P0,"DEMO IMPLEMENTED / SIMULATED (deterministic, no LLM)",NOT STARTED,,AC-MA01-08,,,Not yet re-verified in rebuild
+HDI01,"Preserve source, checksum, provenance, confidence",Bible 1.0 s11,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED in part (CSV/XLSX/text PDF/JSON; no OCR),NOT STARTED,,AC-HDI01-07,,,Not yet re-verified in rebuild
+HDI02,Map to canonical identities,Bible 1.0 s11,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED in part (CSV/XLSX/text PDF/JSON; no OCR),NOT STARTED,,AC-HDI01-07,,,Not yet re-verified in rebuild
+HDI03,"Match states, no silent merge",Bible 1.0 s11,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED in part (CSV/XLSX/text PDF/JSON; no OCR),NOT STARTED,,AC-HDI01-07,,,Not yet re-verified in rebuild
+HDI04,Human review before commit,Bible 1.0 s11,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED in part (CSV/XLSX/text PDF/JSON; no OCR),NOT STARTED,,AC-HDI01-07,,,Not yet re-verified in rebuild
+HDI05,"Resumable, idempotent import",Bible 1.0 s11,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED in part (CSV/XLSX/text PDF/JSON; no OCR),NOT STARTED,,AC-HDI01-07,,,Not yet re-verified in rebuild
+HDI06,Reject cross-org / unsafe content,Bible 1.0 s11,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED in part (CSV/XLSX/text PDF/JSON; no OCR),NOT STARTED,,AC-HDI01-07,,,Not yet re-verified in rebuild
+HDI07,"Record link, audit evidence, re-run/rollback",Bible 1.0 s11,TBD (Chio/Ryo/Aina),P0,DEMO IMPLEMENTED in part (CSV/XLSX/text PDF/JSON; no OCR),NOT STARTED,,AC-HDI01-07,,,Not yet re-verified in rebuild
+INT01,MYeHALAL,Bible 1.0 s12,TBD (Chio/Ryo/Aina),P0,SIMULATED (INT05 PLANNED),NOT STARTED,,AC-INT01-05,,,Not yet re-verified in rebuild
+INT02,MyHALALINGREDIENTS,Bible 1.0 s12,TBD (Chio/Ryo/Aina),P0,SIMULATED (INT05 PLANNED),NOT STARTED,,AC-INT01-05,,,Not yet re-verified in rebuild
+INT03,e-Cert,Bible 1.0 s12,TBD (Chio/Ryo/Aina),P0,SIMULATED (INT05 PLANNED),NOT STARTED,,AC-INT01-05,,,Not yet re-verified in rebuild
+INT04,Browser Connector,Bible 1.0 s12,TBD (Chio/Ryo/Aina),P0,SIMULATED (INT05 PLANNED),NOT STARTED,,AC-INT01-05,,,Not yet re-verified in rebuild
+INT05,Cloud sources / ERP / QMS / PLM,Bible 1.0 s12,TBD (Chio/Ryo/Aina),P0,SIMULATED (INT05 PLANNED),NOT STARTED,,AC-INT01-05,,,Not yet re-verified in rebuild
+NEW-DB01,"Supabase Postgres schema, migrations, seeds",Work plan T1.1/T1.4,TBD,P0,n/a (new),NOT STARTED,,DB tables and RLS for OS/CN modules,,,"New scope; honest level reporting L1-L5, never L5"
+NEW-DB02,"Auth, memberships, permission matrix (default deny)",Work plan T1.2/T1.3,TBD,P0,n/a (new),NOT STARTED,,TSD s6,,,"New scope; honest level reporting L1-L5, never L5"
+NEW-DB03,"Storage: private buckets, signed URLs, quarantine",Work plan T1.7,TBD,P0,n/a (new),NOT STARTED,,"TSD s9, s12",,,"New scope; honest level reporting L1-L5, never L5"
+NEW-DB04,"Append-only audit events, decision traces, idempotency keys",Work plan T1.8,TBD,P0,n/a (new),NOT STARTED,,TSD s4.6,,,"New scope; honest level reporting L1-L5, never L5"
+NEW-DB05,Tenant isolation test suite and threat-model note,Work plan T1.9,TBD,P0,n/a (new),NOT STARTED,,TSD s6.3,,,"New scope; honest level reporting L1-L5, never L5"
+NEW-AI01,"AI gateway (OpenAI): limits, spend caps, kill switch, ai_runs",Work plan T2.1,TBD,P0,n/a (new),NOT STARTED,,"TSD s8, s9.4",,,"New scope; honest level reporting L1-L5, never L5"
+NEW-AI02,AI classification and structured extraction with provenance,Work plan T2.3,TBD,P0,n/a (new),NOT STARTED,,HDI01-07,,,"New scope; honest level reporting L1-L5, never L5"
+NEW-AI03,AI matching and conflict proposals,Work plan T2.4,TBD,P0,n/a (new),NOT STARTED,,HDI02-03,,,"New scope; honest level reporting L1-L5, never L5"
+NEW-AI04,Assistant MA01-MA04 as tool-using workflows (RLS-scoped),Work plan T2.5,TBD,P0,n/a (new),NOT STARTED,,AC-MA01-08,,,"New scope; honest level reporting L1-L5, never L5"
+NEW-AI05,AI eval harness and safety (prompt injection) tests,Work plan T2.10/T2.11,TBD,P0,n/a (new),NOT STARTED,,TSD s9.8,,,"New scope; honest level reporting L1-L5, never L5"
+NEW-OCR01,DocumentProcessor interface and processing state machine,Work plan T3.1,TBD,P0,n/a (new),NOT STARTED,,TSD s9.3-9.4,,,"New scope; honest level reporting L1-L5, never L5"
+NEW-OCR02,OCR adapters (OpenAI vision default; browser Tesseract fallback),Work plan T3.3,TBD,P0,n/a (new),NOT STARTED,,Vendor choice DECISION NEEDED,,,"New scope; honest level reporting L1-L5, never L5"
+NEW-OCR03,Scanned PDF / image import UI and OCR evaluation report,Work plan T3.4/T3.8,TBD,P0,n/a (new),NOT STARTED,,Bible C-06,,,"New scope; honest level reporting L1-L5, never L5"
+NEW-EXT01,"Chrome MV3 extension package, application package export, adapter engine, fill engine",Work plan T4.1-T4.8,TBD,P1 (after web),n/a (new),NOT STARTED,,Mock portal only; real portal gated by X5,,,"New scope; honest level reporting L1-L5, never L5"
+NEW-UX01,Floating demo notice panel (Demo Only / Fill with Demo Data moved out of page content),Chio request 30 Dec 2026,TBD,P0,n/a (new),NOT STARTED,,UI-only,,,"New scope; honest level reporting L1-L5, never L5"
