@@ -13,7 +13,7 @@ npm run dev
 Without the Supabase variables the sign-in page shows setup guidance and the app does not crash.
 
 ## Database (you run these on the DEV project)
-1. SQL editor or `supabase db push`: `supabase/migrations/*.sql` in order (currently 6 files, 20261230000001 to 20261230000006).
+1. SQL editor or `supabase db push`: `supabase/migrations/*.sql` in order (currently 8 files, 20261230000001 to 20261230000008).
 2. `supabase/seed.sql` (fictional organizations and facilities).
 3. `MERANTI_ENV=dev ... npm run seed:personas -- --yes-dev` (see the script header) to create the persona users.
 

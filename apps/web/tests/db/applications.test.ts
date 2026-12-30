@@ -157,8 +157,9 @@ describe('readiness: explainable checklist', () => {
     expect(r.products).toBe('missing');
     expect(r.ingredients).toBe('not_applicable');
     expect(r.evidence).toBe('missing');
-    // responsible, products, evidence, evidence_reviewed, evidence_current
+    // responsible, products, evidence, evidence_reviewed, evidence_current; Buyer A has verified training (seed TR-001)
     expect((await run(U.heA, 'select public.application_blockers($1) n', [A.renewal])).rows[0]).toEqual({ n: 5 });
+    expect(r.training).toBe('ready');
   });
 
   it('a scheme without product areas marks them not applicable', async () => {

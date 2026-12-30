@@ -64,4 +64,15 @@ for (const [handle, name, org, role] of PERSONAS) {
   }
   console.log(`ok ${email} -> ${org} / ${role}`);
 }
+// Legacy CAPA owners (CAPA-101 and CAPA-103: Farah, CAPA-102: Aina). Users did not exist when supabase/seed.sql ran.
+const idOf = (h) => byEmail.get(`${h}@demo.meranti.test`) ?? (existing.users.find((u) => u.email === `${h}@demo.meranti.test`)?.id);
+const { data: all } = await admin.auth.admin.listUsers({ perPage: 1000 });
+const idByHandle = (h) => all.users.find((u) => u.email === `${h}@demo.meranti.test`)?.id;
+for (const [label, handle] of [['AUD-021 · Finding 01', 'farah'], ['AUD-021 · Finding 02', 'aina'], ['AUD-020 · Finding 03', 'farah']]) {
+  const owner = idByHandle(handle) ?? idOf(handle);
+  if (owner) {
+    const { error } = await admin.from('capas').update({ owner_id: owner }).eq('source_label', label);
+    if (error) throw error;
+  }
+}
 console.log('Done. Sign in with any persona email and the DEMO_PERSONA_PASSWORD you chose.');

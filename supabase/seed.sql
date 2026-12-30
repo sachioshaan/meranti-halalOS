@@ -124,3 +124,40 @@ insert into public.application_products (org_id, application_id, product_id) val
   ('00000000-0000-4000-8000-0000000000b1', '00000000-0000-4000-8000-0000009b0002', '00000000-0000-4000-8000-0000007b0002')
 on conflict do nothing;
 update public.applications set internal_stage = 'preparing' where internal_stage = 'draft';
+
+-- ---------------------------------------------------------------------------
+-- Slice 4: audits, findings, CAPA and training (legacy Ver 2.8 demo records). Fictional.
+-- The legacy statuses map onto the full lifecycle:
+--   CAPA-101 "Open" (no root cause recorded) -> confirmed (needs a plan); CAPA-102 "In progress" -> in_progress;
+--   CAPA-103 "In review" -> evidence_review. Owners are set later by the persona script (users do not exist at seed time).
+-- Legacy due dates are kept, so the overdue rule has something to show.
+-- ---------------------------------------------------------------------------
+insert into public.audit_reports (id, org_id, reference, audit_type, audited_on, facility_id, auditor, notes) values
+  ('00000000-0000-4000-8000-0000000a2021', '00000000-0000-4000-8000-0000000000a1', 'AUD-021', 'internal', date '2026-09-22', '00000000-0000-4000-8000-00000000a101', 'Fictional auditor', 'Synthetic audit record'),
+  ('00000000-0000-4000-8000-0000000a2020', '00000000-0000-4000-8000-0000000000a1', 'AUD-020', 'internal', date '2026-09-05', '00000000-0000-4000-8000-00000000a102', 'Fictional auditor', 'Synthetic audit record')
+on conflict do nothing;
+insert into public.findings (id, org_id, audit_id, seq, title, severity) values
+  ('00000000-0000-4000-8000-00000f010001', '00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-0000000a2021', 1, 'Correct critical traceability gap',        'critical'),
+  ('00000000-0000-4000-8000-00000f010002', '00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-0000000a2021', 2, 'Replace obsolete handling SOP',             'major'),
+  ('00000000-0000-4000-8000-00000f010003', '00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-0000000a2020', 1, 'Refresh coldroom temperature records',     'minor')
+on conflict do nothing;
+update public.findings set status = 'confirmed' where status = 'pending_review';
+insert into public.capas (id, org_id, finding_id, source_label, title, severity, due_on) values
+  ('00000000-0000-4000-8000-00000ca10101', '00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-00000f010001', 'AUD-021 · Finding 01', 'Correct critical traceability gap',     'critical', date '2026-10-22'),
+  ('00000000-0000-4000-8000-00000ca10102', '00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-00000f010002', 'AUD-021 · Finding 02', 'Replace obsolete handling SOP',          'major',    date '2026-10-28'),
+  ('00000000-0000-4000-8000-00000ca10103', '00000000-0000-4000-8000-0000000000a1', '00000000-0000-4000-8000-00000f010003', 'AUD-020 · Finding 03', 'Refresh coldroom temperature records',  'minor',    date '2026-11-01')
+on conflict do nothing;
+update public.findings set status = 'action_required' where status = 'confirmed';
+-- CAPA-102 and CAPA-103 are further along: walk them through the legal transitions
+update public.capas set root_cause = 'Synthetic: the SOP revision was not distributed.', action_plan = 'Synthetic: replace and re-train.' where id in ('00000000-0000-4000-8000-00000ca10102', '00000000-0000-4000-8000-00000ca10103');
+update public.capas set status = 'root_cause_review'     where id in ('00000000-0000-4000-8000-00000ca10102', '00000000-0000-4000-8000-00000ca10103');
+update public.capas set status = 'plan_pending_approval' where id in ('00000000-0000-4000-8000-00000ca10102', '00000000-0000-4000-8000-00000ca10103');
+update public.capas set status = 'open'                  where id in ('00000000-0000-4000-8000-00000ca10102', '00000000-0000-4000-8000-00000ca10103');
+update public.capas set status = 'in_progress'           where id in ('00000000-0000-4000-8000-00000ca10102', '00000000-0000-4000-8000-00000ca10103');
+update public.capas set status = 'evidence_review', evidence_note = 'Synthetic: new temperature log attached.' where id = '00000000-0000-4000-8000-00000ca10103';
+
+insert into public.training_records (id, org_id, title, kind, provider, trainee_label, trained_on, expires_on, evidence_ref, verified_at) values
+  ('00000000-0000-4000-8000-00000a0a0001', '00000000-0000-4000-8000-0000000000a1', 'Halal awareness training',         'internal', 'Internal', 'Farah Ismail',     date '2026-01-10', date '2027-01-10', 'DEMO-TR-001', now()),
+  ('00000000-0000-4000-8000-00000a0a0002', '00000000-0000-4000-8000-0000000000a1', 'Night shift handling training',    'internal', 'Internal', 'Demo Shift Team',  date '2025-10-30', date '2026-10-30', null, null),
+  ('00000000-0000-4000-8000-00000a0a0003', '00000000-0000-4000-8000-0000000000a9', 'Halal awareness for kitchen staff', 'external', 'Fictional Training Provider', 'Kitchen team (8)', date '2026-08-31', date '2027-08-31', 'DEMO-TR-P01', null)
+on conflict do nothing;
