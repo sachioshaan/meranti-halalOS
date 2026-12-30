@@ -19,6 +19,8 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           label={t('shell.mainNav')}
           items={[
             { href: '/dashboard', label: t('shell.navDashboard') },
+            { href: '/applications', label: t('nav.applications') },
+            { href: '/certificates', label: t('nav.certificates') },
             { href: '/suppliers', label: t('nav.suppliers') },
             { href: '/ingredients', label: t('nav.ingredients') },
             { href: '/products', label: t('nav.products') },

@@ -49,13 +49,13 @@ language plpgsql security definer set search_path = '' as $$
 declare changed jsonb;
 begin
   if tg_op = 'INSERT' then
-    perform public._audit(new.org_id, tg_table_name || '.create', tg_table_name, new.id::text, '{}'::jsonb);
+    perform public._audit(new.org_id, tg_table_name || '.create', tg_table_name, coalesce(to_jsonb(new) ->> 'id', new.org_id::text), '{}'::jsonb);
   else
     select coalesce(jsonb_agg(n.key order by n.key), '[]'::jsonb) into changed
     from jsonb_each(to_jsonb(new)) n
     where n.key <> 'updated_at' and to_jsonb(old) -> n.key is distinct from n.value;
     if changed <> '[]'::jsonb then
-      perform public._audit(new.org_id, tg_table_name || '.update', tg_table_name, new.id::text, jsonb_build_object('columns', changed));
+      perform public._audit(new.org_id, tg_table_name || '.update', tg_table_name, coalesce(to_jsonb(new) ->> 'id', new.org_id::text), jsonb_build_object('columns', changed));
     end if;
   end if;
   return new;

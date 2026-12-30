@@ -1,6 +1,5 @@
 import { getT } from '@/lib/i18n/server';
-
-const KNOWN = ['notFound', 'denied', 'duplicate', 'invalid', 'state', 'sameApprover', 'unverified', 'noLines', 'openVersion', 'notLatest', 'generic'];
+import { catalogues } from '@/lib/i18n';
 
 /** Shows a translated error for ?e=<code>. Unknown codes fall back to the generic message. */
 export async function ErrorBanner({ code }: { code?: string }) {
@@ -8,7 +7,7 @@ export async function ErrorBanner({ code }: { code?: string }) {
   const { t } = await getT();
   return (
     <p role="alert" className="alert">
-      {t(`errors.${KNOWN.includes(code) ? code : 'generic'}`)}
+      {t(`errors.${`errors.${code}` in catalogues.en ? code : 'generic'}`)}
     </p>
   );
 }
