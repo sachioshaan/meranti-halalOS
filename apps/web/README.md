@@ -22,4 +22,5 @@ Without the Supabase variables the sign-in page shows setup guidance and the app
 The PGlite tests prove the SQL and RLS logic; they do not replace a run on a real Supabase project.
 
 ## Vercel
+`apps/web/vercel.json` pins the framework and build commands. It is needed because the repo root still holds the legacy demo's `vercel.json` (`framework: null`, empty build command, output `public`). When Vercel used that file, the project deployed a static folder and every page returned 404 (diagnosed from the build log: "Build Completed in 55ms", and `/file.svg` served while `/favicon.ico` did not).
 This app lives in `apps/web`. Create a Vercel project for this repo with **Root Directory = `apps/web`**, and set the variables from `.env.example` for Preview and Development only.
