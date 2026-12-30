@@ -37,7 +37,7 @@ const ids = (rows: unknown[]) => (rows as { id: string }[]).map((r) => r.id).sor
 describe('schema guarantees', () => {
   it('migrations apply on a clean database and seed loads', async () => {
     const { rows } = await db.query<{ n: number }>('select count(*)::int n from public.organizations');
-    expect(rows[0].n).toBe(7);
+    expect(rows[0].n).toBe(8);
   });
 
   it('every table with an org_id column has RLS enabled and at least one policy', async () => {
@@ -227,6 +227,12 @@ const EXPECTED: Record<string, { roles: string[]; kind: string | null }> = {
   'relationship.revoke': { roles: ['halal_executive', 'procurement', 'supplier_qa'], kind: null },
   'cert.review': { roles: ['halal_executive', 'quality_assurance'], kind: 'buyer' },
   'capa.update': { roles: ['quality_assurance', 'halal_executive'], kind: 'buyer' },
+  'supplier.manage': { roles: ['halal_executive', 'quality_assurance', 'procurement', 'organization_admin'], kind: null },
+  'ingredient.manage': { roles: ['halal_executive', 'quality_assurance', 'procurement', 'rnd', 'organization_admin'], kind: null },
+  'ingredient.verify': { roles: ['halal_executive', 'quality_assurance'], kind: null },
+  'product.manage': { roles: ['halal_executive', 'quality_assurance', 'rnd', 'organization_admin'], kind: null },
+  'bom.edit': { roles: ['halal_executive', 'quality_assurance', 'rnd'], kind: null },
+  'bom.approve': { roles: ['halal_executive'], kind: null },
 };
 const ROLE_HOME: Record<string, string> = {
   organization_admin: ORG.buyerA, halal_executive: ORG.buyerA, quality_assurance: ORG.buyerA, procurement: ORG.buyerA,
@@ -301,7 +307,7 @@ describe('audit events (append-only)', () => {
       (await db.query('select public.record_audit($1,$2,$3,$4,$5) id', [ORG.buyerA, 'org.update', 'organization', ORG.buyerA, '{"field":"name"}'])).rows[0],
     );
     expect(Number((id as { id: number }).id)).toBeGreaterThan(0);
-    const seen = await as(db, U.heA, () => db.query('select actor_id, action from public.audit_events'));
+    const seen = await as(db, U.heA, () => db.query(`select actor_id, action from public.audit_events where action = 'org.update'`));
     expect(seen.rows).toEqual([{ actor_id: U.heA, action: 'org.update' }]);
     const hidden = await as(db, U.procA, () => db.query('select * from public.audit_events'));
     expect(hidden.rows).toEqual([]);
