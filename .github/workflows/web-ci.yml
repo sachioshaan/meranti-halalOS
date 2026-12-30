@@ -1,0 +1,46 @@
+name: Web CI (rebuild)
+# Covers apps/web and supabase/. The legacy demo has its own workflow (pr-ci.yml) and is untouched.
+# Proposed required-check name for branch protection: "Web CI (rebuild) / test".
+on:
+  pull_request:
+    paths: ['apps/web/**', 'supabase/**', '.github/workflows/web-ci.yml']
+  push:
+    branches: [main]
+    paths: ['apps/web/**', 'supabase/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: web-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - name: Unit, i18n parity and database policy tests (PGlite)
+        run: npm test
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_DEMO_MODE: 'true'
+      - name: Dependency audit (report only; severity and applicability reviewed by a person)
+        run: npm audit --omit=dev || true
+      - name: Secret pattern scan
+        working-directory: .
+        run: |
+          if grep -rIEn --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.next --exclude=package-lock.json --exclude=.env.example \
+            -e 'sk-[A-Za-z0-9]{20,}' -e 'eyJ[A-Za-z0-9_-]{30,}\.[A-Za-z0-9_-]{20,}' -e 'BEGIN (RSA |EC )?PRIVATE KEY' apps supabase; then
+            echo 'Possible secret found'; exit 1; fi
