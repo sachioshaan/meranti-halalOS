@@ -15,6 +15,7 @@ Names follow the people's own spelling: Chio (technical lead), Ryo (CEO), Aina (
 | D-06 | Language review: no "machine-drafted, review pending" labels on BM and JP strings for now. The missing native review is listed under known issues (T5.5). | Chio, 30 Dec 2026 | |
 | D-07 | Repository layout: this repo (`sachioshaan/meranti-halalOS`) is the home of the rebuild. The imported demo source keeps its layout. `Docs/` was renamed `references/` to avoid a case collision with `docs/`. The zips move out of the repo later, at Chio's request. | Chio, 30 Dec 2026 | The zip carried no git history. Source commit `b3ebdcc` is taken from the Update Log and is unverified. |
 | D-08 | OCR direction: two adapters behind `DocumentProcessor`: OpenAI vision/PDF input (default) and browser-side `pdf.js` + `tesseract.js` (free fallback). Vendor choice is still decided by evaluation (T3.8). | Proposed, 30 Dec 2026 | Free-tier limits (Vercel Hobby, Supabase Free) to be re-checked against current docs before building. |
+| D-09 | Slice 1 technical choices: Next.js 16 App Router with `proxy.ts` (not `middleware`); Cache Components turned off (every screen is per-user); `apps/web` + `supabase/` live next to the unchanged legacy demo; database policy tests run on PGlite (real Postgres in WASM) with a small Supabase shim. | Kiro, 30 Dec 2026 (for Chio's review) | PGlite proves the SQL and RLS logic but is not Supabase. Run the migrations on the dev project and re-check before relying on them. CSP with nonces is not yet applied (the legacy demo had a CSP). |
 
 ## Open
 
