@@ -4,6 +4,7 @@ import { getT } from '@/lib/i18n/server';
 import { getSessionContext } from '@/lib/session';
 import { signOut } from '@/app/actions';
 import { LocaleSwitcher, OrgSwitcher } from '@/components/Switchers';
+import { Nav } from '@/components/Nav';
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const ctx = await getSessionContext();
@@ -14,11 +15,15 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     <div className="shell">
       <aside className="sidebar">
         <p className="brand">{t('app.name')}</p>
-        <nav aria-label={t('shell.mainNav')}>
-          <a href="/dashboard" aria-current="page" className="nav-item">
-            {t('shell.navDashboard')}
-          </a>
-        </nav>
+        <Nav
+          label={t('shell.mainNav')}
+          items={[
+            { href: '/dashboard', label: t('shell.navDashboard') },
+            { href: '/suppliers', label: t('nav.suppliers') },
+            { href: '/ingredients', label: t('nav.ingredients') },
+            { href: '/products', label: t('nav.products') },
+          ]}
+        />
       </aside>
       <div className="content">
         <header className="topbar">
