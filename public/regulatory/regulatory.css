@@ -1,0 +1,30 @@
+/* Ver 2.7: regulatory and industry records. Uses the Modern Light v2 tokens only. */
+.rg-id{white-space:nowrap}
+.rg-note{font-size:13px}
+.rg-chips{margin:10px 0;display:flex;flex-wrap:wrap}
+.rg-actions,.rg-inline{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:10px 0}
+.rg-inline .field{flex:1 1 220px;margin:0}
+.rg-inline select,.rg-inline input{min-width:0;max-width:100%}
+.rg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+.rg-grid .field{min-width:0}
+.rg-wide{grid-column:1/-1}
+.rg-grid select,.rg-grid input:not([type=checkbox]),.rg-grid textarea,.rg-ev input:not([type=checkbox]){width:100%;max-width:100%;box-sizing:border-box}
+.rg-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 14px;max-height:220px;overflow:auto;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.rg-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 12px;align-items:end;border:1px solid var(--line);border-radius:8px;margin:0 0 8px;padding:8px 12px;min-width:0}
+.rg-ev{display:grid;grid-template-columns:2fr 1fr auto;gap:4px 14px;align-items:end}
+.rg-bar{border-top:1px solid var(--line);padding-top:12px}
+.rg-nextbox{border:1px solid var(--line);border-left:3px solid var(--pine);border-radius:10px;padding:4px 14px;margin:12px 0}
+.rg-step{flex:0 0 auto}
+.rg-step>summary{display:inline-block;list-style:none;cursor:pointer}
+.rg-step[open]{flex:1 1 100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.rg-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rg-tree{padding-left:16px;overflow-wrap:anywhere}
+.rg-hist{padding-left:16px;overflow-wrap:anywhere}
+.rg .linkbtn,#rg-app .linkbtn{background:none;border:0;padding:2px 0;color:var(--color-primary,#213F35);text-decoration:underline;cursor:pointer;font:inherit;text-align:left;overflow-wrap:anywhere}
+.rg .linkbtn:focus-visible,#rg-app .linkbtn:focus-visible{outline:2px solid var(--color-primary,#213F35);outline-offset:2px}
+.rg table,#rg-app table{min-width:620px}
+.rg-src ul{padding-left:18px}
+.rg-src li{margin:8px 0}
+.rg-identity{margin-top:10px}
+.rg-identity select{flex:1 1 200px}
+@media (max-width:700px){.rg-grid,.rg-two,.rg-ev{grid-template-columns:minmax(0,1fr)}}

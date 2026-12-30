@@ -1,0 +1,361 @@
+{
+ "browser": "chromium",
+ "passed": 59,
+ "total": 59,
+ "results": [
+  {
+   "group": "ASSISTANT",
+   "name": "AT-01 the application offers Assistant actions",
+   "ok": true,
+   "got": "2"
+  },
+  {
+   "group": "ASSISTANT",
+   "name": "AT-01 foreign, unknown and not-filed applications are refused without creating a workflow (direct call)",
+   "ok": true,
+   "got": "{\"a\":false,\"b\":false,\"c\":false,\"n\":0}"
+  },
+  {
+   "group": "ASSISTANT",
+   "name": "AT-01 an ineligible role gets no workflow (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "ASSISTANT",
+   "name": "AT-01 suppliers have no Assistant",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "ASSISTANT",
+   "name": "ASSISTANT no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "HDI",
+   "name": "AT-02 review workspace shows list and detail side by side",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "HDI",
+   "name": "AT-02 list and count agree",
+   "ok": true,
+   "got": "16"
+  },
+  {
+   "group": "HDI",
+   "name": "AT-02 only open decisions are listed",
+   "ok": true,
+   "got": "7"
+  },
+  {
+   "group": "HDI",
+   "name": "AT-02 the detail names the source or says that none is recorded",
+   "ok": true,
+   "got": "Read from\nPrevious_Halal_Application.pdf · p.2 · line 6\nPrevious_Halal_Application.pdf · p.2 · line 6\nProduct_SKU_List.xlsx · Products · row 4 · SKU\nProduct_SKU_List.xlsx · Products · row 4 · Product Name"
+  },
+  {
+   "group": "HDI",
+   "name": "AT-02 an unsaved decision asks before leaving",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "HDI",
+   "name": "AT-02 review cannot be confirmed with an open decision (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "HDI",
+   "name": "AT-02 saving decides exactly one record",
+   "ok": true,
+   "got": "6"
+  },
+  {
+   "group": "HDI",
+   "name": "AT-02 decisions and the selected record survive a reload",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "HDI",
+   "name": "AT-02 every record is decided by a person",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "HDI",
+   "name": "AT-23 an import that fails in the middle is rolled back (fault injected)",
+   "ok": true,
+   "got": "[[3,7,4],[7,4]]"
+  },
+  {
+   "group": "HDI",
+   "name": "AT-02 the import creates one historical application and a repeat creates none",
+   "ok": true,
+   "got": "[[7,4],8]"
+  },
+  {
+   "group": "HDI",
+   "name": "HDI no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "READY",
+   "name": "AT-03 each open item has an action",
+   "ok": true,
+   "got": "6"
+  },
+  {
+   "group": "READY",
+   "name": "AT-03 only the edited item changes",
+   "ok": true,
+   "got": "[\"f:packagingfalse\"]"
+  },
+  {
+   "group": "READY",
+   "name": "AT-04 asking again opens the existing request",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "READY",
+   "name": "AT-04 delivery is not acceptance: readiness stays open until the review",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "READY",
+   "name": "READY no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "AT-08 the migration is idempotent (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "AT-08 a facility without an owner is quarantined, never given to the signed-in company (direct call)",
+   "ok": true,
+   "got": "{\"q\":true,\"used\":false,\"same\":true}"
+  },
+  {
+   "group": "SCOPE",
+   "name": "AT-08 a record of one company is not listed in another",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "AT-08 another company cannot verify it (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "AT-09 the activity view of Harbor shows nothing of Nusantara",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "AT-09 the activity CSV holds only rows of the active company",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "SCOPE no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "KPI",
+   "name": "AT-12 aina: every dashboard number equals its list (4 cards)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "KPI",
+   "name": "AT-12 hana: every dashboard number equals its list (4 cards)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "KPI",
+   "name": "AT-12 siti: every dashboard number equals its list (1 cards)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "KPI",
+   "name": "AT-11 the priority is shown once",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "KPI",
+   "name": "AT-13 supplier certificates are not presented as renewable applications",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "KPI",
+   "name": "KPI no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "ROLES",
+   "name": "AT-15 fifteen demo identities",
+   "ok": true,
+   "got": "aina,farah,sachio,nora,irfan,siti,hazim,lia,adil,maya,bela,danial,rahim,hana,zul"
+  },
+  {
+   "group": "ROLES",
+   "name": "AT-15 each identity opens its own home",
+   "ok": true,
+   "got": "{\"aina\":{\"org\":\"BUY-A\",\"h1\":\"My dashboard\",\"same\":true,\"own\":true,\"tabs\":0},\"farah\":{\"org\":\"BUY-A\",\"h1\":\"My dashboard\",\"same\":true,\"own\":true,\"tabs\":0},\"sachio\":{\"org\":\"PLATFORM\",\"h1\":\"My dashboard\",\"same\":true,\"own\":false,\"tabs\":0},\"nora\":{\"org\":\"BUY-A\",\"h1\":\"My dashboard\",\"same\":true,\"own\":true,\"tabs\":0},\"irfan\":{\"org\":\"BUY-A\",\"h1\":\"My dashboard\",\"same\":true,\"own\":true,\"tabs\":0},\"siti\":{\"org\":\"P"
+  },
+  {
+   "group": "ROLES",
+   "name": "AT-21 no identity can submit, approve, hand off or link in an application of another company (direct call)",
+   "ok": true,
+   "got": "{\"aina\":{\"org\":\"BUY-A\",\"h1\":\"My dashboard\",\"same\":true,\"own\":true,\"tabs\":0},\"farah\":{\"org\":\"BUY-A\",\"h1\":\"My dashboard\",\"same\":true,\"own\":true,\"tabs\":0},\"sachio\":{\"org\":\"PLATFORM\",\"h1\":\"My dashboard\",\"same\":true,\"own\":false,\"tabs\":0},\"nora\":{\"org\":\"BUY-A\",\"h1\":\"My dashboard\",\"same\":true,\"own\":true,\"tabs\":0},\"irfan\":{\"org\":\"BUY-A\",\"h1\":\"My dashboard\",\"same\":true,\"own\":true,\"tabs\":0},\"siti\":{\"org\":\"P"
+  },
+  {
+   "group": "ROLES",
+   "name": "AT-21 R&D cannot approve or file (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "ROLES",
+   "name": "AT-21 unknown actions are denied",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "ROLES",
+   "name": "AT-21 Supplier Sales cannot register evidence, renew a certificate or notify a change (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "ROLES",
+   "name": "AT-15 the platform operator cannot act for a company (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "ROLES",
+   "name": "ROLES no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "LOCALE",
+   "name": "AT-17 the new screens are translated in Japanese and Malay",
+   "ok": true,
+   "got": "{}"
+  },
+  {
+   "group": "LOCALE",
+   "name": "AT-17 switching languages changes no record and keeps the selected application",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "LOCALE",
+   "name": "LOCALE no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "A11Y",
+   "name": "AT-29 axe WCAG 2.2 A/AA: no violation on 7 screens in 3 languages (automated scan, not a certification)",
+   "ok": true,
+   "got": "{}"
+  },
+  {
+   "group": "A11Y",
+   "name": "AT-29 the dashboard cards are reachable with the keyboard",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "A11Y",
+   "name": "AT-29 Enter opens the list",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "A11Y",
+   "name": "A11Y no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "MOBILE768",
+   "name": "AT-16 768px: no sideways scrolling on 8 screens",
+   "ok": true,
+   "got": "{}"
+  },
+  {
+   "group": "MOBILE768",
+   "name": "AT-16 768px: an application can be created and saved",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "MOBILE768",
+   "name": "MOBILE768 no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "MOBILE390",
+   "name": "AT-16 390px: no sideways scrolling on 8 screens",
+   "ok": true,
+   "got": "{}"
+  },
+  {
+   "group": "MOBILE390",
+   "name": "AT-16 390px: an application can be created and saved",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "MOBILE390",
+   "name": "MOBILE390 no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "MOBILE360",
+   "name": "AT-16 360px: no sideways scrolling on 8 screens",
+   "ok": true,
+   "got": "{}"
+  },
+  {
+   "group": "MOBILE360",
+   "name": "AT-16 360px: an application can be created and saved",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "MOBILE360",
+   "name": "MOBILE360 no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  }
+ ]
+}

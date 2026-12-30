@@ -1,0 +1,43 @@
+// Captures the Modern Light review screenshots (real renders of the local build).
+// Usage: node tests/serve.mjs 8096 &  then  BASE=http://localhost:8096/ node tests/ml-screens.mjs <outdir>
+import { chromium } from 'playwright';
+import { mkdirSync } from 'node:fs';
+const BASE = process.env.BASE || 'http://localhost:8096/';
+const OUT = (process.argv[2] || 'tests/results/ml-screens').replace(/\/?$/, '/');
+mkdirSync(OUT, { recursive: true });
+const browser = await chromium.launch();
+const errors = [];
+const shot = async (name, w, setup, { full = false, h = 900, after } = {}) => {
+  const p = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+  p.on('pageerror', (e) => errors.push(name + ': ' + e.message));
+  await p.goto(BASE);
+  await p.evaluate(() => localStorage.clear());
+  await p.goto(BASE);
+  if (setup) await p.evaluate(setup);
+  if (after) await after(p);
+  await p.waitForTimeout(150);
+  await p.screenshot({ path: OUT + name + '.png', fullPage: full });
+  await p.close();
+};
+const sample = `login('aina'); r071ExploreSample(); v02Role('farah','BUY-A'); v07Sample(); v02Role('aina','BUY-A');`;
+const withRequest = `const sv=(i,v)=>{const e=document.getElementById(i);if(e)e.value=v}; v06Navigate('request'); sv('v02-product','SP-101'); sv('v02-path','distributor'); v02CreateRequest(); v02SelectRequest(v02().requests.at(-1).id);`;
+const s = (code) => new Function(sample + code);
+await shot('01-login-1440', 1440, null);
+await shot('02-dashboard-1440', 1440, s(`v06Navigate('home')`));
+await shot('03-collapsed-sidebar-1440', 1440, s(`v06Navigate('home'); if(!document.documentElement.classList.contains('ml-collapsed')) mlToggleSidebar();`));
+await shot('04-review-inbox-1440', 1440, s(`v02Role('farah','BUY-A'); v06Navigate('reviewinbox')`));
+await shot('05-connect-request-1440', 1440, s(withRequest + `v06Navigate('request')`));
+await shot('06-applications-1440', 1440, s(`v06Navigate('apps')`));
+await shot('07-onboarding-1440', 1440, () => { mxStartRegistration(); });
+await shot('08-supplier-dashboard-1440', 1440, s(`v02Role('hazim','SUP-A'); v06Navigate('home')`));
+await shot('09-certificates-1440', 1440, s(`v06Navigate('certificates')`));
+await shot('10-mobile-dashboard-390', 390, s(`v06Navigate('home')`), { h: 844 });
+await shot('11-mobile-nav-390', 390, s(`v06Navigate('home'); document.querySelector('.mx-menu-toggle').click();`), { h: 844 });
+await shot('12-japanese-dashboard-1440', 1440, s(`setLanguage('ja'); v06Navigate('home')`));
+await shot('13-malay-request-1440', 1440, s(withRequest + `setLanguage('ms'); v06Navigate('request')`));
+await shot('14-demo-controls-open-1440', 1440, s(`v06Navigate('home'); const d=document.querySelector('details.mx-persp'); if(d) d.open=true;`));
+await shot('15-dashboard-full-1440', 1440, s(`v06Navigate('home')`), { full: true });
+await shot('16-connect-request-full-1440', 1440, s(withRequest + `v06Navigate('request')`), { full: true });
+await browser.close();
+console.log(errors.length ? 'ERRORS ' + errors.join(' | ') : 'OK 16 screenshots → ' + OUT);
+process.exit(errors.length ? 1 : 0);

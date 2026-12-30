@@ -1,0 +1,835 @@
+{
+ "browser": "chromium",
+ "passed": 138,
+ "total": 138,
+ "results": [
+  {
+   "group": "RENEW",
+   "name": "A002 calendar months are clamped to the last day of the month (direct call)",
+   "ok": true,
+   "got": "{\"a\":\"2027-02-28\",\"b\":\"2028-02-29\",\"c\":\"2027-02-28\",\"d\":\"2026-08-15\",\"e\":\"\"}"
+  },
+  {
+   "group": "RENEW",
+   "name": "A002 boundaries: day before, first day, last day, day after, expiry day, day after expiry, unknown, impossible date (direct call)",
+   "ok": true,
+   "got": "early,open,open,late,late,expired,unknown,invalid"
+  },
+  {
+   "group": "RENEW",
+   "name": "A002 the Renewals screen shows the period of a filed application (prepared state)",
+   "ok": true,
+   "got": "Renewal periods\n\nRenew between 6 and 3 months before expiry. After expiry the procedure treats it as a new application. Source: MPPHM 22(2), 22(3) · VALIDATION REQUIRED\n\nApplication\tExpiry\tPeriod\tState today\nAPP-2409\nVanilla Beverage Program\n\t2027-04-27\t2026-10-27 – 2027-01-27\tRenewal period open"
+  },
+  {
+   "group": "RENEW",
+   "name": "A002 an unknown expiry stays open and is shown as unknown",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "RENEW",
+   "name": "A010 the readiness link opens the renewal check on the same application",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "RENEW",
+   "name": "A002 an impossible date is refused",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "RENEW",
+   "name": "A003 an expired certificate blocks the renewal until a person decides",
+   "ok": true,
+   "got": "[\"evidence\",\"evidenceReviewed\",\"f:processAids\",\"f:packaging\",\"d:noNonHalal\",\"d:cleaning\",\"renewalRoute\"]"
+  },
+  {
+   "group": "RENEW",
+   "name": "A003 keeping a renewal needs a reason",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "RENEW",
+   "name": "A003 the reason, person and date are recorded",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "RENEW",
+   "name": "A003 a different expiry needs a new decision",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "RENEW",
+   "name": "A003 switching to a new application keeps the previous one and its history, also after a reload",
+   "ok": true,
+   "got": "{\"type\":\"New\",\"prev\":\"APP-2409\",\"ev\":[\"TYPE_CHANGED\",\"EXPIRED_ROUTE_DECIDED\",\"CREATED\"]}"
+  },
+  {
+   "group": "RENEW",
+   "name": "A002 an older renewal without a linked application also asks for the date",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "RENEW",
+   "name": "A002 and keeps it on the renewal",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "RENEW",
+   "name": "A003 filed, foreign and unauthorized route changes are refused without a change (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "RENEW",
+   "name": "RENEW no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "AMEND",
+   "name": "A004 the form explains when an amendment is the wrong type",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "AMEND",
+   "name": "A004 only filed or imported applications can be the base",
+   "ok": true,
+   "got": "APP-2409 · Vanilla Beverage Program"
+  },
+  {
+   "group": "AMEND",
+   "name": "A004 no difference is suggested as an amendment",
+   "ok": true,
+   "got": "Amendment check\nChanges from APP-2409\n\nNo difference recorded.\n\nNo change of product, menu, facility, applicant or scheme was found. Source: MPPHM 37(4) · VALIDATION REQUIRED"
+  },
+  {
+   "group": "AMEND",
+   "name": "A004 an added product is found and suggested as a new application",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "AMEND",
+   "name": "A004 a changed facility is found",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "AMEND",
+   "name": "A004 the suggestion is labelled as needing validation and blocks nothing",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "AMEND",
+   "name": "A001 A004 a draft base, a foreign base, an unknown base, type, facility or scheme is refused (direct call)",
+   "ok": true,
+   "got": "true,true,true,true,true,true"
+  },
+  {
+   "group": "AMEND",
+   "name": "AMEND no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "READY",
+   "name": "A005 A006 linked evidence without an expiry is not counted (prepared state)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "READY",
+   "name": "A005 the item says unknown and names the document",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "READY",
+   "name": "A005 areas outside the scheme are shown as not applicable",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "READY",
+   "name": "A006 \"no expiry\" needs the place that was checked",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "READY",
+   "name": "A006 a person can record that no expiry is stated",
+   "ok": true,
+   "got": "Write where you checked that no expiry is stated."
+  },
+  {
+   "group": "READY",
+   "name": "A006 the confirmation is bound to that document version",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "READY",
+   "name": "A014 expired evidence is shown as invalid, not as verified",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "READY",
+   "name": "A006 unknown, foreign and unauthorized evidence actions change nothing (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "READY",
+   "name": "READY no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "NINE",
+   "name": "A001 required fields are marked",
+   "ok": true,
+   "got": "4"
+  },
+  {
+   "group": "NINE",
+   "name": "A001 a missing name is refused",
+   "ok": true,
+   "got": "Enter an application name."
+  },
+  {
+   "group": "NINE",
+   "name": "A001 A005 A070 SC01: create, save a scheme field, reload, scheme readiness",
+   "ok": true,
+   "got": "[2,{\"saved\":true,\"scheme\":\"PR\",\"open\":7,\"fields\":true,\"decl\":true,\"areas\":true}]"
+  },
+  {
+   "group": "NINE",
+   "name": "A001 A005 A070 SC02: create, save a scheme field, reload, scheme readiness",
+   "ok": true,
+   "got": "[3,{\"saved\":true,\"scheme\":\"PM\",\"open\":6,\"fields\":true,\"decl\":true,\"areas\":true}]"
+  },
+  {
+   "group": "NINE",
+   "name": "A001 A005 A070 SC03: create, save a scheme field, reload, scheme readiness",
+   "ok": true,
+   "got": "[2,{\"saved\":true,\"scheme\":\"SC03\",\"open\":6,\"fields\":true,\"decl\":true,\"areas\":true}]"
+  },
+  {
+   "group": "NINE",
+   "name": "A001 A005 A070 SC04: create, save a scheme field, reload, scheme readiness",
+   "ok": true,
+   "got": "[3,{\"saved\":true,\"scheme\":\"SC04\",\"open\":7,\"fields\":true,\"decl\":true,\"areas\":true}]"
+  },
+  {
+   "group": "NINE",
+   "name": "A001 A005 A070 SC05: create, save a scheme field, reload, scheme readiness",
+   "ok": true,
+   "got": "[2,{\"saved\":true,\"scheme\":\"SC05\",\"open\":6,\"fields\":true,\"decl\":true,\"areas\":true}]"
+  },
+  {
+   "group": "NINE",
+   "name": "A001 A005 A070 SC06: create, save a scheme field, reload, scheme readiness",
+   "ok": true,
+   "got": "[2,{\"saved\":true,\"scheme\":\"SC06\",\"open\":4,\"fields\":true,\"decl\":true,\"areas\":true}]"
+  },
+  {
+   "group": "NINE",
+   "name": "A001 A005 A070 SC07: create, save a scheme field, reload, scheme readiness",
+   "ok": true,
+   "got": "[3,{\"saved\":true,\"scheme\":\"SC07\",\"open\":5,\"fields\":true,\"decl\":true,\"areas\":true}]"
+  },
+  {
+   "group": "NINE",
+   "name": "A001 A005 A070 SC08: create, save a scheme field, reload, scheme readiness",
+   "ok": true,
+   "got": "[1,{\"saved\":true,\"scheme\":\"OEM\",\"open\":7,\"fields\":true,\"decl\":true,\"areas\":true}]"
+  },
+  {
+   "group": "NINE",
+   "name": "A001 A005 A070 SC09: create, save a scheme field, reload, scheme readiness",
+   "ok": true,
+   "got": "[2,{\"saved\":true,\"scheme\":\"SC09\",\"open\":6,\"fields\":true,\"decl\":true,\"areas\":true}]"
+  },
+  {
+   "group": "NINE",
+   "name": "NINE no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "APPROVE",
+   "name": "A007 the setting \"submitter cannot approve\" is saved",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "APPROVE",
+   "name": "A007 the submitter cannot approve when the company forbids it (readiness forced open for this test)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "APPROVE",
+   "name": "A007 and not by calling the function (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "APPROVE",
+   "name": "A007 an unknown decision changes nothing (direct call)",
+   "ok": true,
+   "got": "[true,\"In internal review\"]"
+  },
+  {
+   "group": "APPROVE",
+   "name": "A007 the second approver, other roles, other companies and the operator cannot take the first step (direct call)",
+   "ok": true,
+   "got": "[true,true,true,true,true,true,true,true]"
+  },
+  {
+   "group": "APPROVE",
+   "name": "A007 A013 a changed or inactive membership removes the right to approve at once (direct call)",
+   "ok": true,
+   "got": "[true,true]"
+  },
+  {
+   "group": "APPROVE",
+   "name": "A007 A064 a decision on a changed version is refused (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "APPROVE",
+   "name": "A007 a step that no active member can approve is refused at submission and shown in the settings",
+   "ok": true,
+   "got": "Preparing"
+  },
+  {
+   "group": "APPROVE",
+   "name": "APPROVE no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "A012 HQ assigns facilities to the PIC",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "A012 HQ cannot limit itself by accident",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "A012 the PIC lists only applications of assigned facilities",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "A012 the PIC can choose only assigned facilities",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "A012 A052 detail, edit, link, submit, tasks and self-assignment are refused for another facility (direct call)",
+   "ok": true,
+   "got": "{\"shown\":false,\"same\":true,\"work\":false}"
+  },
+  {
+   "group": "SCOPE",
+   "name": "A025 the export follows the same facility limit",
+   "ok": true,
+   "got": "id,name,type,scheme,facility,internalStage,externalStatus,version,skus,evidence,filingRef\n\"APP-2501\",\"Outlet one\",\"New\",\"PM\",\"FAC-P1\",\"Draft\",\"Not filed\",\"1\",\"\",\"\",\"\""
+  },
+  {
+   "group": "SCOPE",
+   "name": "A012 a PIC without an assignment sees no facility (direct call)",
+   "ok": true,
+   "got": "[0,false]"
+  },
+  {
+   "group": "SCOPE",
+   "name": "A012 HQ still sees both outlets",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "A012 nothing was lost by the filtered views",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "A012 another company, a foreign facility and a non-administrator are refused (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "A012 a company can also limit another role",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SCOPE",
+   "name": "SCOPE no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "ROLES",
+   "name": "A013 A062 A070 15 identities × 19 actions × 7 companies = 1995 decisions (66 allowed) match the written permission table (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "ROLES",
+   "name": "A013 no action exists outside the written table",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "ROLES",
+   "name": "A013 A062 an unknown action, company or identity is refused with a reason (direct call)",
+   "ok": true,
+   "got": "[false,false,false,false,false,false,false,false]"
+  },
+  {
+   "group": "ROLES",
+   "name": "A062 A052 67 direct calls by identities without the right leave the data unchanged (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "ROLES",
+   "name": "A052 the menu and the screen guard agree for every identity",
+   "ok": true,
+   "got": "{\"aina\":[],\"farah\":[],\"sachio\":[],\"nora\":[],\"irfan\":[],\"siti\":[],\"hazim\":[],\"lia\":[],\"adil\":[],\"maya\":[],\"bela\":[],\"danial\":[],\"rahim\":[],\"hana\":[],\"zul\":[]}"
+  },
+  {
+   "group": "ROLES",
+   "name": "ROLES no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "BOM",
+   "name": "A016 every BOM line has a stable ID",
+   "ok": true,
+   "got": "BOM-BUY-A-SKU-A01-1=I-A1"
+  },
+  {
+   "group": "BOM",
+   "name": "A016 a change needs a reason",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "BOM",
+   "name": "A016 the line keeps its ID and the old ingredient is in the history",
+   "ok": true,
+   "got": "{\"b\":{\"buyer\":\"BUY-A\",\"ingredient\":\"ING-6EA545677AB2\",\"sku\":\"SKU-A01\",\"app\":\"APP-2409\",\"product\":\"Vanilla Oat Drink\",\"id\":\"BOM-BUY-A-SKU-A01-1\",\"version\":2},\"h\":{\"at\":\"2026-12-28 15:43\",\"by\":\"aina\",\"buyer\":\"BUY-A\",\"line\":\"BOM-BUY-A-SKU-A01-1\",\"sku\":\"SKU-A01\",\"action\":\"replaced\",\"from\":\"I-A1\",\"to\":\"ING-6EA545677AB2\",\"reason\":\"Supplier replaced\",\"version\":2}}"
+  },
+  {
+   "group": "BOM",
+   "name": "A016 A022 only applications with this product get a new version",
+   "ok": true,
+   "got": "[[\"APP-2409\"],{\"APP-2409\":1,\"APP-2410\":1,\"APP-B11\":1,\"APP-B12\":1,\"APP-2408\":1,\"APP-2409-L\":1,\"APP-2410-L\":1},{\"APP-2409\":2,\"APP-2410\":1,\"APP-B11\":1,\"APP-B12\":1,\"APP-2408\":1,\"APP-2409-L\":1,\"APP-2410-L\":1}]"
+  },
+  {
+   "group": "BOM",
+   "name": "A016 an unrelated filed application is unchanged",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "BOM",
+   "name": "A016 A022 a change after filing is noted on the filed application, which stays filed",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "BOM",
+   "name": "A016 the last line, a foreign ingredient and a foreign line are refused (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "BOM",
+   "name": "BOM no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "CAPA",
+   "name": "A018 the CAPA is assigned with a due date",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "CAPA",
+   "name": "A018 closing without verification is refused (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "CAPA",
+   "name": "A018 QA verifies",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "CAPA",
+   "name": "A018 changed content loses the verification",
+   "ok": true,
+   "got": "Saved. The content changed, so QA must verify it again."
+  },
+  {
+   "group": "CAPA",
+   "name": "A018 the Halal Executive cannot close it now (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "CAPA",
+   "name": "A018 verified again and closed once",
+   "ok": true,
+   "got": "[\"Closed\",1]"
+  },
+  {
+   "group": "CAPA",
+   "name": "A018 a closed CAPA cannot be reassigned (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "CAPA",
+   "name": "A017 the audit closes after its CAPA",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "CAPA",
+   "name": "CAPA no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "TRAIN",
+   "name": "A019 a verified but expired training is not counted (prepared state)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "TRAIN",
+   "name": "A019 external training needs a provider",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "TRAIN",
+   "name": "A019 type, provider, date and evidence are kept",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "TRAIN",
+   "name": "A019 a recorded training is not counted before verification",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "TRAIN",
+   "name": "A019 and is counted after a person verifies it",
+   "ok": true,
+   "got": "TR-004"
+  },
+  {
+   "group": "TRAIN",
+   "name": "TRAIN no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "REFS",
+   "name": "A026 official documents are listed with a date and a link",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "REFS",
+   "name": "A026 a future document is not shown as in force before its date (direct call)",
+   "ok": true,
+   "got": "future,effective,future,effective,amended"
+  },
+  {
+   "group": "REFS",
+   "name": "A021 the system is not guessed when the company size is unknown",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "REFS",
+   "name": "A021 the recorded size shows the matching system and its source",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "REFS",
+   "name": "A021 a large company shows HAS",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "REFS",
+   "name": "REFS no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "PROC",
+   "name": "A028 without the company setting Procurement gets an accurate handoff message only",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "PROC",
+   "name": "A028 the rows are empty too (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "PROC",
+   "name": "A028 with the setting Procurement follows its own request",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "PROC",
+   "name": "A028 but not a request of a colleague",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "PROC",
+   "name": "A028 the row holds no certificate, BOM, permission or approval data (direct call)",
+   "ok": true,
+   "got": "created,id,product,status,waiting"
+  },
+  {
+   "group": "PROC",
+   "name": "A028 the full request, BOM, verification and permission stay refused (direct call)",
+   "ok": true,
+   "got": "[false,false,false,false]"
+  },
+  {
+   "group": "PROC",
+   "name": "A028 nobody else gets rows from this function (direct call)",
+   "ok": true,
+   "got": "[0,0,0,0]"
+  },
+  {
+   "group": "PROC",
+   "name": "PROC no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "MIGRATE",
+   "name": "A063 data saved by Ver 2.5 opens with every record and the new fields",
+   "ok": true,
+   "got": "{\"apps\":\"APP-2408,APP-2409,APP-2409-L,APP-2410,APP-2410-L,APP-2501,APP-B11,APP-B12\",\"ing\":5,\"bom\":6,\"ids\":true,\"set\":true,\"fx\":\"Fixture application\",\"fac\":\"FAC-P1,FAC-P2\",\"dup\":true}"
+  },
+  {
+   "group": "MIGRATE",
+   "name": "A063 the migration is idempotent (direct call)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "MIGRATE",
+   "name": "A051 no second store was created",
+   "ok": true,
+   "got": "ai-halal-v06-data"
+  },
+  {
+   "group": "MIGRATE",
+   "name": "A059 A068 a failed save is reported to the person (fault injected)",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "MIGRATE",
+   "name": "A059 the message goes away after the next successful save",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "MIGRATE",
+   "name": "MIGRATE no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "DIRTY",
+   "name": "A059 an unsaved change is announced",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "DIRTY",
+   "name": "A059 leaving asks first",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "DIRTY",
+   "name": "A059 save and continue saves and goes on",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "DIRTY",
+   "name": "A059 discard keeps the saved value",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "DIRTY",
+   "name": "A008 saving without a change adds no version and no history",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "DIRTY",
+   "name": "DIRTY no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "WORDS",
+   "name": "A056 Japanese: generic states and labels are translated on every screen of 9 identities",
+   "ok": true,
+   "got": "{}"
+  },
+  {
+   "group": "WORDS",
+   "name": "A056 translated choices keep their stored value",
+   "ok": true,
+   "got": "New=新規|Renewal=更新|Amendment=変更"
+  },
+  {
+   "group": "WORDS",
+   "name": "A057 Bahasa Melayu (draft): generic states and labels are translated on every screen of 9 identities",
+   "ok": true,
+   "got": "{}"
+  },
+  {
+   "group": "WORDS",
+   "name": "A057 translated choices keep their stored value",
+   "ok": true,
+   "got": "New=Baharu|Renewal=Pembaharuan|Amendment=Pindaan"
+  },
+  {
+   "group": "WORDS",
+   "name": "A055 the stored data stays language-neutral",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "WORDS",
+   "name": "WORDS no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SIZE1440",
+   "name": "A058 1440px: no sideways scrolling on the changed screens in three languages",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SIZE1440",
+   "name": "A058 1440px: no sideways scrolling in an application with a wider fallback font",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SIZE1440",
+   "name": "SIZE1440 no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SIZE768",
+   "name": "A058 768px: no sideways scrolling on the changed screens in three languages",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SIZE768",
+   "name": "A058 768px: no sideways scrolling in an application with a wider fallback font",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SIZE768",
+   "name": "SIZE768 no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SIZE390",
+   "name": "A058 390px: no sideways scrolling on the changed screens in three languages",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SIZE390",
+   "name": "A058 390px: no sideways scrolling in an application with a wider fallback font",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SIZE390",
+   "name": "SIZE390 no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SIZE360",
+   "name": "A058 360px: no sideways scrolling on the changed screens in three languages",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SIZE360",
+   "name": "A058 360px: no sideways scrolling in an application with a wider fallback font",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "group": "SIZE360",
+   "name": "SIZE360 no page error and no request to another host",
+   "ok": true,
+   "got": ""
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+/* MERANTI platform Ver 2.3 candidate. Uses the existing Modern Light tokens only. */
+.cf-form{border:1px solid var(--line,#d9ddd6);border-radius:10px;padding:10px 14px;margin:12px 0}
+.cf-form>summary{cursor:pointer;font-weight:600;min-height:28px}
+.cf-form[open]>summary{margin-bottom:10px}
+.cf-list{list-style:none;margin:0;padding:0}
+.cf-list>li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line,#d9ddd6)}
+.cf-list>li:first-child{border-top:0}
+.cf-list>li>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.cf-notice{margin:0 0 10px}
+.cf-assist{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;border:1px solid var(--line,#d9ddd6);border-radius:10px;padding:10px 14px;margin:12px 0}
+.cf-assist .actions{margin:0}
+.cf-return{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cf-hdi{display:grid;grid-template-columns:minmax(260px,38%) minmax(0,1fr);gap:16px;margin:12px 0;align-items:start}
+.cf-hdi-list{border:1px solid var(--line,#d9ddd6);border-radius:12px;padding:12px;max-height:68vh;overflow:auto}
+.cf-hdi-list ul{list-style:none;margin:0;padding:0}
+.cf-hdi-list summary{cursor:pointer;padding:8px 4px;font-weight:600}
+.cf-hdi-search{display:block}
+.cf-hdi-search input{width:100%;box-sizing:border-box}
+.cf-hdi-item{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;border-radius:6px;padding:10px 8px;min-height:44px;cursor:pointer;font:inherit;color:inherit}
+.cf-hdi-item:hover{background:rgba(33,63,53,.05)}
+.cf-hdi-item.on{background:rgba(33,63,53,.09);border-left-color:#213f35}
+.cf-hdi-t{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.cf-hdi-s{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right;flex:none;max-width:46%}
+.cf-hdi-detail{border:1px solid var(--line,#d9ddd6);border-radius:12px;padding:16px;min-width:0;overflow-wrap:anywhere}
+.cf-hdi-detail h3{margin:0}
+.cf-hdi-detail h3:focus{outline:none}
+.cf-hdi-detail .btn.cf-hdi-back{display:none}
+.cf-hdi-prov .hdi-src{display:block}
+.cf-hdi-cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.cf-hdi-cmp>div{background:rgba(33,63,53,.04);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.cf-hdi-prov{margin:8px 0 12px}
+.cf-hdi-opts{border:0;margin:0 0 10px;padding:0}
+.cf-hdi-opts legend{font-weight:600;padding:0 0 6px}
+.cf-hdi-opts label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line,#d9ddd6);border-radius:8px;margin:0 0 6px;cursor:pointer}
+.cf-hdi-opts label:has(input:checked){border-color:#213f35;background:rgba(33,63,53,.05)}
+.cf-hdi-opts input{margin-top:3px;flex:none;width:auto}
+.cf-hdi-opts label>span{display:flex;flex-direction:column}
+.cf-hdi-nav{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line,#d9ddd6);padding-top:12px;margin-top:12px}
+.cf-hdi-alt>summary{cursor:pointer;padding:8px 0}
+.cf-capa textarea{width:100%;box-sizing:border-box}
+@media (max-width:760px){
+ .cf-hdi{display:block}
+ .cf-hdi[data-pane="list"] .cf-hdi-detail,.cf-hdi[data-pane="detail"] .cf-hdi-list{display:none}
+ .cf-hdi-list{max-height:none}
+ .cf-hdi-detail .btn.cf-hdi-back{display:inline-flex;margin-bottom:10px}
+ .cf-hdi-cmp{grid-template-columns:1fr}
+ .cf-hdi-detail .actions .btn,.cf-assist .btn{min-height:44px}
+}
+.cf-inline{display:flex;gap:6px;align-items:center;margin-top:4px}
+.cf-inline input{width:120px}

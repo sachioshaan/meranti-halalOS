@@ -1,0 +1,733 @@
+{
+ "browser": "chromium",
+ "passed": 121,
+ "total": 121,
+ "results": [
+  {
+   "journey": "J1",
+   "name": "historical application retrieved as a historical record, not as a filing",
+   "ok": true,
+   "got": "Historical record (imported)"
+  },
+  {
+   "journey": "J1",
+   "name": "dashboard priority names the real renewal candidate",
+   "ok": true,
+   "got": "Renew application: APP-2501 · Vanilla Beverage Range"
+  },
+  {
+   "journey": "J1",
+   "name": "double click opens one renewal workflow",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J1",
+   "name": "renewal draft is a new linked application",
+   "ok": true,
+   "got": "{\"id\":\"APP-2502\",\"stage\":\"Draft\",\"ext\":\"Not filed\",\"version\":1,\"type\":\"Renewal\",\"docs\":[\"PRD:SP-101\"],\"skus\":[\"SKU-A01\",\"SKU-A03\"],\"impactIds\":[\"IMPACT-33\"],\"open\":[\"evidenceReviewed\",\"f:processAids\",\"f:packaging\",\"d:noNonHalal\",\"d:cleaning\",\"impact\"],\"buyer\":\"BUY-A\",\"facility\":\"FAC-A1\",\"scheme\":\"PR"
+  },
+  {
+   "journey": "J1",
+   "name": "Assistant session and return link survive a reload",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J1",
+   "name": "readiness opens the exact certificate and focuses its first review field",
+   "ok": true,
+   "got": "<select id=\"mx-dim-issuer\" class=\"cx-target\"><option value=\"not checked\">Not checked</option><option value=\"verified\">Ve"
+  },
+  {
+   "journey": "J1",
+   "name": "request form shows the supplier product and the application",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J1",
+   "name": "request is linked to the application",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J1",
+   "name": "supplier side never sees the buyer application id",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J1",
+   "name": "request closed after QA and HE",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J1",
+   "name": "returns to the evidence tab of the same application",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J1",
+   "name": "formulation change created an impact assessment",
+   "ok": true,
+   "got": "IMPACT-33"
+  },
+  {
+   "journey": "J1",
+   "name": "readiness is complete",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J1",
+   "name": "approved for filing after QA and HE",
+   "ok": true,
+   "got": "Approved for filing"
+  },
+  {
+   "journey": "J1",
+   "name": "a change after approval removes the approval",
+   "ok": true,
+   "got": "Preparing"
+  },
+  {
+   "journey": "J1",
+   "name": "the connector session is resumed, not duplicated",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J1",
+   "name": "stale package is refused by the connector",
+   "ok": true,
+   "got": "Internal approval is not complete (Preparing). The connector cannot bypass the company approval workflow."
+  },
+  {
+   "journey": "J1",
+   "name": "approved again after re-review",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J1",
+   "name": "mock form filled, re-read and verified; nothing submitted",
+   "ok": true,
+   "got": "{\"id\":\"TRF-0004\",\"org\":\"BUY-A\",\"appId\":\"APP-2502\",\"session\":\"AST-0003\",\"actor\":\"aina\",\"actorRole\":\"Halal Executive\",\"target\":\"MOCK MYeHALAL (simulated training form)\",\"system\":\"mock-myehalal\",\"formVer"
+  },
+  {
+   "journey": "J1",
+   "name": "simulated handoff recorded in the history",
+   "ok": true,
+   "got": "Filed (external) SIMULATED_HANDOFF,CONNECTOR_TRANSFER_RECORDED,DECISION"
+  },
+  {
+   "journey": "J1",
+   "name": "state is the same after reload",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J1",
+   "name": "base record unchanged",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J1",
+   "name": "no page errors",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J2",
+   "name": "new organization starts without seed records",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J2",
+   "name": "Applications opens for a new organization",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J2",
+   "name": "Assistant opens from the new workspace and returns to Applications",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J2",
+   "name": "readiness opens the form for the missing first record",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J2",
+   "name": "no evidence yet: the screen offers to add it",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J2",
+   "name": "duplicate supplier ingredient refused",
+   "ok": true,
+   "got": "This supplier and ingredient already exist in your records."
+  },
+  {
+   "journey": "J2",
+   "name": "product and BOM created",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J2",
+   "name": "ingredient verified only after the certificate review",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J2",
+   "name": "invited QA signs in to the same organization only",
+   "ok": true,
+   "got": "{\"user\":\"USR-0F22BD14861A\",\"role\":\"Quality Assurance\",\"org\":\"ORG-9C45EDDDFB3C\"}"
+  },
+  {
+   "journey": "J2",
+   "name": "readiness is complete",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J2",
+   "name": "approved for filing",
+   "ok": true,
+   "got": "Approved for filing"
+  },
+  {
+   "journey": "J2",
+   "name": "the dashboard number equals the list it opens",
+   "ok": true,
+   "got": "0"
+  },
+  {
+   "journey": "J2",
+   "name": "everything is kept after a reload",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J2",
+   "name": "no Connect relationship, request or grant was needed",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J2",
+   "name": "another company cannot see the private supplier",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J2",
+   "name": "another company cannot see the application",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J2",
+   "name": "no page errors",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J3",
+   "name": "alert number equals the filtered certificate list",
+   "ok": true,
+   "got": "1"
+  },
+  {
+   "journey": "J3",
+   "name": "the renewal request is prefilled",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J3",
+   "name": "a second renewal opens the existing request",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J3",
+   "name": "buyer compares the new and the previous certificate",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J3",
+   "name": "a return needs a reason",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J3",
+   "name": "returned delivery is no longer usable",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J3",
+   "name": "buyer still sees the last accepted version",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J3",
+   "name": "request closed",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J3",
+   "name": "new version in force, old one kept in the history",
+   "ok": true,
+   "got": "{\"v\":2,\"hist\":{\"version\":1,\"cert\":\"HC-DEMO-BM-24\",\"expiry\":\"2027-01-20\",\"issuer\":\"Fictional Halal Council\",\"manufacturer\":\"Evergreen Ingredients\",\"name\":\"Barley Malt Extract\",\"composition\":\"\",\"approved\":false,\"at\":\"2026-12-28 15:43\",\"by\":\"hazim\",\"reason\":\"Renewed certificate\",\"renewal\":true},\"row\":\""
+  },
+  {
+   "journey": "J3",
+   "name": "only the affected SKU and application were assessed",
+   "ok": true,
+   "got": "{\"v\":2,\"hist\":{\"version\":1,\"cert\":\"HC-DEMO-BM-24\",\"expiry\":\"2027-01-20\",\"issuer\":\"Fictional Halal Council\",\"manufacturer\":\"Evergreen Ingredients\",\"name\":\"Barley Malt Extract\",\"composition\":\"\",\"approved\":false,\"at\":\"2026-12-28 15:43\",\"by\":\"hazim\",\"reason\":\"Renewed certificate\",\"renewal\":true},\"row\":\""
+  },
+  {
+   "journey": "J3",
+   "name": "unrelated supplier products unchanged",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J3",
+   "name": "the evidence item of the application is ready",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J3",
+   "name": "audit trail covers request, renewal, return, delivery and closure",
+   "ok": true,
+   "got": "HE_INTERNAL_CLOSED,QA_EFFECTIVENESS_VERIFIED,BUYER_RECEIVED,MAPPING_VALIDATED,DELIVERED,GRANT_APPROVED,SOURCE_QA_APPROVED,SYNTHETIC_EXTRACTION,BUYER_RETURNED,DENIED,DELIVERED,GRANT_APPROVED,SOURCE_QA_APPROVED,SYNTHETIC_EXTRACTION,CERT_RENEWED,SUPPLIER_RESPONDED,REQUEST_CREATED"
+  },
+  {
+   "journey": "J3",
+   "name": "Procurement sees the certificate but no internal review action",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J3",
+   "name": "no page errors",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J4",
+   "name": "a notice without a reason is refused",
+   "ok": true,
+   "got": "Enter the new value and the reason for the change."
+  },
+  {
+   "journey": "J4",
+   "name": "notice keeps old and new version with the reason",
+   "ok": true,
+   "got": "{\"id\":\"CN-55E383907A69\",\"from\":\"SUP-A\",\"product\":\"SP-101\",\"name\":\"Vanilla Flavouring\",\"kind\":\"composition\",\"old\":\"Not recorded\",\"next\":\"Vanilla extract with vegetable glycerine\",\"reason\":\"Carrier changed by the raw material source\",\"effective\":\"2027-02-01\",\"fromVersion\":2,\"toVersion\":3,\"by\":\"hazim\","
+  },
+  {
+   "journey": "J4",
+   "name": "supplier does not see the buyer assessment",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J4",
+   "name": "Procurement cannot open the assessment",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J4",
+   "name": "the change is on the QA dashboard",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J4",
+   "name": "impact lists ingredients, SKUs and applications of this company only",
+   "ok": true,
+   "got": "{\"id\":\"IMPACT-18\",\"origin\":\"change-notice\",\"notice\":\"CN-55E383907A69\",\"buyer\":\"BUY-A\",\"source\":\"SP-101\",\"version\":3,\"area\":\"Composition\",\"item\":\"Vanilla Flavouring\",\"previous\":\"Not recorded (v2)\",\"current\":\"Vanilla extract with vegetable glycerine (v3)\",\"rule\":\"Demo rule: supplier, BOM and facility "
+  },
+  {
+   "journey": "J4",
+   "name": "a second assessment of the same notice is not offered",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J4",
+   "name": "the application is blocked by the open impact",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J4",
+   "name": "closing needs the CAPA decision first",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J4",
+   "name": "open CAPA number equals the open items list",
+   "ok": true,
+   "got": "5"
+  },
+  {
+   "journey": "J4",
+   "name": "QA cannot close the CAPA",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J4",
+   "name": "CAPA closed by the Halal Executive after QA verification",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J4",
+   "name": "another buyer decides independently",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J4",
+   "name": "no page errors",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J5",
+   "name": "base application approved and handed off (simulated)",
+   "ok": true,
+   "got": "Filed (external) "
+  },
+  {
+   "journey": "J5",
+   "name": "amendment form is based on the approved application",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J5",
+   "name": "amendment is a new record with the scope reused",
+   "ok": true,
+   "got": "{\"id\":\"APP-2501\",\"stage\":\"Draft\",\"ext\":\"Not filed\",\"version\":1,\"type\":\"Amendment\",\"docs\":[\"PRD:SP-101\"],\"skus\":[\"SKU-A01\",\"SKU-A03\"],\"impactIds\":[],\"open\":[\"d:noNonHalal\",\"d:cleaning\"],\"buyer\":\"BUY-A\",\"facility\":\"FAC-A1\",\"scheme\":\"PR\",\"history\":[\"CREATED\"]}"
+  },
+  {
+   "journey": "J5",
+   "name": "draft is kept after save and reload",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J5",
+   "name": "amendment is ready for review",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J5",
+   "name": "the submitter cannot approve before QA",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J5",
+   "name": "rejecting needs a comment",
+   "ok": true,
+   "got": "A comment is required to request changes or reject."
+  },
+  {
+   "journey": "J5",
+   "name": "rejected with the reason kept",
+   "ok": true,
+   "got": "Rejected"
+  },
+  {
+   "journey": "J5",
+   "name": "Procurement cannot prepare the amendment",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J5",
+   "name": "corrected amendment approved in a second round",
+   "ok": true,
+   "got": "Approved for filing"
+  },
+  {
+   "journey": "J5",
+   "name": "amendment handed off (simulated)",
+   "ok": true,
+   "got": "Filed (external)"
+  },
+  {
+   "journey": "J5",
+   "name": "approved predecessor unchanged",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J5",
+   "name": "rejection stays in the history",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J5",
+   "name": "no page errors",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J6",
+   "name": "PR: start, edit, save, reload, review and approve",
+   "ok": true,
+   "got": "Approved for filing open="
+  },
+  {
+   "journey": "J6",
+   "name": "PM: start, edit, save, reload, review and approve",
+   "ok": true,
+   "got": "Approved for filing open="
+  },
+  {
+   "journey": "J6",
+   "name": "SC03: start, edit, save, reload, review and approve",
+   "ok": true,
+   "got": "Approved for filing open="
+  },
+  {
+   "journey": "J6",
+   "name": "SC04: start, edit, save, reload, review and approve",
+   "ok": true,
+   "got": "Approved for filing open="
+  },
+  {
+   "journey": "J6",
+   "name": "SC05: start, edit, save, reload, review and approve",
+   "ok": true,
+   "got": "Approved for filing open="
+  },
+  {
+   "journey": "J6",
+   "name": "SC06: start, edit, save, reload, review and approve",
+   "ok": true,
+   "got": "Approved for filing open="
+  },
+  {
+   "journey": "J6",
+   "name": "SC07: start, edit, save, reload, review and approve",
+   "ok": true,
+   "got": "Approved for filing open="
+  },
+  {
+   "journey": "J6",
+   "name": "OEM: start, edit, save, reload, review and approve",
+   "ok": true,
+   "got": "Approved for filing open="
+  },
+  {
+   "journey": "J6",
+   "name": "SC09: start, edit, save, reload, review and approve",
+   "ok": true,
+   "got": "Approved for filing open="
+  },
+  {
+   "journey": "J6",
+   "name": "nine schemes covered, each marked as a proposal to be validated",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J6",
+   "name": "scheme guide says validation is required",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J6",
+   "name": "scheme guide follows the 2026 amendment: consumer goods name MS 2738:2023 only, self-monitoring under Circular 1/2025 named",
+   "ok": true,
+   "got": "SC05 · Consumer Goods\nMPPHM (Domestic) 2020 (amended 2026), clauses 4, 5, 17 and 18(5) · Standard named there: MS 2738:2023"
+  },
+  {
+   "journey": "J6",
+   "name": "food premises prepare their own application",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J6",
+   "name": "premises do not see the manufacturer applications",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J6",
+   "name": "Procurement: approval settings are read only",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J6",
+   "name": "R&D: approval settings are read only",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J6",
+   "name": "Supplier: no buyer applications",
+   "ok": true,
+   "got": "hazim"
+  },
+  {
+   "journey": "J6",
+   "name": "Distributor: no buyer applications",
+   "ok": true,
+   "got": "adil"
+  },
+  {
+   "journey": "J6",
+   "name": "Distributor: no buyer CAPA",
+   "ok": true,
+   "got": "adil"
+  },
+  {
+   "journey": "J6",
+   "name": "direct request has no distributor",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J6",
+   "name": "Connect only, direct: request to closure without an application",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J6",
+   "name": "a direct request of another buyer is not visible",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J6",
+   "name": "Connect only, through the distributor: request to closure",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J6",
+   "name": "brand owner opens a working home",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J6",
+   "name": "OEM opens a working home",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "J6",
+   "name": "no page errors",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "SYNC",
+   "name": "MYeHALAL: result is labelled simulated and non-live",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "SYNC",
+   "name": "MYeHALAL: decisions are kept after a reload",
+   "ok": true,
+   "got": "[\"Not required\",\"Resolved\",\"Deferred\",\"Failed\",\"Not required\",\"Not required\",\"Not required\"]"
+  },
+  {
+   "journey": "SYNC",
+   "name": "MYeHALAL: reconciliation completed",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "SYNC",
+   "name": "MyHALALINGREDIENTS: result is labelled simulated and non-live",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "SYNC",
+   "name": "MyHALALINGREDIENTS: decisions are kept after a reload",
+   "ok": true,
+   "got": "[\"Not required\",\"Resolved\",\"Deferred\",\"Deferred\"]"
+  },
+  {
+   "journey": "SYNC",
+   "name": "MyHALALINGREDIENTS: reconciliation completed",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "SYNC",
+   "name": "e-Cert: result is labelled simulated and non-live",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "SYNC",
+   "name": "e-Cert: decisions are kept after a reload",
+   "ok": true,
+   "got": "[\"Not required\",\"Resolved\",\"Deferred\"]"
+  },
+  {
+   "journey": "SYNC",
+   "name": "e-Cert: reconciliation completed",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "SYNC",
+   "name": "no MERANTI record was overwritten",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "SYNC",
+   "name": "Procurement has no reconciliation decision",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "journey": "SYNC",
+   "name": "no page errors",
+   "ok": true,
+   "got": ""
+  }
+ ]
+}

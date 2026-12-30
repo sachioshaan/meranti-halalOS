@@ -1,0 +1,100 @@
+
+> meranti-demo-095@0.9.5 test:regression
+> node tests/demo.e2e.mjs
+
+PASS A00 First-time visitor sees the welcome/onboarding page before any dashboard
+PASS A05 Invalid input is rejected with clear feedback (name, email, verification code)
+PASS F06a Synthetic-only warning is shown before registration; no real password is requested
+PASS A01 New registration creates a unique organization (not a seed slot)
+PASS A01b All 9 scheme families are selectable and the choice is saved
+PASS A02 Existing demo organizations remain unchanged after registering a buyer
+PASS A03 Register → save & exit → reload → resume restores the same organization without duplication
+PASS A04 Two organizations registered in one browser stay distinct and isolated
+PASS A02b Registering a new Supplier leaves all existing suppliers and buyers unchanged
+PASS D04 Forcing the acting company in the client does not bypass action authorization
+PASS A-ERR No uncaught JavaScript errors in the registration journeys
+PASS B05 Company documents are never staged as supplier/halal certificates
+PASS B03 A document of unknown type stays “classification required” and cannot be staged as a certificate
+PASS B03b Reviewer can edit the classification; the change is recorded with reviewer and time
+PASS F04 Unsupported file type is rejected with a clear message
+PASS F03a Malformed file (wrong magic bytes) fails safely
+PASS F03b Oversized file fails safely
+PASS B04 PDF processing status uses the exact Mode C message (r14, MER-014)
+PASS F01 Malicious filenames are rendered as text
+PASS F02 Script-like extracted content is treated as text
+PASS F07a No external network request during file intake
+PASS F03c Number of files per session is limited
+PASS F03d Only a short text excerpt is persisted (no raw file content)
+PASS B01 Valid CSV produces staged records only (master unchanged)
+PASS B02 Malformed CSV is rejected safely with a message
+PASS B07 Expired certificates are flagged in evidence review state
+PASS B08 Invalid calendar dates are rejected
+PASS B09 Unmapped supplier products remain unresolved
+PASS B06 Duplicate records are detected
+PASS B-ERR No uncaught JavaScript errors in import paths
+PASS C01 Unreviewed records cannot be published
+PASS C02 A correction invalidates the previous review
+PASS C05 A stale approval is rejected at publish time
+PASS C03 Unauthorized role (QA) cannot publish
+PASS D03 A supplier identity cannot publish a buyer’s records even after forcing the buyer company in the client
+PASS C04 Duplicate publication does not create duplicate master records
+PASS C06 A failed publication does not corrupt dependent records
+PASS C08 Dependent BOM relationships stay consistent (rollback of a referenced ingredient is refused)
+PASS C07 Reversal preserves history (row, archived record and audit trail kept)
+PASS C-ERR No uncaught JavaScript errors in publish paths
+PASS OS-01 Halal OS + Connect navigation is preserved under the canonical M309 information architecture
+PASS OS-02 Legacy Halal OS and Connect views still render for the buyer HE
+PASS E07 Request → Evidence → Grant → Delivery → Mapping → Impact → QA → HE stays governed; QA/HE cannot be bypassed
+PASS E06 A change after approval reopens impact review and preserves the old assessment
+PASS E08 Unrelated buyer workflows remain unchanged
+PASS D05 A revoked relationship or grant cannot authorize a new delivery
+PASS CN-02 Grant is scoped to one recipient, item and version; no re-sharing right on a direct grant
+PASS D02 Supplier cannot read buyer-private BOMs/SKUs in any reachable view
+PASS D01 Buyer A’s private staging records are not visible to or editable by Buyer B
+PASS E-ERR No uncaught JavaScript errors in Connect paths
+PASS E01 existing onboarding reaches a meaningful first business action
+PASS E04 Completing the first task does not imply compliance approval
+PASS E05 Dashboard and onboarding read the same records
+PASS E01-ERR No uncaught JavaScript errors in the existing journey
+PASS E02 new onboarding reaches a meaningful first business action
+PASS E02-ERR No uncaught JavaScript errors in the new journey
+PASS E03 connect onboarding reaches a meaningful first business action
+PASS E03-ERR No uncaught JavaScript errors in the connect journey
+PASS P1-01 Eight simulated sources create staged records only; labelled “Simulated connection”; no external request
+PASS P1-02 Conflicting values cannot be verified before correction
+PASS P1-03 Bulk verification only touches eligible records
+PASS P1-04 Verified candidates generate deterministic, non-duplicated tasks
+PASS P1-05 Disconnect keeps verified records and review history; reconnect does not duplicate
+PASS P1-06 Changing a source record’s state re-evaluates derived tasks
+PASS D01b Buyer B sees none of Buyer A’s connected-source records
+PASS P1-07 Agent Projects: five defaults, new chat, history; replies are labelled simulated and claim no authority
+PASS DATA-ERR No uncaught JavaScript errors in data and agent paths
+PASS F06 Public-demo warning appears before document intake
+PASS F05 Reset removes all registered demo organizations and users and restores seed data
+PASS VER-01 Build information keeps product version, onboarding module, commit and environment separate
+PASS F07 No unapproved external data transfer occurs during synthetic workflows; third-party scripts cannot load
+PASS F-ERR No uncaught JavaScript errors in reset/build paths
+PASS UX-01 Buyer HE navigation is grouped by job and Demo tools are separated at the end
+PASS UX-02 Role-based menus: supplier and distributor see no buyer-private menus; administrator sees only setup + demo tools
+PASS UX-03 Task-first dashboard: priority (or "no action needed"), four work buckets, new request listed under Waiting for others, clickable KPIs; legacy overview removed (r14, MER-007)
+PASS UX-03b The same request is the supplier's top priority with a Start task button
+PASS UX-04 Certificate DATE status is computed from the stated expiry (r14 vocabulary; never "Valid"; evidence review is a separate dimension)
+PASS UX-05 Documents & certificates view lists the buyer's certificates with a validity chip
+PASS UX-06 Request detail shows responsible party, 7-step timeline and why it cannot proceed
+PASS UX-07 An expired source document is explained as a blocker with a resolution
+PASS UX-08 Bahasa Melayu switch translates navigation (draft), sets html lang and aria-pressed; Japanese still works
+PASS UX-09 Accessibility basics: skip link, main landmark, aria-current, live region, no positive tabindex
+PASS UX-10 Onboarding shows 5 user-facing stages and offers sample / import / empty start options
+PASS UX-11 Mobile (390 px): dashboard renders without horizontal page overflow
+PASS UX-ERR No uncaught JavaScript errors in UX paths
+PASS UX-12 Audit & CAPA opens with a 7-step CAPA guide (r14, MER-016) (or an explained empty state); breadcrumb shows group / page
+PASS UX-13 AI Assistant states what it can and cannot do, and suggested questions produce a (simulated) answer
+PASS UX-14 Data onboarding shows the current step, staged/review/approved/published counts and the human-approval rule
+PASS UX-15 Demo company/role switcher is collapsed into one line so the dashboard comes first
+PASS UX-16 axe-core WCAG 2.2 A/AA: no serious or critical violations on 10 key screens
+PASS UX2-ERR No uncaught JavaScript errors in UX2 paths
+PASS U01 Calendar date validation
+PASS U02 Document classifier (company, certificate, unknown, BOM, training)
+PASS U03 Permission matrix (QA publish ✗, HE publish ✓, HE of other org ✗, operator business action ✗, supplier grant ✓, supplier private BOM ✗)
+PASS U04 Collision-resistant identifiers
+RESULT 95 / 95

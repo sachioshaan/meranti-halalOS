@@ -1,0 +1,17 @@
+gate exit=0 0s
+onboarding exit=0 1s
+report-onboarding exit=0 5s
+regression exit=0 14s
+v010 exit=0 21s
+studio exit=0 12s
+m309 exit=0 2s
+modern-light exit=0 11s
+modern-light-v2 exit=0 2s
+restore-core exit=0 3s
+assistant exit=0 4s
+assistant-fix exit=0 8s
+hdi-parsers exit=0 1s
+m1211 exit=0 8s
+extension exit=0 3s
+client-ready exit=0 4s
+experience exit=0 11s

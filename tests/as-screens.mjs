@@ -1,0 +1,26 @@
+// Screenshots of MERANTI Assistant. Usage: BASE=http://localhost:8096/ node tests/as-screens.mjs [outdir]
+import { chromium } from 'playwright';
+const BASE = process.env.BASE || 'http://localhost:8096/', out = process.argv[2] || 'docs/meranti-assistant/screenshots';
+const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto(BASE); await p.evaluate(() => localStorage.clear()); await p.goto(BASE);
+await p.evaluate(() => { login('aina'); r071ExploreSample(); });
+const shot = async (name, fn, page = p) => { await page.evaluate(fn); await page.waitForTimeout(80); await page.screenshot({ path: `${out}/${name}.png` }); };
+await shot('01-assistant-home', () => v06Navigate('assistant'));
+await shot('02-retrieve-match', () => { asStart('retrieve'); const sid = S.as.sid; document.getElementById('as-r-source').value = 'mye'; asRetrieveSource(sid); asRetrieveSelect(sid, 'DEMO-MYE-HIST-2023-0412'); asRetrieveLoad(sid); window.__r = sid; });
+await shot('03-retrieve-stage-publish', () => { const sid = window.__r, s = asSession(sid); for (const i of s.data.items.filter((i) => i.needsReview)) asRetrieveDecide(sid, i.key, i.options[0]); asRetrieveConfirm(sid); asRetrieveStage(sid); for (const id of s.data.rowIds || []) { v07Approve(id); v07Publish(id); } asRetrievePublish(sid); });
+await shot('04-renew-compare', () => { const base = asSession(window.__r).data.appId; asStart('renew'); const n = S.as.sid; render(); document.getElementById('as-n-base').value = base; asRenewSelect(n); window.__n = n; });
+await shot('05-renew-draft', () => { asRenewGenerate(window.__n); window.scrollTo(0, 99999); });
+await shot('06-apply-records', () => { asStart('apply'); const a = S.as.sid; render(); document.getElementById('as-ap-name').value = 'Vanilla Snack Line'; asApplySetup(a); asApplyToggle(a, 'sku', 'SKU-A02', true); window.__a = a; });
+await shot('07-apply-mapping', () => { asApplyCreate(window.__a); const el = document.querySelector('.as-scope table'); el && el.scrollIntoView(); });
+await shot('08-sync-myhi', () => { asStart('sync'); const y = S.as.sid; render(); document.getElementById('as-y-sys').value = 'ecert'; asSyncRun(y); });
+await shot('11-historical-record', () => { S.rsApp = asSession(window.__r).data.appId; S.rsTab = 'overview'; v06Navigate('apps'); window.scrollTo(0, 0); });
+await shot('12-retrieve-complete', () => { asOpen('retrieve', window.__r); window.scrollTo(0, 99999); });
+await shot('13-renew-impact', () => { asOpen('renew', window.__n); const el = [...document.querySelectorAll('h3')].find((h) => /Impact assessments/.test(h.textContent)); el && el.scrollIntoView(); });
+await shot('14-impact-assessment', () => { const id = Object.values(asSession(window.__n).data.impacts)[0]; asOpenImpact(id); window.scrollTo(0, 0); });
+await shot('15-file-handoff', () => { asStart('file'); window.__f = S.as.sid; });
+await shot('16-data-management-return', () => { asFileGo(window.__f); window.scrollTo(0, 0); });
+await shot('09-home-after', () => { S.as = { view: 'home' }; v06Navigate('assistant'); });
+const m = await b.newPage({ viewport: { width: 390, height: 844 } });
+await m.goto(BASE); await m.evaluate(() => { login('aina'); r071ExploreSample(); });
+await shot('10-mobile-home', () => { S.as = { view: 'home' }; v06Navigate('assistant'); }, m);
+await b.close(); console.log('ok');

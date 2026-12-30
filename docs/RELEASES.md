@@ -1,0 +1,17 @@
+# Releases (production)
+
+Rule (CEO, 2026-12-22): the release name is "MERANTI platform Ver X.Y", and every release merged to production gets its own version number. In the same PR,
+bump `CR_RELEASE.candidate` in `public/client-ready/cr.js` and `release` in `middleware.js` (same value),
+and add a line here. The test `CR-A08-1` checks the on-screen label format.
+
+| Version | Date (MYT) | Merge | Summary |
+|---|---|---|---|
+| MERANTI platform Ver 2.8 | 2026-12-29 | PR #22 (merged on CEO approval 2026-12-29) | Two small fixes. Sign-in page: the person chosen in the list no longer jumps back to the first one when the build information arrives late. Opening a screen: a field selected right away keeps the cursor, so typed text is not lost. Nothing else changed. |
+| MERANTI platform Ver 2.7 | 2026-12-28 | PR #21 (merged on CEO approval 2026-12-28) | Regulatory and industry records for all nine schemes: versioned requirement library, control registers (monitoring, tests, complaints, contracts, labels, licences), industry records from food to medical devices, controlled sharing between factory and brand, links to applications, tasks, CAPA and the Assistant. Six more fictional companies. |
+| MERANTI platform Ver 2.6 | 2026-12-28 | PR #20 (merged on CEO approval 2026-12-28) | Completion of existing functions: renewal period and expired certificates, amendment check, readiness states (unknown is never satisfied), facility access, approval guards, BOM corrections with history, CAPA re-verification, training details, official source register, unsaved-change warning, Japanese and Malay labels. |
+| MERANTI platform Ver 2.5 | 2026-12-28 | PR #19 (merged on CEO approval 2026-12-28) | Public code clean-up: the unused v0.8.2 Pilot & Value Lab code (competitor prices, a hypothetical MERANTI price, feature scoring, security gate list) and internal notes in comments are removed from the files the site serves. No screen, workflow, data or permission changed. |
+| MERANTI platform Ver 2.4 | 2026-12-28 | PR #18 (merged on CEO approval 2026-12-28) | Scheme guide follows MPPHM (Domestic) 2020 as amended by JAKIM Circular 1/2026 (in force 1 April 2026): consumer goods name MS 2738:2023 only. It also points to the self-monitoring tests in Circular 1/2025. Text only, no readiness rule changed. |
+| MERANTI platform Ver 2.3 | 2026-12-23 | PR #17 (merged on CEO approval 2026-12-23) | Client-ready demo completion: six connected journeys (renewal, first application, certificate renewal, supplier change, amendment, nine schemes), document review workspace, Assistant opened from records, organization and facility scoping, stricter guards. |
+| MERANTI platform Ver 2.2 | 2026-12-23 | PR #16 (merged on CEO approval 2026-12-23) | Client-ready experience: Assistant method chooser and named resume steps, actionable application readiness, HDI review filters, dashboard de-duplication, Connect position, organization-scoped checklist/committee/exports, Tanggam logo from the Notion brand guideline. |
+| MERANTI platform Ver 2.1 | 2026-12-22 | PR #14 (5479907) + this label PR | Client-ready stabilization R2: Procurement requests, role-aware dashboard, one organization identity (Demo Operator = MERANTI platform), notice lifecycle, format statements, BM strings, CI on main |
+| Ver 2.0 | 2026-12-21 | PR #12, #13 | MERANTI Assistant, Historical Data Import, Browser Connector PoC (Product Demo Ver 2.0 documentation baseline) |

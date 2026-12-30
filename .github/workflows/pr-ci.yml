@@ -1,0 +1,131 @@
+name: PR CI (demo)
+# PM-A11 (R2 2026-12-21): verification also runs on every push to main (CI only — it never deploys).
+# Proposed stable required-check name for branch protection / rulesets: "PR CI (demo) / test".
+# Enforcing it as a required check is a repository-admin setting that needs explicit CEO approval;
+# this file cannot and does not enforce it (see docs/client-ready-demo/07_RELEASE_GATE.md).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pr-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # playwright is provided globally in the dev container; CI installs the same version without changing package.json
+      - run: npm i --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps chromium
+      - name: Inline script syntax
+        run: node -e "const s=require('fs').readFileSync('public/index.html','utf8');const re=/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g;let m;while(m=re.exec(s))new Function(m[1]);console.log('ok')"
+      - name: Record the commit under test
+        run: echo "Testing ${GITHUB_SHA} (${GITHUB_REF})" | tee tests/results/ci-sha.txt
+      - run: npm run test:gate
+      - run: npm run test:onboarding
+      # report:onboarding runs the onboarding unit suite again plus its 17 browser checks (historically not in CI)
+      - run: npm run report:onboarding
+      - name: Start local servers (vercel.json headers applied)
+        run: |
+          node tests/serve.mjs 8095 &
+          node tests/serve.mjs 8096 &
+          sleep 2
+      - run: npm run test:regression
+      - run: npm run test:v010
+      - run: npm run test:studio
+        env: { BASE: 'http://localhost:8096/' }
+      - run: npm run test:m309
+        env: { BASE: 'http://localhost:8096/' }
+      - run: npm run test:modern-light
+        env: { BASE: 'http://localhost:8096/' }
+      - run: npm run test:modern-light-v2
+        env: { BASE: 'http://localhost:8096/' }
+      - run: npm run test:restore-core
+        env: { BASE: 'http://localhost:8096/' }
+      - run: npm run test:assistant
+        env: { BASE: 'http://localhost:8096/' }
+      - run: npm run test:assistant-fix
+        env: { BASE: 'http://localhost:8096/' }
+      - name: Syntax of external demo scripts and the extension
+        run: for f in public/hdi/*.js public/connector/*.js public/mock-portal/*.js public/client-ready/*.js public/regulatory/*.js extension/meranti-connector/*.js; do node --check "$f" || exit 1; done
+      - name: Extension copies of the adapter and field maps are byte-identical to the app versions
+        run: cmp public/connector/adapter.js extension/meranti-connector/adapter.js && cmp public/connector/fieldmaps.js extension/meranti-connector/fieldmaps.js
+      - run: npm run test:hdi-parsers
+      - run: npm run test:m1211
+        env: { BASE: 'http://localhost:8096/' }
+      - run: npm run test:extension
+        env: { BASE: 'http://localhost:8096/' }
+      - run: npm run test:client-ready
+        env: { BASE: 'http://localhost:8096/' }
+      - run: npm run test:experience
+        env: { BASE: 'http://localhost:8096/' }
+      - run: npm run test:completion
+        env: { BASE: 'http://localhost:8096/' }
+      - run: npm run test:journeys
+        env: { BASE: 'http://localhost:8096/' }
+      - run: npm run test:v26
+        env: { BASE: 'http://localhost:8096/' }
+      - run: npm run test:v27
+        env: { BASE: 'http://localhost:8096/' }
+      - name: Dependency audit (report only; severity and applicability reviewed by a person)
+        run: npm audit --omit=dev || true
+      - name: Keep test results and screenshots for this commit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ github.sha }}
+          path: |
+            tests/results/
+            onboarding-studio/TEST_REPORT.md
+          retention-days: 30
+  # Ver 2.3 (FIX-29): the client journeys on the other browser engines. WebKit here is the Playwright build, not Safari on a device.
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { browser: firefox, install: firefox }
+          - { browser: webkit, install: webkit }
+          - { browser: chromium, install: msedge, channel: msedge }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm i --no-save playwright@1.63.0
+      - run: npx playwright install --with-deps ${{ matrix.install }}
+      - name: Start the local server
+        run: |
+          node tests/serve.mjs 8096 &
+          sleep 2
+      - run: npm run test:journeys
+        env: { BASE: 'http://localhost:8096/', BROWSER: '${{ matrix.browser }}', CHANNEL: '${{ matrix.channel }}' }
+      - run: npm run test:completion
+        if: always()
+        env: { BASE: 'http://localhost:8096/', BROWSER: '${{ matrix.browser }}', CHANNEL: '${{ matrix.channel }}' }
+      - run: npm run test:v26
+        if: always()
+        env: { BASE: 'http://localhost:8096/', BROWSER: '${{ matrix.browser }}', CHANNEL: '${{ matrix.channel }}' }
+      - run: npm run test:v27
+        if: always()
+        env: { BASE: 'http://localhost:8096/', BROWSER: '${{ matrix.browser }}', CHANNEL: '${{ matrix.channel }}' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-${{ matrix.install }}-${{ github.sha }}
+          path: tests/results/
+          retention-days: 30

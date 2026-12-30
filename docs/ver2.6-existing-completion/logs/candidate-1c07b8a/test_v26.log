@@ -1,0 +1,140 @@
+PASS [READY] A005 A006 linked evidence without an expiry is not counted (prepared state)
+PASS [READY] A005 the item says unknown and names the document
+PASS [READY] A005 areas outside the scheme are shown as not applicable
+PASS [READY] A006 "no expiry" needs the place that was checked
+PASS [READY] A006 a person can record that no expiry is stated
+PASS [READY] A006 the confirmation is bound to that document version
+PASS [READY] A014 expired evidence is shown as invalid, not as verified
+PASS [READY] A006 unknown, foreign and unauthorized evidence actions change nothing (direct call)
+PASS [READY] READY no page error and no request to another host
+PASS [AMEND] A004 the form explains when an amendment is the wrong type
+PASS [AMEND] A004 only filed or imported applications can be the base
+PASS [AMEND] A004 no difference is suggested as an amendment
+PASS [AMEND] A004 an added product is found and suggested as a new application
+PASS [AMEND] A004 a changed facility is found
+PASS [AMEND] A004 the suggestion is labelled as needing validation and blocks nothing
+PASS [AMEND] A001 A004 a draft base, a foreign base, an unknown base, type, facility or scheme is refused (direct call)
+PASS [AMEND] AMEND no page error and no request to another host
+PASS [RENEW] A002 calendar months are clamped to the last day of the month (direct call)
+PASS [RENEW] A002 boundaries: day before, first day, last day, day after, expiry day, day after expiry, unknown, impossible date (direct call)
+PASS [RENEW] A002 the Renewals screen shows the period of a filed application (prepared state)
+PASS [RENEW] A002 an unknown expiry stays open and is shown as unknown
+PASS [RENEW] A010 the readiness link opens the renewal check on the same application
+PASS [RENEW] A002 an impossible date is refused
+PASS [RENEW] A003 an expired certificate blocks the renewal until a person decides
+PASS [RENEW] A003 keeping a renewal needs a reason
+PASS [RENEW] A003 the reason, person and date are recorded
+PASS [RENEW] A003 a different expiry needs a new decision
+PASS [RENEW] A003 switching to a new application keeps the previous one and its history, also after a reload
+PASS [RENEW] A002 an older renewal without a linked application also asks for the date
+PASS [RENEW] A002 and keeps it on the renewal
+PASS [RENEW] A003 filed, foreign and unauthorized route changes are refused without a change (direct call)
+PASS [RENEW] RENEW no page error and no request to another host
+PASS [APPROVE] A007 the setting "submitter cannot approve" is saved
+PASS [APPROVE] A007 the submitter cannot approve when the company forbids it (readiness forced open for this test)
+PASS [APPROVE] A007 and not by calling the function (direct call)
+PASS [APPROVE] A007 an unknown decision changes nothing (direct call)
+PASS [APPROVE] A007 the second approver, other roles, other companies and the operator cannot take the first step (direct call)
+PASS [APPROVE] A007 A013 a changed or inactive membership removes the right to approve at once (direct call)
+PASS [APPROVE] A007 A064 a decision on a changed version is refused (direct call)
+PASS [APPROVE] A007 a step that no active member can approve is refused at submission and shown in the settings
+PASS [APPROVE] APPROVE no page error and no request to another host
+PASS [SCOPE] A012 HQ assigns facilities to the PIC
+PASS [SCOPE] A012 HQ cannot limit itself by accident
+PASS [SCOPE] A012 the PIC lists only applications of assigned facilities
+PASS [SCOPE] A012 the PIC can choose only assigned facilities
+PASS [SCOPE] A012 A052 detail, edit, link, submit, tasks and self-assignment are refused for another facility (direct call)
+PASS [SCOPE] A025 the export follows the same facility limit
+PASS [SCOPE] A012 a PIC without an assignment sees no facility (direct call)
+PASS [SCOPE] A012 HQ still sees both outlets
+PASS [SCOPE] A012 nothing was lost by the filtered views
+PASS [SCOPE] A012 another company, a foreign facility and a non-administrator are refused (direct call)
+PASS [SCOPE] A012 a company can also limit another role
+PASS [SCOPE] SCOPE no page error and no request to another host
+PASS [ROLES] A013 A062 A070 15 identities × 19 actions × 7 companies = 1995 decisions (66 allowed) match the written permission table (direct call)
+PASS [ROLES] A013 no action exists outside the written table
+PASS [ROLES] A013 A062 an unknown action, company or identity is refused with a reason (direct call)
+PASS [ROLES] A062 A052 67 direct calls by identities without the right leave the data unchanged (direct call)
+PASS [ROLES] A052 the menu and the screen guard agree for every identity
+PASS [ROLES] ROLES no page error and no request to another host
+PASS [BOM] A016 every BOM line has a stable ID
+PASS [BOM] A016 a change needs a reason
+PASS [BOM] A016 the line keeps its ID and the old ingredient is in the history
+PASS [BOM] A016 A022 only applications with this product get a new version
+PASS [BOM] A016 an unrelated filed application is unchanged
+PASS [BOM] A016 A022 a change after filing is noted on the filed application, which stays filed
+PASS [BOM] A016 the last line, a foreign ingredient and a foreign line are refused (direct call)
+PASS [BOM] BOM no page error and no request to another host
+PASS [CAPA] A018 the CAPA is assigned with a due date
+PASS [CAPA] A018 closing without verification is refused (direct call)
+PASS [CAPA] A018 QA verifies
+PASS [CAPA] A018 changed content loses the verification
+PASS [CAPA] A018 the Halal Executive cannot close it now (direct call)
+PASS [CAPA] A018 verified again and closed once
+PASS [CAPA] A018 a closed CAPA cannot be reassigned (direct call)
+PASS [CAPA] A017 the audit closes after its CAPA
+PASS [CAPA] CAPA no page error and no request to another host
+PASS [TRAIN] A019 a verified but expired training is not counted (prepared state)
+PASS [TRAIN] A019 external training needs a provider
+PASS [TRAIN] A019 type, provider, date and evidence are kept
+PASS [TRAIN] A019 a recorded training is not counted before verification
+PASS [TRAIN] A019 and is counted after a person verifies it
+PASS [TRAIN] TRAIN no page error and no request to another host
+PASS [REFS] A026 official documents are listed with a date and a link
+PASS [REFS] A026 a future document is not shown as in force before its date (direct call)
+PASS [REFS] A021 the system is not guessed when the company size is unknown
+PASS [REFS] A021 the recorded size shows the matching system and its source
+PASS [REFS] A021 a large company shows HAS
+PASS [REFS] REFS no page error and no request to another host
+PASS [MIGRATE] A063 data saved by Ver 2.5 opens with every record and the new fields
+PASS [MIGRATE] A063 the migration is idempotent (direct call)
+PASS [MIGRATE] A051 no second store was created
+PASS [MIGRATE] A059 A068 a failed save is reported to the person (fault injected)
+PASS [MIGRATE] A059 the message goes away after the next successful save
+PASS [MIGRATE] MIGRATE no page error and no request to another host
+PASS [PROC] A028 without the company setting Procurement gets an accurate handoff message only
+PASS [PROC] A028 the rows are empty too (direct call)
+PASS [PROC] A028 with the setting Procurement follows its own request
+PASS [PROC] A028 but not a request of a colleague
+PASS [PROC] A028 the row holds no certificate, BOM, permission or approval data (direct call)
+PASS [PROC] A028 the full request, BOM, verification and permission stay refused (direct call)
+PASS [PROC] A028 nobody else gets rows from this function (direct call)
+PASS [PROC] PROC no page error and no request to another host
+PASS [DIRTY] A059 an unsaved change is announced
+PASS [DIRTY] A059 leaving asks first
+PASS [DIRTY] A059 save and continue saves and goes on
+PASS [DIRTY] A059 discard keeps the saved value
+PASS [DIRTY] A008 saving without a change adds no version and no history
+PASS [DIRTY] DIRTY no page error and no request to another host
+PASS [NINE] A001 required fields are marked
+PASS [NINE] A001 a missing name is refused
+PASS [NINE] A001 A005 A070 SC01: create, save a scheme field, reload, scheme readiness
+PASS [NINE] A001 A005 A070 SC02: create, save a scheme field, reload, scheme readiness
+PASS [NINE] A001 A005 A070 SC03: create, save a scheme field, reload, scheme readiness
+PASS [NINE] A001 A005 A070 SC04: create, save a scheme field, reload, scheme readiness
+PASS [NINE] A001 A005 A070 SC05: create, save a scheme field, reload, scheme readiness
+PASS [NINE] A001 A005 A070 SC06: create, save a scheme field, reload, scheme readiness
+PASS [NINE] A001 A005 A070 SC07: create, save a scheme field, reload, scheme readiness
+PASS [NINE] A001 A005 A070 SC08: create, save a scheme field, reload, scheme readiness
+PASS [NINE] A001 A005 A070 SC09: create, save a scheme field, reload, scheme readiness
+PASS [NINE] NINE no page error and no request to another host
+PASS [SIZE768] A058 768px: no sideways scrolling on the changed screens in three languages
+PASS [SIZE768] A058 768px: no sideways scrolling in an application with a wider fallback font
+PASS [SIZE768] SIZE768 no page error and no request to another host
+PASS [SIZE1440] A058 1440px: no sideways scrolling on the changed screens in three languages
+PASS [SIZE1440] A058 1440px: no sideways scrolling in an application with a wider fallback font
+PASS [SIZE1440] SIZE1440 no page error and no request to another host
+PASS [SIZE390] A058 390px: no sideways scrolling on the changed screens in three languages
+PASS [SIZE390] A058 390px: no sideways scrolling in an application with a wider fallback font
+PASS [SIZE390] SIZE390 no page error and no request to another host
+PASS [SIZE360] A058 360px: no sideways scrolling on the changed screens in three languages
+PASS [SIZE360] A058 360px: no sideways scrolling in an application with a wider fallback font
+PASS [SIZE360] SIZE360 no page error and no request to another host
+PASS [WORDS] A056 Japanese: generic states and labels are translated on every screen of 9 identities
+PASS [WORDS] A056 translated choices keep their stored value
+PASS [WORDS] A057 Bahasa Melayu (draft): generic states and labels are translated on every screen of 9 identities
+PASS [WORDS] A057 translated choices keep their stored value
+PASS [WORDS] A055 the stored data stays language-neutral
+PASS [WORDS] WORDS no page error and no request to another host
+
+138/138 Ver 2.6 checks passed (chromium)

@@ -1,0 +1,27 @@
+// Screenshots for docs/meranti-assistant (M1211). Usage: BASE=http://localhost:8096/ node tests/m1211-screens.mjs <outdir>
+import { chromium } from 'playwright';
+import { fileURLToPath } from 'node:url';
+const BASE = process.env.BASE || 'http://localhost:8096/', OUT = process.argv[2] || 'docs/meranti-assistant/m1211-screens';
+const pub = (p) => fileURLToPath(new URL('../public/' + p, import.meta.url));
+const A = ['Previous_Halal_Application.pdf', 'Raw_Material_List.xlsx', 'Product_SKU_List.xlsx', 'BOM_Formulation.xlsx', 'Supplier_List.xlsx', 'Halal_Certificates.pdf'].map((f) => pub('samples/hdi/A/' + f));
+const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 }); const page = await ctx.newPage();
+const ev = (f, a) => page.evaluate(f, a); const shot = (n, full = false) => page.screenshot({ path: `${OUT}/${n}.png`, fullPage: full });
+await page.goto(BASE); await ev(() => localStorage.clear()); await page.goto(BASE); await ev(() => { login('aina'); r071ExploreSample(); v06Navigate('assistant'); S.as = { view: 'home' }; render(); });
+await shot('01-assistant-home');
+await page.click('#cx-retrieve-start');
+await page.click('button:has-text("Import Historical Application from Documents")');
+await page.setInputFiles('#hdi-file', A); await page.waitForFunction(() => asSession(S.as.sid).data.docs.length >= 6); await shot('02-hdi-upload');
+await page.click('button:has-text("Read the files")'); await page.waitForFunction(() => { const s = asSession(S.as.sid); return s.step === 2 && !S.hdiBusy && !s.data.docs.some((d) => ['Uploaded', 'Reading'].includes(d.status)); });
+await shot('03-hdi-extract');
+await ev(() => { asSession(S.as.sid).step = 3; render(); }); await shot('04-hdi-preview');
+await ev(() => hdiRunMatch(S.as.sid)); await shot('05-hdi-match-review');
+const app = await ev(() => { const sid = S.as.sid, s = asSession(sid); for (const i of s.data.items.filter((x) => x.needsReview && !x.decision)) hdiDecide(sid, i.key, i.options.includes('Mark as unknown') ? 'Mark as unknown' : i.options.find((o) => !/stop/i.test(o))); hdiConfirm(sid); hdiImport(sid); return asSession(sid).data.appId; });
+await shot('06-hdi-complete');
+await ev((base) => { asStart('renew'); const sid = S.as.sid; asRenewSelect(sid, base); asSession(sid).step = 3; asRenewGenerate(sid); asOpen('renew', sid); }, app);
+await page.locator('[data-testid="cn-from-renew"]').scrollIntoViewIfNeeded(); await shot('07-renew-connector-action');
+await page.click('[data-testid="cn-from-renew"]'); await ev(async () => { await cnPrepare(S.as.sid); render(); }); await shot('08-connector-preview-draft-blocked');
+await page.goto(new URL('/mock-portal/', BASE).href); await shot('09-standalone-mock-portal');
+await page.goto(new URL('/mock-portal/?form=v2', BASE).href); await shot('10-standalone-mock-portal-v2');
+await page.goto(BASE); await ev(() => { v06Navigate('assistant'); S.as = { view: 'activity' }; render(); }); await shot('11-activity-history');
+await ev(() => { asStart('sync'); render(); }); await shot('12-sync-system-choice');
+await b.close(); console.log('screens written to', OUT);

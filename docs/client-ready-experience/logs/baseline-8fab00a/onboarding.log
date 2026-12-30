@@ -1,0 +1,248 @@
+
+> meranti-demo-095@0.9.5 test:onboarding
+> node --test onboarding-studio/tests/*.test.js
+
+TAP version 13
+# Subtest: CONTRACT adapter payload validates against DOMAIN_CONTRACT.schema.json, incl. revision and reversal
+ok 1 - CONTRACT adapter payload validates against DOMAIN_CONTRACT.schema.json, incl. revision and reversal
+  ---
+  duration_ms: 57.105504
+  type: 'test'
+  ...
+# Subtest: CONTRACT committed sample payload is valid
+ok 2 - CONTRACT committed sample payload is valid
+  ---
+  duration_ms: 1.134914
+  type: 'test'
+  ...
+# Subtest: CONTRACT adapter export is tenant-scoped by policy
+ok 3 - CONTRACT adapter export is tenant-scoped by policy
+  ---
+  duration_ms: 0.156734
+  type: 'test'
+  ...
+# Subtest: T01 first organisation and facility registration creates Draft in the right tenant
+ok 4 - T01 first organisation and facility registration creates Draft in the right tenant
+  ---
+  duration_ms: 3.928291
+  type: 'test'
+  ...
+# Subtest: T02 leaving the wizard and resuming restores input and progress
+ok 5 - T02 leaving the wizard and resuming restores input and progress
+  ---
+  duration_ms: 3.410364
+  type: 'test'
+  ...
+# Subtest: T03 switching to an organisation the user does not belong to is refused for read and update
+ok 6 - T03 switching to an organisation the user does not belong to is refused for read and update
+  ---
+  duration_ms: 0.728002
+  type: 'test'
+  ...
+# Subtest: T04 QA and HE are separated: HE cannot approve or publish what QA has not verified
+ok 7 - T04 QA and HE are separated: HE cannot approve or publish what QA has not verified
+  ---
+  duration_ms: 5.310898
+  type: 'test'
+  ...
+# Subtest: T05 valid CSV with quotes, embedded commas and line breaks reaches staging without loss
+ok 8 - T05 valid CSV with quotes, embedded commas and line breaks reaches staging without loss
+  ---
+  duration_ms: 3.318632
+  type: 'test'
+  ...
+# Subtest: T06 bad column count and unterminated quote show reasons and change no master data
+ok 9 - T06 bad column count and unterminated quote show reasons and change no master data
+  ---
+  duration_ms: 1.37509
+  type: 'test'
+  ...
+# Subtest: T07 XLSX with several sheets, blanks and formulas: only allowed content is parsed, the rest is flagged
+ok 10 - T07 XLSX with several sheets, blanks and formulas: only allowed content is parsed, the rest is flagged
+  ---
+  duration_ms: 11.015104
+  type: 'test'
+  ...
+# Subtest: T08 PDF sample extraction is labelled with the real processing method
+ok 11 - T08 PDF sample extraction is labelled with the real processing method
+  ---
+  duration_ms: 1.886348
+  type: 'test'
+  ...
+# Subtest: T09 manual entry records its source type without an original file
+ok 12 - T09 manual entry records its source type without an original file
+  ---
+  duration_ms: 2.409178
+  type: 'test'
+  ...
+# Subtest: T10 duplicates inside one import become merge candidates and are never merged automatically
+ok 13 - T10 duplicates inside one import become merge candidates and are never merged automatically
+  ---
+  duration_ms: 4.145694
+  type: 'test'
+  ...
+# Subtest: T11 a record already in master data cannot be registered twice
+ok 14 - T11 a record already in master data cannot be registered twice
+  ---
+  duration_ms: 30.88791
+  type: 'test'
+  ...
+# Subtest: T12 invalid or expired certificate dates are held as Invalid/Expired
+ok 15 - T12 invalid or expired certificate dates are held as Invalid/Expired
+  ---
+  duration_ms: 1.625372
+  type: 'test'
+  ...
+# Subtest: T13 supplier / product mismatch blocks safe publishing
+ok 16 - T13 supplier / product mismatch blocks safe publishing
+  ---
+  duration_ms: 3.139071
+  type: 'test'
+  ...
+# Subtest: T14 editing staged data after approval invalidates earlier QA/HE approval
+ok 17 - T14 editing staged data after approval invalidates earlier QA/HE approval
+  ---
+  duration_ms: 1.406925
+  type: 'test'
+  ...
+# Subtest: T15 missing provenance holds the record as unconfirmed evidence
+ok 18 - T15 missing provenance holds the record as unconfirmed evidence
+  ---
+  duration_ms: 0.620099
+  type: 'test'
+  ...
+# Subtest: T16 a BOM line whose ingredient is missing is blocked from publishing
+ok 19 - T16 a BOM line whose ingredient is missing is blocked from publishing
+  ---
+  duration_ms: 0.249024
+  type: 'test'
+  ...
+# Subtest: T17 verified records publish to the correct organisation exactly once
+ok 20 - T17 verified records publish to the correct organisation exactly once
+  ---
+  duration_ms: 15.776331
+  type: 'test'
+  ...
+# Subtest: T18 running the same publish several times creates no duplicate master data or tasks
+ok 21 - T18 running the same publish several times creates no duplicate master data or tasks
+  ---
+  duration_ms: 14.939774
+  type: 'test'
+  ...
+# Subtest: T19 a failure in the middle of publish keeps each dependency group consistent
+ok 22 - T19 a failure in the middle of publish keeps each dependency group consistent
+  ---
+  duration_ms: 3.37938
+  type: 'test'
+  ...
+# Subtest: T20 a same-named supplier in another company is never treated as the same company
+ok 23 - T20 a same-named supplier in another company is never treated as the same company
+  ---
+  duration_ms: 1.379571
+  type: 'test'
+  ...
+# Subtest: T21 completing the first task records First Value and Core Activated
+ok 24 - T21 completing the first task records First Value and Core Activated
+  ---
+  duration_ms: 14.992421
+  type: 'test'
+  ...
+# Subtest: T22 only creating the task does not activate the organisation
+ok 25 - T22 only creating the task does not activate the organisation
+  ---
+  duration_ms: 13.316266
+  type: 'test'
+  ...
+# Subtest: T23 re-importing a renewed certificate creates a revision candidate and re-evaluates impact
+ok 26 - T23 re-importing a renewed certificate creates a revision candidate and re-evaluates impact
+  ---
+  duration_ms: 17.461881
+  type: 'test'
+  ...
+# Subtest: T24 zero impacted SKUs because of missing BOM data is Unknown, not No Impact
+ok 27 - T24 zero impacted SKUs because of missing BOM data is Unknown, not No Impact
+  ---
+  duration_ms: 1.308817
+  type: 'test'
+  ...
+# Subtest: T25 reversal with a dependent BOM shows the targets and reason instead of deleting
+ok 28 - T25 reversal with a dependent BOM shows the targets and reason instead of deleting
+  ---
+  duration_ms: 16.631719
+  type: 'test'
+  ...
+# Subtest: T26 re-import after a reversal keeps the audit trail and creates no duplicates
+ok 29 - T26 re-import after a reversal keeps the audit trail and creates no duplicates
+  ---
+  duration_ms: 30.748251
+  type: 'test'
+  ...
+# Subtest: T27 guessing another company's Job/Source/Review/Export IDs is refused everywhere
+ok 30 - T27 guessing another company's Job/Source/Review/Export IDs is refused everywhere
+  ---
+  duration_ms: 0.849115
+  type: 'test'
+  ...
+# Subtest: T28 CSV and HTML injection do not execute in export or on screen
+ok 31 - T28 CSV and HTML injection do not execute in export or on screen
+  ---
+  duration_ms: 2.423308
+  type: 'test'
+  ...
+# Subtest: T29 a direct publish call by the wrong role is refused, not only hidden in the UI
+ok 32 - T29 a direct publish call by the wrong role is refused, not only hidden in the UI
+  ---
+  duration_ms: 1.616519
+  type: 'test'
+  ...
+# Subtest: T30 reset and retry with the same fixture is reproducible
+ok 33 - T30 reset and retry with the same fixture is reproducible
+  ---
+  duration_ms: 28.155625
+  type: 'test'
+  ...
+# Subtest: SEC-04 instruction text inside a document is treated as data and approves nothing
+ok 34 - SEC-04 instruction text inside a document is treated as data and approves nothing
+  ---
+  duration_ms: 7.964171
+  type: 'test'
+  ...
+# Subtest: SEC-02 zip bomb guard: suspicious compression ratio is refused before inflating
+ok 35 - SEC-02 zip bomb guard: suspicious compression ratio is refused before inflating
+  ---
+  duration_ms: 0.603699
+  type: 'test'
+  ...
+# Subtest: SEC-02 uploaded PDFs and unknown types are refused with a user-facing reason
+ok 36 - SEC-02 uploaded PDFs and unknown types are refused with a user-facing reason
+  ---
+  duration_ms: 1.400275
+  type: 'test'
+  ...
+# Subtest: SEC-02 CSV parser limits: header problems and stray quotes are reported
+ok 37 - SEC-02 CSV parser limits: header problems and stray quotes are reported
+  ---
+  duration_ms: 0.547474
+  type: 'test'
+  ...
+# Subtest: SEC-05 browser audit chain detects an edited event (tamper-evident, not tamper-proof)
+ok 38 - SEC-05 browser audit chain detects an edited event (tamper-evident, not tamper-proof)
+  ---
+  duration_ms: 2.602206
+  type: 'test'
+  ...
+# Subtest: SHA-256 implementation matches known vectors
+ok 39 - SHA-256 implementation matches known vectors
+  ---
+  duration_ms: 0.518469
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 323.883747

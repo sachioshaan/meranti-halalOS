@@ -1,0 +1,18 @@
+gate rc=0 0s
+onboarding rc=0 0s
+report-onboarding rc=0 5s
+regression rc=0 13s
+v010 rc=0 22s
+studio rc=0 11s
+m309 rc=0 2s
+modern-light rc=0 13s
+modern-light-v2 rc=0 2s
+restore-core rc=0 2s
+assistant rc=0 5s
+assistant-fix rc=0 7s
+m1211 rc=0 8s
+extension rc=0 2s
+client-ready rc=0 4s
+experience rc=0 10s
+hdi-parsers rc=0 0s
+DONE

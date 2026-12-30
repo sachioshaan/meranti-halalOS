@@ -1,0 +1,61 @@
+PASS AT-01 the application offers Assistant actions
+PASS AT-01 foreign, unknown and not-filed applications are refused without creating a workflow (direct call)
+PASS AT-01 an ineligible role gets no workflow (direct call)
+PASS AT-01 suppliers have no Assistant
+PASS ASSISTANT no page error and no request to another host
+PASS AT-02 review workspace shows list and detail side by side
+PASS AT-02 list and count agree
+PASS AT-02 only open decisions are listed
+PASS AT-02 the detail names the source or says that none is recorded
+PASS AT-02 an unsaved decision asks before leaving
+PASS AT-02 review cannot be confirmed with an open decision (direct call)
+PASS AT-02 saving decides exactly one record
+PASS AT-02 decisions and the selected record survive a reload
+PASS AT-02 every record is decided by a person
+PASS AT-23 an import that fails in the middle is rolled back (fault injected)
+PASS AT-02 the import creates one historical application and a repeat creates none
+PASS HDI no page error and no request to another host
+PASS AT-03 each open item has an action
+PASS AT-03 only the edited item changes
+PASS AT-04 asking again opens the existing request
+PASS AT-04 delivery is not acceptance: readiness stays open until the review
+PASS READY no page error and no request to another host
+PASS AT-08 the migration is idempotent (direct call)
+PASS AT-08 a facility without an owner is quarantined, never given to the signed-in company (direct call)
+PASS AT-08 a record of one company is not listed in another
+PASS AT-08 another company cannot verify it (direct call)
+PASS AT-09 the activity view of Harbor shows nothing of Nusantara
+PASS AT-09 the activity CSV holds only rows of the active company
+PASS SCOPE no page error and no request to another host
+PASS AT-12 aina: every dashboard number equals its list (4 cards)
+PASS AT-12 hana: every dashboard number equals its list (4 cards)
+PASS AT-12 siti: every dashboard number equals its list (1 cards)
+PASS AT-11 the priority is shown once
+PASS AT-13 supplier certificates are not presented as renewable applications
+PASS KPI no page error and no request to another host
+PASS AT-15 fifteen demo identities
+PASS AT-15 each identity opens its own home
+PASS AT-21 no identity can submit, approve, hand off or link in an application of another company (direct call)
+PASS AT-21 R&D cannot approve or file (direct call)
+PASS AT-21 unknown actions are denied
+PASS AT-21 Supplier Sales cannot register evidence, renew a certificate or notify a change (direct call)
+PASS AT-15 the platform operator cannot act for a company (direct call)
+PASS ROLES no page error and no request to another host
+PASS AT-17 the new screens are translated in Japanese and Malay
+PASS AT-17 switching languages changes no record and keeps the selected application
+PASS LOCALE no page error and no request to another host
+PASS AT-29 axe WCAG 2.2 A/AA: no violation on 7 screens in 3 languages (automated scan, not a certification)
+PASS AT-29 the dashboard cards are reachable with the keyboard
+PASS AT-29 Enter opens the list
+PASS A11Y no page error and no request to another host
+PASS AT-16 768px: no sideways scrolling on 8 screens
+PASS AT-16 768px: an application can be created and saved
+PASS MOBILE768 no page error and no request to another host
+PASS AT-16 390px: no sideways scrolling on 8 screens
+PASS AT-16 390px: an application can be created and saved
+PASS MOBILE390 no page error and no request to another host
+PASS AT-16 360px: no sideways scrolling on 8 screens
+PASS AT-16 360px: an application can be created and saved
+PASS MOBILE360 no page error and no request to another host
+
+59/59 completion checks passed (chromium)

@@ -1,0 +1,80 @@
+
+> meranti-demo-095@0.9.5 test:hdi-parsers
+> node --test tests/hdi-parsers.test.mjs
+
+TAP version 13
+# Subtest: HDI-P01 every sample in the library parses to the status declared in the manifest
+ok 1 - HDI-P01 every sample in the library parses to the status declared in the manifest
+  ---
+  duration_ms: 57.902493
+  type: 'test'
+  ...
+# Subtest: HDI-002 CSV: real content, quoted values, BOM, dd/mm/yyyy normalised to ISO, location = row/column
+ok 2 - HDI-002 CSV: real content, quoted values, BOM, dd/mm/yyyy normalised to ISO, location = row/column
+  ---
+  duration_ms: 3.294753
+  type: 'test'
+  ...
+# Subtest: HDI-003 XLSX: shared strings, inline strings and cached formula values are read; formulas are never evaluated
+ok 3 - HDI-003 XLSX: shared strings, inline strings and cached formula values are read; formulas are never evaluated
+  ---
+  duration_ms: 15.307532
+  type: 'test'
+  ...
+# Subtest: HDI-004 text PDF: Flate content streams, page tree order, "Label: value" lines and "a | b" tables with page/line locations
+ok 4 - HDI-004 text PDF: Flate content streams, page tree order, "Label: value" lines and "a | b" tables with page/line locations
+  ---
+  duration_ms: 13.15497
+  type: 'test'
+  ...
+# Subtest: HDI-P02 JSON export: schema and version are checked; unknown structures are refused
+ok 5 - HDI-P02 JSON export: schema and version are checked; unknown structures are refused
+  ---
+  duration_ms: 3.726936
+  type: 'test'
+  ...
+# Subtest: HDI-005 application fields, products, ingredients, certificates and BOM are assembled across documents (scenario A)
+ok 6 - HDI-005 application fields, products, ingredients, certificates and BOM are assembled across documents (scenario A)
+  ---
+  duration_ms: 15.581535
+  type: 'test'
+  ...
+# Subtest: HDI-009 missing, invalid and conflicting values are detected; nothing is assumed (scenarios A and C)
+ok 7 - HDI-009 missing, invalid and conflicting values are detected; nothing is assumed (scenarios A and C)
+  ---
+  duration_ms: 10.270143
+  type: 'test'
+  ...
+# Subtest: HDI-010 unsupported values are rejected: unknown scheme, impossible date, unknown type
+ok 8 - HDI-010 unsupported values are rejected: unknown scheme, impossible date, unknown type
+  ---
+  duration_ms: 0.388051
+  type: 'test'
+  ...
+# Subtest: HDI-014 corrupted, empty, image, scanned, macro, encrypted, oversize and zip-bomb files are reported, never crash
+ok 9 - HDI-014 corrupted, empty, image, scanned, macro, encrypted, oversize and zip-bomb files are reported, never crash
+  ---
+  duration_ms: 318.212892
+  type: 'test'
+  ...
+# Subtest: HDI-P03 markup and formulas in cells stay inert text with a warning
+ok 10 - HDI-P03 markup and formulas in cells stay inert text with a warning
+  ---
+  duration_ms: 7.358986
+  type: 'test'
+  ...
+# Subtest: HDI-P04 human corrections and "Unknown" decisions override extracted values in the assembled candidate
+ok 11 - HDI-P04 human corrections and "Unknown" decisions override extracted values in the assembled candidate
+  ---
+  duration_ms: 2.277387
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 527.873706

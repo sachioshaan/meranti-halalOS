@@ -1,0 +1,87 @@
+
+> meranti-demo-095@0.9.5 test:v010
+> node tests/v010.e2e.mjs
+
+PASS ONB-01 First-time visitor sees onboarding before the Dashboard
+PASS ONB-08 Mandatory validation gives actionable errors (what / why / next)
+PASS ONB-05a Choosing a scheme shows its applicability summary, marked VALIDATION REQUIRED
+PASS ONB-04 Repeated Save does not create duplicate records
+PASS ONB-03 Save & exit resumes the same step and organization
+PASS ONB-07 Optional missing documents do not block workspace access
+PASS ONB-02 Existing activated user reaches the Dashboard
+PASS ONB-ERR No uncaught JavaScript errors in onboarding
+PASS ONB-05 All 9 scheme choices persist on the organization and facility and are shown after activation
+PASS ONB-05-ERR No uncaught JavaScript errors across nine registrations
+PASS ACT-01 Activation is three separate dimensions; Setup Ready is not First Value
+PASS ONB-06 All 3 onboarding paths reach First Value with a recorded outcome (actor, org, time, source task)
+PASS ACT-02 Connect path requires evidence review before the response; nothing is shared
+PASS ACT-ERR No uncaught JavaScript errors in activation paths
+PASS DOC-01 Six sample company documents can be registered individually or in bulk
+PASS DOC-02 Duplicated documents and duplicated rows are detected
+PASS DOC-03 Unknown classification cannot silently become a certificate
+PASS DOC-11 PDF intake shows the exact Mode C message; extraction method is from the enumeration
+PASS DOC-05 Invalid calendar dates are rejected
+PASS DOC-06 Reviewer corrections invalidate stale verification
+PASS DOC-10 XLSX import uses the PR #1 parser: deflated workbook read, Excel serial dates converted, formulas never evaluated; macro, corrupt and fake files refused
+PASS SEC-02 Unsupported and malformed uploads fail safely with an explanation
+PASS DOC-07 Review shows information origin and editing controls in sections A–E
+PASS DOC-08 Import candidates do not become approved evidence automatically
+PASS DOC-12 Defer and reject keep the row out of the record without approving it
+PASS DOC-ERR No uncaught JavaScript errors in intake
+PASS DOC-09 CSV import remains functional
+PASS DOC-04 Expired certificates are identified
+PASS CERT-01 Certificate table separates Document | Stated expiry | Date status | Evidence review | Issuer/scope | Next action and never says "Valid"
+PASS CERT-02 “Expiring soon” window is configurable (30/60/90), audited, and every count uses it
+PASS CERT-03 Certificate detail shows date, evidence and issuer/scope separately, next action and history, with the not-authenticity disclaimer
+PASS CERT-04 An expired date caps evidence at Insufficient Evidence even when every dimension is verified; a mismatch is recorded; history keeps both reviews
+PASS CERT-05 Only HE/QA of the buyer can record a certificate review
+PASS CERT-06 An expired linked certificate offers “Request renewal” that opens the request form with the certificate pre-selected
+PASS CERT-ERR No uncaught JavaScript errors in certificate paths
+PASS AUTH-01 Buyer A data is not visible to Buyer B (requests, certificates, work items)
+PASS AUTH-02 Supplier cannot view Buyer-private BOM/SKU (dashboard, certificates, request, setup, assistant)
+PASS AUTH-03 Unauthorized user (QA) cannot publish
+PASS AUTH-04 Organization switching cannot bypass membership
+PASS AUTH-05 Revoked Grant blocks new Delivery and is explained as a blocker
+PASS CN-01 Connect workflow follows the required approval sequence (no early delivery/closure; QA before HE)
+PASS CN-04 Closed request projects as Completed with every step done, section tabs, related records and audit-based activity
+PASS CN-02 BOM revision reopens dependent review
+PASS CN-03 Existing evidence and decision history are retained
+PASS INV-01 Supplier invites a buyer; only the buyer HE/Procurement can accept; acceptance creates a relationship but no grant
+PASS INV-02 Revoking a relationship blocks new deliveries and keeps history
+PASS AUTH-ERR No uncaught JavaScript errors in authorization and Connect paths
+PASS DOM-01 Stale approval and duplicate publish are denied; one authoritative record
+PASS DOM-02 Existing stored data loads unchanged after reload (additive fields only, no destructive migration)
+PASS AI-05 AI project conversations persist across reload and stay inside their organization
+PASS DOM-ERR No uncaught JavaScript errors in integrity paths
+PASS TASK-01 Task is generated from a source record (expired certificate → work item linked to the document)
+PASS TASK-02 Duplicate imports do not create duplicate Tasks
+PASS TASK-05 Dashboard priority links to the correct workflow
+PASS TASK-03 Completing a Task updates the authoritative record (document) and the work item
+PASS TASK-04 Task completion does not imply halal approval
+PASS TASK-06 Ranking is deterministic: critical blocker → overdue → high → due-dated → other
+PASS TASK-07 Dashboard KPI equals the filtered list it opens; certificate and SKU counts are separate; alerts come from data
+PASS TASK-ERR No uncaught JavaScript errors in task paths
+PASS CAPA-01 CAPA has 7 steps with severity, assignee and due date; invalid dates rejected; history kept
+PASS CAPA-02 CAPA cannot be closed before QA verification
+PASS CAPA-ERR No uncaught JavaScript errors in CAPA
+PASS AI-01 Guidance only uses the acting organization’s records
+PASS AI-02 Multiple conversations remain separated by project
+PASS AI-03 In-page guidance explains the blocker and the next action, labelled simulated
+PASS AI-04 Assistant never claims official certification approval
+PASS AI-ERR No uncaught JavaScript errors in assistant paths
+PASS UX-01 Core paths work at 360/390/768/1024/1280/1440 px without page overflow; mobile menu collapses, opens and closes after navigation
+PASS REG-01 All existing Halal OS screens remain navigable from the menu (Buyer HE)
+PASS UX-02 English, Bahasa Melayu (draft) and Japanese navigation remain functional
+PASS I18N-02 Switching language keeps entered form values
+PASS I18N-01 Bahasa Melayu coverage auditor runs and reports untranslated strings (Malay is a draft, not verified)
+PASS UX-04 Dialogs take focus, keep Tab inside and close with Escape
+PASS UX-03 axe-core WCAG 2.2 A/AA: no serious or critical findings on the new v0.10.0 screens
+PASS REG-03 No uncaught JavaScript errors in core user journeys (whole v0.10.0 suite)
+PASS SCN-A Scenario A — New SME: register → purpose → sample data → first task shown → first task completed, using visible buttons
+PASS SCN-B Scenario B — Expired certificate: alert → filtered list → affected SKU → renewal request with context → new evidence → review → record updated
+PASS SCN-C Scenario C — Supplier QA sees the request, reviews the certificate, grants permission and can read recipient, item, version and scope
+PASS SCN-D Scenario D — Distributor: no grant → delivery refused and logged; with grant → delivered within scope; history visible
+PASS SCN-E Scenario E — Buyer receives, maps, assesses; QA verifies; HE closes internally; history shows the order
+PASS SCN-F Scenario F — the Connect flow and every menu screen operate in English, Bahasa Melayu and Japanese
+PASS SCN-G Scenario G — required field, invalid date, duplicate, expired certificate, permission denied, revoked grant, invalid file, back navigation and interrupted onboarding are all explained and recoverable without data loss
+RESULT 82 / 82

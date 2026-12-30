@@ -1,0 +1,76 @@
+{
+  "at": "2026-12-28T08:14:22.777Z",
+  "steps": [
+    {
+      "name": "banner visible on load",
+      "ok": true
+    },
+    {
+      "name": "UI-01 confirm company and facility (Org Admin)",
+      "ok": true
+    },
+    {
+      "name": "UI-02 scope draft and approve",
+      "ok": true
+    },
+    {
+      "name": "UI-03 import sample CSV (Procurement)",
+      "ok": true
+    },
+    {
+      "name": "UI-03 duplicate job is prevented",
+      "ok": true
+    },
+    {
+      "name": "UI-04 confirm mapping",
+      "ok": true
+    },
+    {
+      "name": "UI-05 Procurement fixes missing issuer and unknown SKU",
+      "ok": true
+    },
+    {
+      "name": "UI-05 QA resolves duplicates/expiry and verifies",
+      "ok": true
+    },
+    {
+      "name": "UI-06 relationships render with Unknown coverage",
+      "ok": true
+    },
+    {
+      "name": "UI-07 QA cannot publish (button disabled, role check)",
+      "ok": true
+    },
+    {
+      "name": "UI-07 HE approves and publishes",
+      "ok": true
+    },
+    {
+      "name": "UI-07 not activated until task done, then complete first task",
+      "ok": true
+    },
+    {
+      "name": "UI-08 reversal blocked by dependents shows next steps",
+      "ok": true
+    },
+    {
+      "name": "Opens in English; switch to Japanese and back keeps state",
+      "ok": true
+    },
+    {
+      "name": "Reload resumes on the same screen and data",
+      "ok": true
+    },
+    {
+      "name": "Other-company persona sees no Org A data",
+      "ok": true
+    },
+    {
+      "name": "No page/console errors",
+      "ok": true
+    }
+  ],
+  "pass": 17,
+  "fail": 0
+}
+39/39 passed; e2e 17/17 → TEST_REPORT.md
