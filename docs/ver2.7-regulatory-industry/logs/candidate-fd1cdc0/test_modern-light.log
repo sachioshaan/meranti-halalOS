@@ -1,0 +1,13 @@
+PASS ML-01 Modern Light is the default theme (data-theme on <html>) — {"theme":"modern-light","bg":"#fafaf7","surface":"#ffffff","action":"#213f35","navActive":"#e8eee9","legacyPine":"#213f35","brandPine":"#213f35","legacyMuted":"#56645c","textSecondary":"#56645c"}
+PASS ML-02 foundation and semantic tokens resolve
+PASS ML-03 legacy variable names alias the semantic tokens (earlier layers keep working)
+PASS ML-04 light sidebar with one outline SVG icon per group and no text-symbol icons — {"svg":7,"groups":7,"symbolIcons":0,"current":true,"sideBg":"rgb(246, 244, 236)","picker":false}
+PASS ML-05 active page is marked (aria-current) and no theme picker is shipped
+PASS ML-06 sidebar collapse is a UI preference only: own storage key, labelled icon buttons, business state unchanged — {"on":true,"pref":"collapsed","labels":true,"off":true,"pref2":"expanded","stateUnchanged":true}
+PASS ML-07 dashboard greets the signed-in demo identity; title unchanged — {"g":"Welcome back, Aina","h1":"My dashboard"}
+PASS ML-08 no visible text below 12 px on any manufacturer screen
+PASS ML-09 axe WCAG 2.2 A/AA: 0 violations on 12 screens × EN/JA/BM — {}
+PASS ML-10 phone navigation is a drawer with ≥ 44 px touch targets — {"hidden":true,"overlay":true,"target":44}
+PASS ML-11 no horizontal overflow at 360/390/768/1024/1280/1440 px — {}
+PASS ML-00 no page errors
+RESULT 12 / 12

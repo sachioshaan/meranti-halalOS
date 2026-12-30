@@ -1,0 +1,25 @@
+// Screenshots of the restored Halal OS screens. Usage: BASE=http://localhost:8096/ node tests/rs-screens.mjs <outdir>
+import { chromium } from 'playwright';
+const BASE = process.env.BASE || 'http://localhost:8096/', out = process.argv[2] || 'docs/restore-core-halal-os/screenshots';
+const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto(BASE); await p.evaluate(() => localStorage.clear()); await p.goto(BASE);
+await p.evaluate(() => { login('aina'); r071ExploreSample(); v02Role('farah', 'BUY-A'); v07Sample(); v02Role('aina', 'BUY-A'); });
+const shot = async (name, fn) => { await p.evaluate(fn); await p.waitForTimeout(80); await p.screenshot({ path: `${out}/${name}.png`, fullPage: false }); };
+await shot('01-applications', () => { S.rsApp = null; v06Navigate('apps'); });
+await shot('02-new-application', () => { S.rsNew = true; S.rsNewType = 'New'; v06Navigate('apps'); });
+await shot('03-app-overview', () => { S.rsNew = false; S.rsApp = 'APP-2409'; S.rsTab = 'overview'; v06Navigate('apps'); });
+await shot('04-app-products', () => { S.rsTab = 'products'; rsMyhiSync('APP-2409'); S.rsTab = 'products'; render(); });
+await shot('05-app-declarations', () => { S.rsTab = 'declarations'; render(); });
+await shot('06-app-review', () => { S.rsTab = 'review'; render(); });
+await shot('07-app-package', () => { S.rsTab = 'package'; render(); });
+await shot('08-schemes', () => { S.rsApp = null; v06Navigate('schemes'); });
+await shot('09-approval-settings', () => v06Navigate('approvals'));
+await shot('10-integrations', () => v06Navigate('integrations'));
+await shot('11-ihcs', () => v06Navigate('ihcs'));
+await shot('12-audit-capa', () => { v06Navigate('auditboard'); document.querySelector('.rs-audit, [id=rs-aud-title]')?.scrollIntoView(); });
+await shot('13-governance', () => v06Navigate('governance'));
+await shot('14-reports', () => v06Navigate('reports'));
+await shot('15-facilities', () => v06Navigate('facilities'));
+await shot('16-members-escalation', () => { v06Navigate('governance'); document.querySelector('#rs-inv-name')?.scrollIntoView(); });
+await shot('17-premises-applications', () => { v02Role('rahim', 'PREM-A'); S.rsApp = null; S.rsNew = true; S.rsNewType = 'New'; v06Navigate('apps'); });
+await b.close(); console.log('ok');

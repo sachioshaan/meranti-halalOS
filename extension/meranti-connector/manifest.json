@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "MERANTI Connector PoC (mock portal only)",
+  "short_name": "MERANTI Connector PoC",
+  "version": "0.1.0",
+  "description": "Proof of concept: fills the fictional MOCK MYeHALAL training form from an approved, synthetic MERANTI transfer package. Works only on the mock portal. No government site, no credentials, no submission.",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel"],
+  "host_permissions": [
+    "http://localhost/mock-portal/*",
+    "http://127.0.0.1/mock-portal/*"
+  ],
+  "background": { "service_worker": "sw.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "MERANTI Connector PoC — open side panel" },
+  "content_scripts": [
+    {
+      "matches": ["http://localhost/mock-portal/*", "http://127.0.0.1/mock-portal/*"],
+      "js": ["fieldmaps.js", "adapter.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

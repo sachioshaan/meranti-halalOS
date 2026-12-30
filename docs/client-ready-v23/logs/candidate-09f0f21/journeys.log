@@ -1,0 +1,140 @@
+
+> meranti-demo-095@0.9.5 test:journeys
+> node tests/journeys.e2e.mjs
+
+
+# J1 Renewal of an existing certification
+PASS J1 historical application retrieved as a historical record, not as a filing
+PASS J1 dashboard priority names the real renewal candidate
+PASS J1 double click opens one renewal workflow
+PASS J1 renewal draft is a new linked application
+PASS J1 Assistant session and return link survive a reload
+PASS J1 readiness opens the exact certificate and focuses its first review field
+PASS J1 request form shows the supplier product and the application
+PASS J1 request is linked to the application
+PASS J1 supplier side never sees the buyer application id
+PASS J1 request closed after QA and HE
+PASS J1 returns to the evidence tab of the same application
+PASS J1 formulation change created an impact assessment
+PASS J1 readiness is complete
+PASS J1 approved for filing after QA and HE
+PASS J1 a change after approval removes the approval
+PASS J1 the connector session is resumed, not duplicated
+PASS J1 stale package is refused by the connector
+PASS J1 approved again after re-review
+PASS J1 mock form filled, re-read and verified; nothing submitted
+PASS J1 simulated handoff recorded in the history
+PASS J1 state is the same after reload
+PASS J1 base record unchanged
+PASS J1 no page errors
+
+# J2 First-time company from an empty workspace, without Connect
+PASS J2 new organization starts without seed records
+PASS J2 Applications opens for a new organization
+PASS J2 Assistant opens from the new workspace and returns to Applications
+PASS J2 readiness opens the form for the missing first record
+PASS J2 no evidence yet: the screen offers to add it
+PASS J2 duplicate supplier ingredient refused
+PASS J2 product and BOM created
+PASS J2 ingredient verified only after the certificate review
+PASS J2 invited QA signs in to the same organization only
+PASS J2 readiness is complete
+PASS J2 approved for filing
+PASS J2 the dashboard number equals the list it opens
+PASS J2 everything is kept after a reload
+PASS J2 no Connect relationship, request or grant was needed
+PASS J2 another company cannot see the private supplier
+PASS J2 another company cannot see the application
+PASS J2 no page errors
+
+# J3 Expiring supplier certificate, from the dashboard to a renewed and accepted version
+PASS J3 alert number equals the filtered certificate list
+PASS J3 the renewal request is prefilled
+PASS J3 a second renewal opens the existing request
+PASS J3 buyer compares the new and the previous certificate
+PASS J3 a return needs a reason
+PASS J3 returned delivery is no longer usable
+PASS J3 buyer still sees the last accepted version
+PASS J3 request closed
+PASS J3 new version in force, old one kept in the history
+PASS J3 only the affected SKU and application were assessed
+PASS J3 unrelated supplier products unchanged
+PASS J3 the evidence item of the application is ready
+PASS J3 audit trail covers request, renewal, return, delivery and closure
+PASS J3 Procurement sees the certificate but no internal review action
+PASS J3 no page errors
+
+# J4 Supplier ingredient change notice to impact, decision and CAPA
+PASS J4 a notice without a reason is refused
+PASS J4 notice keeps old and new version with the reason
+PASS J4 supplier does not see the buyer assessment
+PASS J4 Procurement cannot open the assessment
+PASS J4 the change is on the QA dashboard
+PASS J4 impact lists ingredients, SKUs and applications of this company only
+PASS J4 a second assessment of the same notice is not offered
+PASS J4 the application is blocked by the open impact
+PASS J4 closing needs the CAPA decision first
+PASS J4 open CAPA number equals the open items list
+PASS J4 QA cannot close the CAPA
+PASS J4 CAPA closed by the Halal Executive after QA verification
+PASS J4 another buyer decides independently
+PASS J4 no page errors
+
+# J5 Amendment of an approved application: save, reject, correct, approve, hand off
+PASS J5 base application approved and handed off (simulated)
+PASS J5 amendment form is based on the approved application
+PASS J5 amendment is a new record with the scope reused
+PASS J5 draft is kept after save and reload
+PASS J5 amendment is ready for review
+PASS J5 the submitter cannot approve before QA
+PASS J5 rejecting needs a comment
+PASS J5 rejected with the reason kept
+PASS J5 Procurement cannot prepare the amendment
+PASS J5 corrected amendment approved in a second round
+PASS J5 amendment handed off (simulated)
+PASS J5 approved predecessor unchanged
+PASS J5 rejection stays in the history
+PASS J5 no page errors
+
+# J6 Role and scheme applicability: nine schemes, premises, OEM, Halal OS only, Connect only
+PASS J6 PR: start, edit, save, reload, review and approve
+PASS J6 PM: start, edit, save, reload, review and approve
+PASS J6 SC03: start, edit, save, reload, review and approve
+PASS J6 SC04: start, edit, save, reload, review and approve
+PASS J6 SC05: start, edit, save, reload, review and approve
+PASS J6 SC06: start, edit, save, reload, review and approve
+PASS J6 SC07: start, edit, save, reload, review and approve
+PASS J6 OEM: start, edit, save, reload, review and approve
+PASS J6 SC09: start, edit, save, reload, review and approve
+PASS J6 nine schemes covered, each marked as a proposal to be validated
+PASS J6 scheme guide says validation is required
+PASS J6 food premises prepare their own application
+PASS J6 premises do not see the manufacturer applications
+PASS J6 Procurement: approval settings are read only
+PASS J6 R&D: approval settings are read only
+PASS J6 Supplier: no buyer applications
+PASS J6 Distributor: no buyer applications
+PASS J6 Distributor: no buyer CAPA
+PASS J6 direct request has no distributor
+PASS J6 Connect only, direct: request to closure without an application
+PASS J6 a direct request of another buyer is not visible
+PASS J6 Connect only, through the distributor: request to closure
+PASS J6 brand owner opens a working home
+PASS J6 OEM opens a working home
+PASS J6 no page errors
+
+# SYNC Reconciliation with the three simulated systems
+PASS SYNC MYeHALAL: result is labelled simulated and non-live
+PASS SYNC MYeHALAL: decisions are kept after a reload
+PASS SYNC MYeHALAL: reconciliation completed
+PASS SYNC MyHALALINGREDIENTS: result is labelled simulated and non-live
+PASS SYNC MyHALALINGREDIENTS: decisions are kept after a reload
+PASS SYNC MyHALALINGREDIENTS: reconciliation completed
+PASS SYNC e-Cert: result is labelled simulated and non-live
+PASS SYNC e-Cert: decisions are kept after a reload
+PASS SYNC e-Cert: reconciliation completed
+PASS SYNC no MERANTI record was overwritten
+PASS SYNC Procurement has no reconciliation decision
+PASS SYNC no page errors
+
+120/120 journey checks passed (chromium)

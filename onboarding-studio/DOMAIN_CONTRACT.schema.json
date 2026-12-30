@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://meranti.example/schemas/onboarding-domain-contract-0.1.json",
+  "title": "MERANTI Onboarding Studio v0.1 → MERANTI domain adapter payload",
+  "description": "Contract between the standalone Onboarding Studio fixture domain and a future MERANTI main-app adapter. v0.1 only produces this payload; it is never sent. Synthetic data only.",
+  "type": "object",
+  "required": ["schemaVersion", "generatedFor", "synthetic", "entities", "events", "tasks"],
+  "properties": {
+    "schemaVersion": { "const": "meranti-domain-contract/0.1" },
+    "generatedFor": { "type": "string", "description": "organizationId of the tenant; every entity must carry the same organizationId" },
+    "synthetic": { "const": true },
+    "entities": {
+      "type": "object",
+      "required": ["Supplier", "SupplierProduct", "Certificate", "BuyerIngredient", "BOMLink", "SKU", "Application", "DocumentVersion"],
+      "properties": {
+        "Supplier": { "type": "array", "items": { "$ref": "#/$defs/Supplier" } },
+        "SupplierProduct": { "type": "array", "items": { "$ref": "#/$defs/SupplierProduct" } },
+        "Certificate": { "type": "array", "items": { "$ref": "#/$defs/Certificate" } },
+        "BuyerIngredient": { "type": "array", "items": { "$ref": "#/$defs/BuyerIngredient" } },
+        "BOMLink": { "type": "array", "items": { "$ref": "#/$defs/BOMLink" } },
+        "SKU": { "type": "array", "items": { "$ref": "#/$defs/SKU" } },
+        "Application": { "type": "array", "items": { "$ref": "#/$defs/Application" } },
+        "DocumentVersion": { "type": "array", "items": { "$ref": "#/$defs/DocumentVersion" } }
+      }
+    },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/ChangeEventEnvelope" } },
+    "tasks": { "type": "array", "items": { "$ref": "#/$defs/Task" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["active", "reversal_requested", "reversed"] },
+    "sourceRef": { "type": "object", "required": ["jobId", "recordId"], "properties": { "jobId": { "type": "string" }, "recordId": { "type": "string" } } },
+    "Supplier": { "type": "object", "required": ["id", "organizationId", "name", "version", "status"], "properties": { "id": { "$ref": "#/$defs/id" }, "organizationId": { "type": "string" }, "name": { "type": "string" }, "version": { "type": "integer", "minimum": 1 }, "status": { "$ref": "#/$defs/status" }, "sourceRef": { "$ref": "#/$defs/sourceRef" } } },
+    "SupplierProduct": { "type": "object", "required": ["id", "organizationId", "ownerOrganizationId", "supplierId", "name", "version", "status"], "properties": { "id": { "$ref": "#/$defs/id" }, "organizationId": { "type": "string", "description": "tenant that recorded it" }, "ownerOrganizationId": { "type": ["string", "null"], "description": "supplier tenant when the supplier itself verified it (P1); null = recorded by buyer only" }, "supplierId": { "type": "string" }, "name": { "type": "string" }, "version": { "type": "integer" }, "status": { "$ref": "#/$defs/status" } } },
+    "Certificate": { "type": "object", "required": ["id", "organizationId", "supplierProductId", "issuer", "number", "scope", "validFrom", "validUntil", "evidenceStatus", "documentVersionId", "version", "status"], "properties": { "id": { "$ref": "#/$defs/id" }, "organizationId": { "type": "string" }, "supplierProductId": { "type": "string" }, "issuer": { "type": "string" }, "number": { "type": "string" }, "scope": { "type": "string" }, "validFrom": { "type": "string", "format": "date" }, "validUntil": { "type": "string", "format": "date" }, "evidenceStatus": { "type": "string", "enum": ["valid", "expired_retained"], "description": "stored data vs. valid business evidence are separate states" }, "documentVersionId": { "type": "string" }, "version": { "type": "integer" }, "status": { "$ref": "#/$defs/status" }, "sourceRef": { "$ref": "#/$defs/sourceRef" } } },
+    "BuyerIngredient": { "type": "object", "required": ["id", "organizationId", "buyerOrganizationId", "name", "supplierProductRef", "approvalStatus", "version", "status"], "properties": { "id": { "$ref": "#/$defs/id" }, "organizationId": { "type": "string" }, "buyerOrganizationId": { "type": "string" }, "name": { "type": "string" }, "supplierProductRef": { "type": "string" }, "approvalStatus": { "type": "string", "enum": ["approved_for_use", "re_evaluation_required"] }, "version": { "type": "integer" }, "status": { "$ref": "#/$defs/status" } } },
+    "BOMLink": { "type": "object", "required": ["id", "organizationId", "ingredientId", "skuId", "version", "status"], "properties": { "id": { "$ref": "#/$defs/id" }, "organizationId": { "type": "string" }, "ingredientId": { "type": "string" }, "skuId": { "type": "string" }, "version": { "type": "integer" }, "status": { "$ref": "#/$defs/status" } } },
+    "SKU": { "type": "object", "required": ["id", "organizationId", "code", "name"], "properties": { "id": { "$ref": "#/$defs/id" }, "organizationId": { "type": "string" }, "code": { "type": "string" }, "name": { "type": "string" }, "bomCoverage": { "type": "string", "enum": ["unknown", "confirmed_complete"] } } },
+    "Application": { "type": "object", "required": ["id", "organizationId", "facilityId"], "properties": { "id": { "$ref": "#/$defs/id" }, "organizationId": { "type": "string" }, "facilityId": { "type": "string" }, "skuCodes": { "type": "array", "items": { "type": "string" } } } },
+    "DocumentVersion": { "type": "object", "required": ["id", "organizationId", "documentId", "version", "hash"], "properties": { "id": { "$ref": "#/$defs/id" }, "organizationId": { "type": "string" }, "documentId": { "type": "string" }, "version": { "type": "integer" }, "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" } } },
+    "ChangeEventEnvelope": { "type": "object", "required": ["eventId", "idempotencyKey", "schemaVersion", "organizationId", "type", "entityId", "newVersion", "impactStatus", "occurredAt"], "properties": { "eventId": { "type": "string" }, "idempotencyKey": { "type": "string", "description": "consumers must ignore an event whose key they already applied" }, "schemaVersion": { "const": "meranti-domain-contract/0.1" }, "organizationId": { "type": "string" }, "type": { "const": "ChangeEvent" }, "entityId": { "type": "string" }, "oldVersion": { "type": ["integer", "null"] }, "newVersion": { "type": "integer" }, "impactStatus": { "type": "string", "enum": ["new_record", "impacted", "unknown", "not_impacted", "reversed", "restored"], "description": "unknown is never equivalent to not_impacted" }, "occurredAt": { "type": "string", "format": "date-time" } } },
+    "Task": { "type": "object", "required": ["id", "organizationId", "sourceEventId", "state", "type"], "properties": { "id": { "type": "string" }, "organizationId": { "type": "string" }, "sourceEventId": { "type": "string", "description": "one task per source event (idempotent)" }, "state": { "type": "string", "enum": ["open", "done"] }, "type": { "type": "string", "enum": ["first_expiry_check", "re_evaluate_approval"] } } }
+  }
+}

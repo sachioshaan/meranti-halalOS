@@ -1,0 +1,325 @@
+PASS [RULES] B001 the library lists requirements with version, source and clause
+PASS [RULES] B001 E2E01 the version in force follows the effective date (31 March and 1 April 2026)
+PASS [RULES] B001 a requirement shows its source link, clause, state and VALIDATION REQUIRED
+PASS [RULES] B001 negative: a link without https is refused and the entries stay on the screen
+PASS [RULES] B001 a revision is saved as a draft
+PASS [RULES] B001 E2E01 an unreviewed revision changes nothing
+PASS [RULES] B001 negative: the person who submitted cannot accept (direct call)
+PASS [RULES] B001 E2E01 after another person accepts it, the new version is in force for this company
+PASS [RULES] B001 the revision survives a reload
+PASS [RULES] B001 E2E01 another company keeps the built-in version
+PASS [RULES] B002 an impact assessment lists the facilities, applications and records of the company
+PASS [RULES] B002 negative: it cannot be closed while a line is undecided
+PASS [RULES] B002 an affected record needs a finished task
+PASS [RULES] B002 E2E01 a second person closes the assessment
+PASS [RULES] B002 the built-in versions are untouched and old versions stay visible
+PASS [RULES] B001 E2E01 rollback: retiring the revision brings the earlier version back and keeps the record
+PASS [RULES] B001 negative: Procurement cannot record a revision (direct call)
+PASS [RULES] RULES no page error and no request to another host
+PASS [MONITOR] B003 E2E02 a monitoring plan shows that the tests apply, which ones and who samples
+PASS [MONITOR] B003 the next sample date appears as a task
+PASS [MONITOR] B003 E2E02 a product outside the rule needs no sampling fields and is not forced
+PASS [MONITOR] B003 negative: no test can be planned for a product outside the rule
+PASS [MONITOR] B004 negative: a sampling date in the future is refused
+PASS [MONITOR] B004 E2E02 an unclear result keeps the test unresolved
+PASS [MONITOR] B004 negative: the person who entered the result cannot accept it (direct call)
+PASS [MONITOR] B004 E2E02 another person accepts a complete result
+PASS [MONITOR] B004 the report is due on the 15th of the next month, also over the year end
+PASS [MONITOR] B004 E2E02 the report is recorded as simulated
+PASS [MONITOR] B003 E2E02 after the first complete test the plan asks for porcine DNA only
+PASS [MONITOR] B004 negative: a detected result cannot be accepted
+PASS [MONITOR] B004 a CAPA opens from the result
+PASS [MONITOR] B004 the rejected test stays in the history
+PASS [MONITOR] B003 B004 negative: Procurement cannot plan or record tests (direct call)
+PASS [MONITOR] MONITOR no page error and no request to another host
+PASS [CONTROL] B005 negative: the same complaint cannot be registered twice
+PASS [CONTROL] B005 an urgent complaint is a high task
+PASS [CONTROL] B005 E2E03 negative: it cannot be closed before the CAPA exists
+PASS [CONTROL] B005 E2E03 a retry returns the same CAPA
+PASS [CONTROL] B005 E2E03 negative: it cannot be closed while the CAPA is open
+PASS [CONTROL] B005 E2E03 after the CAPA is verified and closed, the Halal Executive closes the complaint
+PASS [CONTROL] B005 E2E03 negative: R&D cannot close or reopen a complaint (direct call)
+PASS [CONTROL] B006 negative: an end date before the start is refused
+PASS [CONTROL] B006 E2E04 a contract is reviewed, shows that it is not a signature and becomes a reminder
+PASS [CONTROL] B006 the required content of a storage contract is marked for expert validation
+PASS [CONTROL] B007 negative: an item that nobody checked blocks the review
+PASS [CONTROL] B007 E2E04 changing an accepted label starts version 2 and removes the acceptance
+PASS [CONTROL] B007 the two versions can be compared
+PASS [CONTROL] B008 negative: a permit of another scheme is refused
+PASS [CONTROL] B008 E2E04 a licence is recorded, reviewed and says that no official check was made
+PASS [CONTROL] B008 records that are not linked do not block an application
+PASS [CONTROL] B008 E2E04 an expired linked licence blocks readiness and tells the person
+PASS [CONTROL] B008 the application shows the problem
+PASS [CONTROL] B008 E2E09 an area can be marked as not applicable with a reason
+PASS [CONTROL] CONTROL no page error and no request to another host
+PASS [PREMASSIST] B032 E2E07 the Assistant is available to food premises
+PASS [PREMASSIST] B032 E2E07 menu, outlet type and number of items come from the linked records
+PASS [PREMASSIST] B032 no manufacturer-only field is asked
+PASS [PREMASSIST] B032 E2E07 HQ approves the current version
+PASS [PREMASSIST] B032 E2E07 HQ records a simulated handoff
+PASS [PREMASSIST] B032 E2E07 Retrieve finds the archive record of this company
+PASS [PREMASSIST] B032 E2E07 negative: a record of another company is refused (direct call)
+PASS [PREMASSIST] B032 E2E07 Renew starts from the filed application
+PASS [PREMASSIST] B032 negative: a PIC of another outlet cannot open the session
+PASS [PREMASSIST] B032 E2E07 Sync opens for premises
+PASS [PREMASSIST] B032 E2E07 no application was duplicated
+PASS [PREMASSIST] PREMASSIST no page error and no request to another host
+PASS [FOOD] B009 negative: a step without a halal control blocks the review
+PASS [FOOD] B009 E2E05 a versioned process is reviewed by another person
+PASS [FOOD] B011 E2E05 a processing aid uses the existing material, not a copy
+PASS [FOOD] B011 negative: the same material and use cannot be listed twice
+PASS [FOOD] B011 negative: a pharmaceutical use is refused for a food company
+PASS [FOOD] B012 Procurement can prepare packaging; an unknown origin blocks the review
+PASS [FOOD] B012 negative: Procurement cannot accept it (direct call)
+PASS [FOOD] B012 E2E05 packaging is accepted by QA
+PASS [FOOD] B013 negative: a personal name is refused as worker ID
+PASS [FOOD] B013 E2E05 a food handler is linked to the existing training record
+PASS [FOOD] B014 sertu is separate from ordinary cleaning and needs the competent person; validity is never confirmed
+PASS [FOOD] B014 negative: a future cleaning date is refused (direct call)
+PASS [FOOD] B014 E2E05 an ordinary cleaning record is accepted
+PASS [FOOD] B010 negative: a lot without the BOM material, or with another one, is incomplete
+PASS [FOOD] B010 E2E05 the lot traces back to the process, the aid, the packaging and the material
+PASS [FOOD] B010 negative: a lot number is unique
+PASS [FOOD] E2E05 six linked records are current in the application
+PASS [FOOD] E2E05 empty fields are filled from the linked records and can still be edited
+PASS [FOOD] E2E05 changing the process makes the lot and the application need a new review
+PASS [FOOD] E2E05 after the re-check the lot is current again as version 2
+PASS [FOOD] B010 E2E05 a lot can be held; release needs a closed CAPA
+PASS [FOOD] E2E05 all records survive a reload
+PASS [FOOD] E2E05 negative: another company cannot see, change or link these records (direct call)
+PASS [FOOD] FOOD no page error and no request to another host
+PASS [PREMISES] B027 negative: an unverified ingredient blocks the recipe
+PASS [PREMISES] B027 E2E06 a recipe uses the existing ingredients and is accepted by HQ
+PASS [PREMISES] B026 a displayed item outside the declared menu is flagged, with the rule
+PASS [PREMISES] B026 E2E06 the menu item is accepted
+PASS [PREMISES] B026 negative: a menu code is unique in a facility
+PASS [PREMISES] B028 the PIC only gets the assigned facilities as a choice
+PASS [PREMISES] B028 E2E06 the outlet shows its records and applications
+PASS [PREMISES] B028 E2E06 negative: the PIC cannot write to or read another outlet (direct call)
+PASS [PREMISES] B028 negative: a record of another outlet is not listed or opened
+PASS [PREMISES] B029 a kitchen without a recorded certificate is shown to the outlets as a warning, not as a rule
+PASS [PREMISES] B029 E2E06 negative: a loop between kitchens is refused
+PASS [PREMISES] B029 negative: the same person cannot accept
+PASS [PREMISES] B029 E2E06 a second HQ member accepts the central kitchen
+PASS [PREMISES] E2E06 a recipe change flags the menu, the outlet and the kitchen
+PASS [PREMISES] B030 an exception asks for a CAPA
+PASS [PREMISES] B030 negative: one daily check per facility and day
+PASS [PREMISES] B030 E2E06 negative: the person who wrote the CAPA cannot close it (direct call)
+PASS [PREMISES] B030 E2E06 HQ verifies and closes the CAPA, then accepts the check
+PASS [PREMISES] B030 the daily check is accepted
+PASS [PREMISES] B031 kitchen hygiene uses the same cleaning record type; overdue is visible
+PASS [PREMISES] B031 negative: hygiene without evidence is refused at review
+PASS [PREMISES] PREMISES no page error and no request to another host
+PASS [COSMETICS] B015 negative: more than 100 percent and a missing origin block the formula
+PASS [COSMETICS] B015 negative: the same material twice is refused (direct call)
+PASS [COSMETICS] B016 E2E15 two documents with different origins need a person
+PASS [COSMETICS] B016 E2E15 the resolved origin is accepted by QA
+PASS [COSMETICS] B016 negative: one origin record per material
+PASS [COSMETICS] B016 negative: an unknown origin blocks the review
+PASS [COSMETICS] B015 E2E15 the accepted formula and the product BOM hold the same materials
+PASS [COSMETICS] B017 negative: a number that looks real is refused
+PASS [COSMETICS] B017 an unknown status stays unresolved; the screen says not connected
+PASS [COSMETICS] B017 E2E15 the notification reference is accepted
+PASS [COSMETICS] B018 negative: a finding needs a CAPA; no certificate is claimed
+PASS [COSMETICS] B018 the finding opens a CAPA in the existing register
+PASS [COSMETICS] E2E15 the application is approved with formula and notification taken from the records
+PASS [COSMETICS] B019 E2E15 the change request lists the affected records and the application
+PASS [COSMETICS] B019 negative: the same open request twice is refused
+PASS [COSMETICS] B019 negative: a material that is not in the formula is refused (direct call)
+PASS [COSMETICS] B019 E2E15 applying it makes formula version 2 a draft, keeps version 1 and withdraws the approval
+PASS [COSMETICS] B015 E2E15 after the review the BOM follows the formula with history
+PASS [COSMETICS] E2E15 after the new approval the simulated handoff is recorded
+PASS [COSMETICS] E2E15 negative: another manufacturer cannot use this product or read the formula (direct call)
+PASS [COSMETICS] E2E15 negative: a supplier has no access to the formula
+PASS [COSMETICS] COSMETICS no page error and no request to another host
+PASS [OEM] B050 a manufacturing agreement waits for the brand owner
+PASS [OEM] B050 negative: the factory cannot confirm for the brand (direct call)
+PASS [OEM] B050 negative: another brand cannot see the agreement
+PASS [OEM] B050 E2E08 the brand owner confirms for its own company
+PASS [OEM] B051 negative: an agreement with another brand is refused
+PASS [OEM] B051 E2E08 two brands have separate products
+PASS [OEM] B052 the preview never shows quantities or suppliers and hides what was not chosen
+PASS [OEM] B052 E2E08 negative: before a grant the brand reads neither the view, the formula nor the BOM lines (direct call)
+PASS [OEM] B053 a brand can only ask for its own product
+PASS [OEM] B053 E2E08 negative: a forged request for the other brand is refused (direct call)
+PASS [OEM] B053 E2E08 the agreement alone gives no access: the request has no content
+PASS [OEM] B053 E2E08 the factory delivers the approved version
+PASS [OEM] B053 E2E08 the brand sees the shared columns only
+PASS [OEM] B053 E2E08 negative: brand B cannot open the grant or the view of brand A (direct call)
+PASS [OEM] B054 a split that differs from the circular is flagged, not decided
+PASS [OEM] B054 negative: an unknown party blocks the review
+PASS [OEM] B054 E2E08 the responsibility split is accepted
+PASS [OEM] B055 negative: the brand cannot approve before the factory (direct call)
+PASS [OEM] B055 negative: the factory cannot approve for the brand (direct call)
+PASS [OEM] B055 E2E08 both companies approve, each for itself
+PASS [OEM] B055 E2E08 the factory uses its own application with the linked approval
+PASS [OEM] B052 E2E08 a BOM change invalidates the view, the approval and the grant
+PASS [OEM] B053 E2E08 the old grant shows nothing after the new version
+PASS [OEM] B055 E2E08 the two-company approval needs a new round
+PASS [OEM] B053 E2E08 a revoked grant shows nothing
+PASS [OEM] B053 E2E08 an expired grant shows nothing (prepared state)
+PASS [OEM] OEM no page error and no request to another host
+PASS [PHARMA] B020 E2E16 the active ingredient record is updated and reviewed as version 2
+PASS [PHARMA] B020 negative: an API without an origin record stays unresolved
+PASS [PHARMA] B021 negative: the origin record of another material is refused at review
+PASS [PHARMA] B021 E2E16 one material can be recorded once per use, without a second master record
+PASS [PHARMA] B022 negative: a cancelled registration blocks the review
+PASS [PHARMA] B022 E2E16 the registration reference is current and not called an approval
+PASS [PHARMA] B023 negative: a next review before the review date is refused (direct call)
+PASS [PHARMA] B023 E2E16 the GMP reference is reviewed; it is not a certificate
+PASS [PHARMA] B024 negative: a second formulation of the same product is refused, and R&D cannot accept its own (direct call)
+PASS [PHARMA] B024 no dosage field exists; the type says so
+PASS [PHARMA] B025 the batch record says that it is not a release
+PASS [PHARMA] B025 E2E16 the batch traces to formulation, API and excipient
+PASS [PHARMA] B025 negative: a wrong product for the formulation is refused (direct call)
+PASS [PHARMA] E2E16 the application is approved
+PASS [PHARMA] B024 E2E16 a new origin version makes the excipient, the formulation and the batch need a review, and the approval falls
+PASS [PHARMA] E2E16 QA re-checks each record; the application needs a new approval
+PASS [PHARMA] B025 negative: R&D cannot release a held batch (direct call)
+PASS [PHARMA] PHARMA no page error and no request to another host
+PASS [LOGISTICS] B037 negative: an unknown use blocks the zone
+PASS [LOGISTICS] B037 E2E18 a retail zone is prepared by the coordinator and accepted by QA
+PASS [LOGISTICS] B038 negative: a permit of another facility is refused (direct call)
+PASS [LOGISTICS] B038 E2E18 a vehicle is updated and reviewed
+PASS [LOGISTICS] B039 negative: a consignment number is unique
+PASS [LOGISTICS] B039 E2E18 negative: loading without a separation check is refused
+PASS [LOGISTICS] B040 E2E18 negative: halal cargo in a non-halal vehicle is a conflict and cannot be accepted
+PASS [LOGISTICS] B040 the conflict opens a CAPA
+PASS [LOGISTICS] B040 the check is tied to the plan it was made for
+PASS [LOGISTICS] B040 E2E18 with the right vehicle and a current cleaning record the check is accepted
+PASS [LOGISTICS] B041 negative: delivery without a transport record is refused
+PASS [LOGISTICS] B041 negative: another vehicle than planned is a problem
+PASS [LOGISTICS] B039 B041 E2E18 after the accepted transport record the consignment is delivered
+PASS [LOGISTICS] B042 E2E18 a sertu record is kept with its witness and no confirmation of validity
+PASS [LOGISTICS] B042 negative: an overdue cleaning no longer covers a vehicle (prepared state)
+PASS [LOGISTICS] E2E18 negative: another client cannot be chosen for this consignment (direct call)
+PASS [LOGISTICS] E2E18 the client reads its delivery summary only
+PASS [LOGISTICS] E2E18 negative: a distributor role has no access to logistics records
+PASS [LOGISTICS] E2E18 the logistics application is handed off (simulated) with vehicle and cleaning taken from the records
+PASS [LOGISTICS] LOGISTICS no page error and no request to another host
+PASS [GOODS] B034 E2E17 negative: a component loop is refused
+PASS [GOODS] B034 negative: a component code is unique
+PASS [GOODS] B034 the parts of a component can be traced
+PASS [GOODS] B035 negative: an unknown origin and an unverified material stay unresolved
+PASS [GOODS] B035 E2E17 a source change reaches the component, the composition and the product
+PASS [GOODS] B033 E2E17 the composition is confirmed after the change
+PASS [GOODS] B033 negative: a composition cannot be emptied and accepted
+PASS [GOODS] B036 negative: a facility of another company is refused (direct call)
+PASS [GOODS] B036 E2E17 the manufacturing process uses the shared process record
+PASS [GOODS] E2E17 the application is handed off (simulated)
+PASS [GOODS] E2E17 a supplier change after filing is recorded on the filed application, which stays locked
+PASS [GOODS] E2E17 the standard for consumer goods is shown by version and no earlier certificate is cancelled
+PASS [GOODS] GOODS no page error and no request to another host
+PASS [SLAUGHTER] B049 negative: an expired veterinary document cannot be accepted; no veterinary judgement is made
+PASS [SLAUGHTER] B049 E2E19 the document is reviewed
+PASS [SLAUGHTER] B044 negative: an unknown source blocks the origin
+PASS [SLAUGHTER] B044 E2E19 the animal origin is accepted
+PASS [SLAUGHTER] B043 E2E19 a livestock lot is linked to origin and documents
+PASS [SLAUGHTER] B043 negative: a lot without an origin is incomplete
+PASS [SLAUGHTER] B045 negative: an expired authorization is not accepted; the issuer check is marked open
+PASS [SLAUGHTER] B045 E2E19 a qualification is renewed and reviewed
+PASS [SLAUGHTER] B046 negative: an unqualified person and an unexplained difference block the record
+PASS [SLAUGHTER] B046 negative: more out than in is refused (direct call)
+PASS [SLAUGHTER] B046 E2E19 negative: the supervisor cannot accept the own record (direct call)
+PASS [SLAUGHTER] B046 E2E19 QA accepts the daily record
+PASS [SLAUGHTER] B046 negative: one record per site, day and shift
+PASS [SLAUGHTER] B047 an exception needs a CAPA; no religious verdict is given
+PASS [SLAUGHTER] B047 negative: it stays blocked while the CAPA is open
+PASS [SLAUGHTER] B047 E2E19 the supervision record is accepted after the CAPA
+PASS [SLAUGHTER] B048 negative: an output lot without a daily record is refused at review
+PASS [SLAUGHTER] B048 E2E19 the output lot traces back to the farm and forward from the livestock lot
+PASS [SLAUGHTER] B048 E2E19 negative: a company that did not receive the lot cannot be chosen (direct call)
+PASS [SLAUGHTER] B048 E2E19 the recipient sees the lot number and date, not the workers or the farm
+PASS [SLAUGHTER] E2E19 the slaughterhouse application is handed off (simulated)
+PASS [SLAUGHTER] E2E19 a changed veterinary document reaches the lot, the day and the output
+PASS [SLAUGHTER] SLAUGHTER no page error and no request to another host
+PASS [NINE] E2E09 PR: own company with regulatory library, control registers and its own industry records
+PASS [NINE] E2E09 PR: the application shows the areas of its scheme and an unlinked area does not block
+PASS [NINE] E2E09 PM: own company with regulatory library, control registers and its own industry records
+PASS [NINE] E2E09 PM: the application shows the areas of its scheme and an unlinked area does not block
+PASS [NINE] E2E09 OEM: own company with regulatory library, control registers and its own industry records
+PASS [NINE] E2E09 OEM: the application shows the areas of its scheme and an unlinked area does not block
+PASS [NINE] E2E09 SC03: own company with regulatory library, control registers and its own industry records
+PASS [NINE] E2E09 SC03: the application shows the areas of its scheme and an unlinked area does not block
+PASS [NINE] E2E09 SC04: own company with regulatory library, control registers and its own industry records
+PASS [NINE] E2E09 SC04: the application shows the areas of its scheme and an unlinked area does not block
+PASS [NINE] E2E09 SC05: own company with regulatory library, control registers and its own industry records
+PASS [NINE] E2E09 SC05: the application shows the areas of its scheme and an unlinked area does not block
+PASS [NINE] E2E09 SC06: own company with regulatory library, control registers and its own industry records
+PASS [NINE] E2E09 SC06: the application shows the areas of its scheme and an unlinked area does not block
+PASS [NINE] E2E09 SC07: own company with regulatory library, control registers and its own industry records
+PASS [NINE] E2E09 SC07: the application shows the areas of its scheme and an unlinked area does not block
+PASS [NINE] E2E09 SC09: own company with regulatory library, control registers and its own industry records
+PASS [NINE] E2E09 SC09: the application shows the areas of its scheme and an unlinked area does not block
+PASS [NINE] E2E09 dedicated records appear only in their own scheme (BUY-A also runs premises and OEM work)
+PASS [NINE] E2E09 every type of the engine is reachable by at least one scheme
+PASS [NINE] B001 to B061 all have a record type, except B032 (Assistant)
+PASS [NINE] NINE no page error and no request to another host
+PASS [MIGRATE27] E2E11 data saved by Ver 2.5 opens with every record
+PASS [MIGRATE27] E2E11 opening Ver 2.5 data again changes nothing
+PASS [MIGRATE27] E2E11 data saved by Ver 2.6 opens with every record
+PASS [MIGRATE27] E2E11 opening Ver 2.6 data again changes nothing
+PASS [MIGRATE27] E2E11 adding the fictional companies three times creates them once
+PASS [MIGRATE27] E2E11 the added people are still there after a reload
+PASS [MIGRATE27] E2E11 loading the samples twice is refused the second time
+PASS [MIGRATE27] E2E11 a full storage is reported to the person (fault injected)
+PASS [MIGRATE27] E2E11 after a demo reset the original fifteen identities are listed
+PASS [MIGRATE27] MIGRATE27 no page error and no request to another host
+PASS [LANG27] E2E12 every name, field, choice, step and state exists in English, Japanese and Malay (draft)
+PASS [LANG27] E2E12 unsaved entries stay when the language changes
+PASS [LANG27] E2E12 the saved value is the same in all languages
+PASS [LANG27] E2E12 the open record is still open after a reload
+PASS [LANG27] E2E12 no English sentence is left on the Japanese forms
+PASS [LANG27] E2E12 the form works with the keyboard and focus is kept after a choice
+PASS [LANG27] E2E12 focus stays on the field after the screen updates
+PASS [LANG27] E2E12 no automatic accessibility finding (WCAG A and AA) on list, detail and form
+PASS [LANG27] LANG27 no page error and no request to another host
+PASS [WIDTH1440] E2E12 1440px: no sideways scrolling on list, detail and form of eight companies in three languages
+PASS [WIDTH1440] WIDTH1440 no page error and no request to another host
+PASS [DEVICES] B056 a new device version is a draft; no clinical statement is made
+PASS [DEVICES] B056 E2E20 the device is accepted as version 2
+PASS [DEVICES] B056 negative: the same product and model cannot be registered twice
+PASS [DEVICES] B057 E2E20 the registration needs a review because the device changed
+PASS [DEVICES] B057 an exemption is marked for expert validation
+PASS [DEVICES] B057 negative: an expired registration is not accepted
+PASS [DEVICES] B057 E2E20 the registration is current again
+PASS [DEVICES] B058 E2E20 the establishment licence uses the shared permit record and becomes a reminder
+PASS [DEVICES] B058 negative: a licence type of another scheme is refused (direct call)
+PASS [DEVICES] B060 E2E20 conflicting biological origin needs a person and an expert
+PASS [DEVICES] B060 negative: a component with an unresolved origin cannot be reviewed
+PASS [DEVICES] B059 E2E20 an open sub-component blocks the parent
+PASS [DEVICES] B059 negative: a loop in the structure is refused (direct call)
+PASS [DEVICES] B059 the device traces to component, material and lot
+PASS [DEVICES] B061 a finding blocks the review until a CAPA exists
+PASS [DEVICES] B061 negative: a finding cannot be hidden by leaving out the text
+PASS [DEVICES] B061 E2E20 the quality review is accepted and is not called a certificate
+PASS [DEVICES] E2E20 the application is approved with registration and components from the records
+PASS [DEVICES] E2E20 a component change withdraws the approval
+PASS [DEVICES] E2E20 after the new review the simulated handoff is recorded
+PASS [DEVICES] E2E20 negative: another company cannot read or change components (direct call)
+PASS [DEVICES] DEVICES no page error and no request to another host
+PASS [WIDTH768] E2E12 768px: no sideways scrolling on list, detail and form of eight companies in three languages
+PASS [WIDTH768] WIDTH768 no page error and no request to another host
+PASS [WIDTH390] E2E12 390px: no sideways scrolling on list, detail and form of eight companies in three languages
+PASS [WIDTH390] WIDTH390 no page error and no request to another host
+PASS [SAFE] E2E13 the new files make no network call and load nothing
+PASS [SAFE] E2E13 links lead only to the official site
+PASS [SAFE] E2E13 no price, plan or competitor text is in the new files
+PASS [SAFE] E2E13 no record screen claims an official approval, a certificate or a release
+PASS [SAFE] E2E13 every record screen says that it is internal and fictional
+PASS [SAFE] E2E14 the build endpoint answers
+PASS [SAFE] SAFE no page error and no request to another host
+PASS [WIDTH360] E2E12 360px: no sideways scrolling on list, detail and form of eight companies in three languages
+PASS [WIDTH360] WIDTH360 no page error and no request to another host
+PASS [DENY] E2E10 2238 refused direct calls over all 41 record types: other company, supplier, distributor, operator, inactive member, unknown action, forged facility, stale state
+PASS [DENY] E2E10 the refused calls changed nothing
+PASS [DENY] E2E10 new role Logistics Coordinator: may prepare, may not accept
+PASS [DENY] E2E10 new role Slaughterhouse Supervisor: may prepare, may not accept
+PASS [DENY] E2E10 Procurement prepares only packaging and contracts and accepts nothing
+PASS [DENY] E2E10 a brand owner cannot create factory records
+PASS [DENY] E2E10 invalid dates, numbers, foreign products, empty names and duplicate evidence are refused
+PASS [DENY] E2E10 text is shown as text; an older open copy cannot overwrite a newer one
+PASS [DENY] E2E10 the export holds the own records only
+PASS [DENY] DENY no page error and no request to another host
+
+323/323 Ver 2.7 checks passed (chromium)

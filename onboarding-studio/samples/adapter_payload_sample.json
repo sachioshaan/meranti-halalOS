@@ -1,0 +1,706 @@
+{
+  "schemaVersion": "meranti-domain-contract/0.1",
+  "generatedFor": "org_a",
+  "synthetic": true,
+  "entities": {
+    "Supplier": [
+      {
+        "id": "sup_0081",
+        "organizationId": "org_a",
+        "name": "Demo Spice Trading Sdn. Bhd.",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0014"
+        }
+      },
+      {
+        "id": "sup_0103",
+        "organizationId": "org_a",
+        "name": "Nusantara Demo Ingredients",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0019"
+        }
+      },
+      {
+        "id": "sup_0125",
+        "organizationId": "org_a",
+        "name": "Kilang Cili Demo",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0029"
+        }
+      }
+    ],
+    "SupplierProduct": [
+      {
+        "id": "sp_0083",
+        "organizationId": "org_a",
+        "ownerOrganizationId": null,
+        "ownership": "supplier-owned product, recorded by buyer (not verified by supplier)",
+        "supplierId": "sup_0081",
+        "name": "Black Pepper Powder",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0010"
+        }
+      },
+      {
+        "id": "sp_0085",
+        "organizationId": "org_a",
+        "ownerOrganizationId": null,
+        "ownership": "supplier-owned product, recorded by buyer (not verified by supplier)",
+        "supplierId": "sup_0081",
+        "name": "White Pepper, Ground",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0015"
+        }
+      },
+      {
+        "id": "sp_0105",
+        "organizationId": "org_a",
+        "ownerOrganizationId": null,
+        "ownership": "supplier-owned product, recorded by buyer (not verified by supplier)",
+        "supplierId": "sup_0103",
+        "name": "Palm Shortening",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0020"
+        }
+      },
+      {
+        "id": "sp_0107",
+        "organizationId": "org_a",
+        "ownerOrganizationId": null,
+        "ownership": "supplier-owned product, recorded by buyer (not verified by supplier)",
+        "supplierId": "sup_0103",
+        "name": "Coconut Milk Powder",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0025"
+        }
+      },
+      {
+        "id": "sp_0127",
+        "organizationId": "org_a",
+        "ownerOrganizationId": null,
+        "ownership": "supplier-owned product, recorded by buyer (not verified by supplier)",
+        "supplierId": "sup_0125",
+        "name": "Chilli Flakes",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0030"
+        }
+      }
+    ],
+    "Certificate": [
+      {
+        "id": "cert_0089",
+        "organizationId": "org_a",
+        "supplierProductId": "sp_0085",
+        "issuer": "JAKIM (sample)",
+        "number": "DEMO-JAK-1002",
+        "scope": "Product",
+        "validFrom": "2024-03-01",
+        "validUntil": "2026-06-30",
+        "evidenceStatus": "expired_retained",
+        "documentVersionId": "dv_0088",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0016"
+        }
+      },
+      {
+        "id": "cert_0093",
+        "organizationId": "org_a",
+        "supplierProductId": "sp_0083",
+        "issuer": "JAKIM (sample)",
+        "number": "DEMO-JAK-1001",
+        "scope": "Product",
+        "validFrom": "2025-01-01",
+        "validUntil": "2027-12-31",
+        "evidenceStatus": "valid",
+        "documentVersionId": "dv_0092",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0024"
+        }
+      },
+      {
+        "id": "cert_0111",
+        "organizationId": "org_a",
+        "supplierProductId": "sp_0105",
+        "issuer": "IFANCA (sample)",
+        "number": "DEMO-IF-2201",
+        "scope": "Product",
+        "validFrom": "2025-05-01",
+        "validUntil": "2028-04-30",
+        "evidenceStatus": "valid",
+        "documentVersionId": "dv_0110",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0021"
+        }
+      },
+      {
+        "id": "cert_0115",
+        "organizationId": "org_a",
+        "supplierProductId": "sp_0107",
+        "issuer": "IFANCA (sample)",
+        "number": "DEMO-IF-2202",
+        "scope": "Product",
+        "validFrom": "2025-02-01",
+        "validUntil": "2027-01-31",
+        "evidenceStatus": "valid",
+        "documentVersionId": "dv_0114",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0026"
+        }
+      },
+      {
+        "id": "cert_0131",
+        "organizationId": "org_a",
+        "supplierProductId": "sp_0127",
+        "issuer": "JAKIM (sample)",
+        "number": "DEMO-JAK-3301",
+        "scope": "Product",
+        "validFrom": "2025-07-01",
+        "validUntil": "2027-06-30",
+        "evidenceStatus": "valid",
+        "documentVersionId": "dv_0130",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0031"
+        }
+      }
+    ],
+    "BuyerIngredient": [
+      {
+        "id": "ing_0095",
+        "organizationId": "org_a",
+        "buyerOrganizationId": "org_a",
+        "name": "Black Pepper",
+        "supplierProductId": "sp_0083",
+        "supplierProductRef": "sp_0083",
+        "approvalStatus": "approved_for_use",
+        "notes": "",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0012"
+        }
+      },
+      {
+        "id": "ing_0097",
+        "organizationId": "org_a",
+        "buyerOrganizationId": "org_a",
+        "name": "White Pepper",
+        "supplierProductId": "sp_0085",
+        "supplierProductRef": "sp_0085",
+        "approvalStatus": "approved_for_use",
+        "notes": "Renewal requested by supplier",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0017"
+        }
+      },
+      {
+        "id": "ing_0117",
+        "organizationId": "org_a",
+        "buyerOrganizationId": "org_a",
+        "name": "Shortening",
+        "supplierProductId": "sp_0105",
+        "supplierProductRef": "sp_0105",
+        "approvalStatus": "approved_for_use",
+        "notes": "Stored in warehouse B\r\ncheck lot label",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0022"
+        }
+      },
+      {
+        "id": "ing_0119",
+        "organizationId": "org_a",
+        "buyerOrganizationId": "org_a",
+        "name": "Coconut Milk",
+        "supplierProductId": "sp_0107",
+        "supplierProductRef": "sp_0107",
+        "approvalStatus": "approved_for_use",
+        "notes": "Issuer missing in ledger",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0027"
+        }
+      },
+      {
+        "id": "ing_0133",
+        "organizationId": "org_a",
+        "buyerOrganizationId": "org_a",
+        "name": "Chilli Flakes",
+        "supplierProductId": "sp_0127",
+        "supplierProductRef": "sp_0127",
+        "approvalStatus": "approved_for_use",
+        "notes": "SKU code not in product master",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0032"
+        }
+      }
+    ],
+    "BOMLink": [
+      {
+        "id": "bom_0099",
+        "organizationId": "org_a",
+        "ingredientId": "ing_0095",
+        "skuId": "sku_a_1",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0013"
+        }
+      },
+      {
+        "id": "bom_0101",
+        "organizationId": "org_a",
+        "ingredientId": "ing_0097",
+        "skuId": "sku_a_2",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0018"
+        }
+      },
+      {
+        "id": "bom_0121",
+        "organizationId": "org_a",
+        "ingredientId": "ing_0117",
+        "skuId": "sku_a_2",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0023"
+        }
+      },
+      {
+        "id": "bom_0123",
+        "organizationId": "org_a",
+        "ingredientId": "ing_0119",
+        "skuId": "sku_a_3",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0028"
+        }
+      },
+      {
+        "id": "bom_0135",
+        "organizationId": "org_a",
+        "ingredientId": "ing_0133",
+        "skuId": "sku_a_3",
+        "version": 1,
+        "status": "active",
+        "sourceRef": {
+          "jobId": "job_0001",
+          "recordId": "rec_0033"
+        }
+      }
+    ],
+    "SKU": [
+      {
+        "id": "sku_a_1",
+        "organizationId": "org_a",
+        "code": "SKU-CRY-100",
+        "name": "Curry Mix 100g (demo)"
+      },
+      {
+        "id": "sku_a_2",
+        "organizationId": "org_a",
+        "code": "SKU-RND-200",
+        "name": "Rendang Paste 200g (demo)"
+      },
+      {
+        "id": "sku_a_3",
+        "organizationId": "org_a",
+        "code": "SKU-SMB-250",
+        "name": "Sambal 250g (demo)"
+      }
+    ],
+    "Application": [
+      {
+        "id": "app_a_1",
+        "organizationId": "org_a",
+        "facilityId": "fac_a1",
+        "name": "Product scheme application (demo record, internal)",
+        "skuCodes": [
+          "SKU-CRY-100",
+          "SKU-RND-200"
+        ]
+      }
+    ],
+    "DocumentVersion": [
+      {
+        "id": "dv_0088",
+        "organizationId": "org_a",
+        "documentId": "doc_0087",
+        "version": 1,
+        "hash": "a6cc2212df3f3453aa37ab98cdeba1acf83759574210920f2a732542cb74e677"
+      },
+      {
+        "id": "dv_0092",
+        "organizationId": "org_a",
+        "documentId": "doc_0091",
+        "version": 1,
+        "hash": "e0f0330039e976f770b456794c3589a2df5f738adb0b3985daa195d2f9bc416d"
+      },
+      {
+        "id": "dv_0110",
+        "organizationId": "org_a",
+        "documentId": "doc_0109",
+        "version": 1,
+        "hash": "4c364ca499ccdf4712ec3a6d7bfe7a948af5e36d9a340c78538c8f167de42411"
+      },
+      {
+        "id": "dv_0114",
+        "organizationId": "org_a",
+        "documentId": "doc_0113",
+        "version": 1,
+        "hash": "4e7c289793b251cd1533b93ac382210547e8f70ed34c201913f1516c58b84227"
+      },
+      {
+        "id": "dv_0130",
+        "organizationId": "org_a",
+        "documentId": "doc_0129",
+        "version": 1,
+        "hash": "ca4b88e184cd8185f61dc70017ad2b3acd48c766b72e623f41350c7ca471d344"
+      }
+    ]
+  },
+  "events": [
+    {
+      "eventId": "chg_0082",
+      "idempotencyKey": "create:rec_0014:ef7d51089e436daf0e7258ad3920c30c8f113821b7c3c2764d42d3c53c1375ee",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "sup_0081",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0084",
+      "idempotencyKey": "create:rec_0010:12004888ebb25323db3a9611a410833b18a43ee1cc6843f5626f4c0418b50cee",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "sp_0083",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0086",
+      "idempotencyKey": "create:rec_0015:3fc1b1dfdd549b609b5827e6e492c372f53a09d152ac3becca945f671d67cfa7",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "sp_0085",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0090",
+      "idempotencyKey": "create:rec_0016:a6cc2212df3f3453aa37ab98cdeba1acf83759574210920f2a732542cb74e677",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "cert_0089",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0094",
+      "idempotencyKey": "create:rec_0024:e0f0330039e976f770b456794c3589a2df5f738adb0b3985daa195d2f9bc416d",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "cert_0093",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0096",
+      "idempotencyKey": "create:rec_0012:83bf9efa9ce47093cf36784038b711a84b7654a11c654a4c27d0f5d18a5ded1d",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "ing_0095",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0098",
+      "idempotencyKey": "create:rec_0017:c409352344f1431176ae7ab99b027e45d06220c44f1d42c059e7446199dd75b6",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "ing_0097",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0100",
+      "idempotencyKey": "create:rec_0013:ea5fa3ee16385c72e86ee56023e6d9846f2022e407d58d79ed5480e1071784e6",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "bom_0099",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0102",
+      "idempotencyKey": "create:rec_0018:7df1ed7af43affe6678fc7b7b9c505f1fda6485fb4bf6a831df8ec3cb5bbf984",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "bom_0101",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0104",
+      "idempotencyKey": "create:rec_0019:553c8976d7408f017110444069368feddc9fefc54803fb07f1eb773aefdc1fd8",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "sup_0103",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0106",
+      "idempotencyKey": "create:rec_0020:1d6ed118caa43ede497b7f14a26f4d26018d5a01cdef7caced9eda819c48cddd",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "sp_0105",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0108",
+      "idempotencyKey": "create:rec_0025:72da6c4f64270f6adcf14d6f0938fba5f7f308324390ad7426e7be4e0334fbd0",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "sp_0107",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0112",
+      "idempotencyKey": "create:rec_0021:4c364ca499ccdf4712ec3a6d7bfe7a948af5e36d9a340c78538c8f167de42411",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "cert_0111",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0116",
+      "idempotencyKey": "create:rec_0026:4e7c289793b251cd1533b93ac382210547e8f70ed34c201913f1516c58b84227",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "cert_0115",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0118",
+      "idempotencyKey": "create:rec_0022:49fd6572b8b8d2339c8e4ce98a8978e65c3560f5fda25af9a76b53dc15a7ff83",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "ing_0117",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0120",
+      "idempotencyKey": "create:rec_0027:ad38c8b17b5bbd07719173380d85726b462fd1b5338ccdb44b7946c8a7b4ca4d",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "ing_0119",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0122",
+      "idempotencyKey": "create:rec_0023:80fa1daa50e8cc91083ddefcba0277632bccd91d0a3d165aad24b0485ead044b",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "bom_0121",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0124",
+      "idempotencyKey": "create:rec_0028:a33e76110f2d611293a0a89f0d974204958aa3a0874e8f383ce11a85344a2ed4",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "bom_0123",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0126",
+      "idempotencyKey": "create:rec_0029:4f1cdbdc3fe813c2b95fe142a22d29f5d83276bd5f07ebbace4c17f2aaab1bc1",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "sup_0125",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0128",
+      "idempotencyKey": "create:rec_0030:efa615995e49ab2bba0f09e111c8935170006c6e27c1ed32aba8345106177c33",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "sp_0127",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0132",
+      "idempotencyKey": "create:rec_0031:ca4b88e184cd8185f61dc70017ad2b3acd48c766b72e623f41350c7ca471d344",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "cert_0131",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0134",
+      "idempotencyKey": "create:rec_0032:214489d585410b0024d72d7c91ff56402e9e67c04241a0109e8a5d761837062c",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "ing_0133",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    },
+    {
+      "eventId": "chg_0136",
+      "idempotencyKey": "create:rec_0033:e975e19822eb16e0353fad290ec6da68bf3d88af51455817673dc6f9fc54ef90",
+      "schemaVersion": "meranti-domain-contract/0.1",
+      "organizationId": "org_a",
+      "type": "ChangeEvent",
+      "entityId": "bom_0135",
+      "oldVersion": null,
+      "newVersion": 1,
+      "impactStatus": "new_record",
+      "occurredAt": "2026-12-07T09:00:00.000Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task_0137",
+      "organizationId": "org_a",
+      "sourceEventId": "first-expiry-check:org_a",
+      "state": "open",
+      "type": "first_expiry_check"
+    }
+  ]
+}

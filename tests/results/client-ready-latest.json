@@ -1,0 +1,183 @@
+{
+ "at": "2026-12-29T01:37:59.696Z",
+ "base": "http://localhost:8096/",
+ "pass": 35,
+ "total": 35,
+ "results": [
+  {
+   "id": "CR-00 fifteen demo identities are available on the login screen",
+   "ok": true,
+   "detail": "aina,farah,sachio,nora,irfan,siti,hazim,lia,adil,maya,bela,danial,rahim,hana,zul"
+  },
+  {
+   "id": "CR-A08-1 one release identity: browser title, build panel and MX_BUILD agree; no stale 0.9.5 / r15 label as the current version",
+   "ok": true,
+   "detail": "{\"title\":\"MERANTI — Halal OS + Connect · Interactive demo (synthetic data)\",\"demo\":\"MERANTI platform Ver 2.8\"}"
+  },
+  {
+   "id": "CR-A08-2 /__build reports commit, environment, deployment and branch; the panel shows the reported SHA (never a made-up one)",
+   "ok": true,
+   "detail": "{\"commit\":\"local\",\"environment\":\"local-test\",\"deployment\":\"local\",\"branch\":\"local\"}"
+  },
+  {
+   "id": "CR-A08-3 (login-person) the person chosen on the sign-in page stays chosen when the build information arrives late, and the panel shows it",
+   "ok": true,
+   "detail": "{\"chosen\":{\"v\":\"zul\",\"first\":\"aina\"},\"waiting\":\"unavailable\",\"after\":{\"value\":\"zul\",\"commit\":\"local\",\"panel\":\"Build informationProduct demo: MERANTI platform Ver 2.8Documentation baseline: Product Demo Ver 2.0 (documentation baseline)Onboarding module: Guided onboarding (Studio process integrated)Git commit: local · Environment: local-test · Branch: local · Build: localHistory: Ver 2.2 · Ver 2.1 · Ver 2.0 (Product Demo documentation baseline) · Ver 0.10.0 candidate · Ver 0.9.5 feature bridge · Onboarding r15\"}}"
+  },
+  {
+   "id": "CR-A08-3 (rg-login-identity) the person chosen on the sign-in page stays chosen when the build information arrives late, and the panel shows it",
+   "ok": true,
+   "detail": "{\"chosen\":{\"v\":\"dewi\",\"first\":\"hayati\"},\"waiting\":\"unavailable\",\"after\":{\"value\":\"dewi\",\"commit\":\"local\",\"panel\":\"Build informationProduct demo: MERANTI platform Ver 2.8Documentation baseline: Product Demo Ver 2.0 (documentation baseline)Onboarding module: Guided onboarding (Studio process integrated)Git commit: local · Environment: local-test · Branch: local · Build: localHistory: Ver 2.2 · Ver 2.1 · Ver 2.0 (Product Demo documentation baseline) · Ver 0.10.0 candidate · Ver 0.9.5 feature bridge · Onboarding r15\"}}"
+  },
+  {
+   "id": "CR-A03-1 for every company identity the login card, header chip, account menu, session context and audit record show the same canonical organization",
+   "ok": true,
+   "detail": "aina=Nusantara Foods farah=Nusantara Foods sachio=MERANTI platform (demo operator) nora=Nusantara Foods irfan=Nusantara Foods siti=Kampung Kitchen hazim=Evergreen Ingredients lia=Evergreen Ingredients adil=Meridian Distribution maya=Fictional OEM Factory bela=Fictional Brand Studio danial=Meridian Distribution rahim=Kampung Kitchen hana=Harbor Foods zul=Harbor Foods"
+  },
+  {
+   "id": "CR-A03-2 Harbor (Hana/Zul), OEM (Maya) and Brand (Bela) labels are consistent (were “Demo”, “Pacific OEM”, “Sunrise Brands”)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "CR-A03-3 the platform Demo Operator is a platform context, not a company: no Evergreen (SUP-A) inheritance in header or audit",
+   "ok": true,
+   "detail": "{\"login\":\"MERANTI platform (no company)\",\"chip\":\"MERANTI platform (demo operator)\",\"acct\":\"MERANTI platform (demo operator)\",\"ctx\":\"MERANTI platform (demo operator)\",\"org\":\"PLATFORM\",\"auditOrg\":\"PLATFORM\"}"
+  },
+  {
+   "id": "CR-A03-4 the operator still cannot perform business actions in any organization (direct call included)",
+   "ok": true,
+   "detail": "{\"any\":false,\"created\":0}"
+  },
+  {
+   "id": "CR-A03-5 moved membership (Siti: BUY-A → PREM-A) is not used: switching to BUY-A acts as an active BUY-A member, never as Siti, and the header follows",
+   "ok": true,
+   "detail": "{\"own\":\"PREM-A\",\"oldMember\":false,\"after\":\"BUY-A\",\"actingUser\":\"aina\",\"actingIsMember\":true,\"chip\":\"Nusantara Foods\"}"
+  },
+  {
+   "id": "CR-A03-6 save/resume keeps the same identity and organization after reload",
+   "ok": true,
+   "detail": "{\"user\":\"hana\",\"org\":\"BUY-B\",\"chip\":\"Harbor Foods\"}"
+  },
+  {
+   "id": "CR-A01-1 Procurement (Nora) sees an enabled Create Buyer Request and creates a request in her own buyer organization (MX_MATRIX request.create = HE, Procurement)",
+   "ok": true,
+   "detail": "{\"e\":true,\"c\":1,\"id\":\"REQ-17\"}"
+  },
+  {
+   "id": "CR-A01-2 duplicate open request and a forged organization are refused by the domain function and audited",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "CR-A01-3 roles outside the matrix (QA, R&D, supplier, distributor, OEM, brand, premises) cannot create a buyer request by direct call; each denial is audited",
+   "ok": true,
+   "detail": "{\"farah\":{\"created\":0,\"audited\":true},\"irfan\":{\"created\":0,\"audited\":true},\"zul\":{\"created\":0,\"audited\":true},\"hazim\":{\"created\":0,\"audited\":true},\"lia\":{\"created\":0,\"audited\":true},\"adil\":{\"created\":0,\"audited\":true},\"danial\":{\"created\":0,\"audited\":true},\"maya\":{\"created\":0,\"audited\":true},\"bela\":{\"created\":0,\"audited\":true},\"siti\":{\"created\":0,\"audited\":true},\"rahim\":{\"created\":0,\"audited\":true}}"
+  },
+  {
+   "id": "CR-A01-4 a role that may not create a request sees a disabled button with the reason (no silent dead control)",
+   "ok": true,
+   "detail": "Only a Halal Executive or Procurement member of this buyer can create a request. Your role: R&D."
+  },
+  {
+   "id": "CR-A01-5 Halal Executive keeps the permission (no regression)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "CR-A02-1 no identity has an “Action required” item it is not permitted to act on",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "id": "CR-A02-2 Procurement (Nora) and R&D (Irfan) get no HE/QA certificate review as their priority; it appears under Waiting for others with the responsible roles",
+   "ok": true,
+   "detail": "{\"nora\":{\"top\":null,\"bad\":[],\"wrongPerm\":[],\"startBtn\":false,\"topActionable\":null,\"action\":[],\"waiting\":[\"CERT:PRD:SP-101→Halal Executive / Quality Assurance\"]},\"irfan\":{\"top\":null,\"bad\":[],\"wrongPerm\":[],\"startBtn\":false,\"topActionable\":null,\"action\":[],\"waiting\":[\"REQ:REQ-1→Supplier QA\",\"CERT:PRD:SP-101→Halal Executive / Quality Assurance\"]}}"
+  },
+  {
+   "id": "CR-A02-3 the “Start task” CTA appears only when the priority item is actionable for the signed-in identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "CR-A02-4 HE (Aina) and QA (Farah) keep their certificate review task",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "CR-A02-5 a renewal request (HE/Procurement only) is never “Action required” for QA",
+   "ok": true,
+   "detail": "no renewal item in the current fixture (rule verified by CR-A02-1)"
+  },
+  {
+   "id": "CR-A04-1 CAPA assignees are the active members of the owning organization only (moved / other-org identities excluded); only QA/HE may update",
+   "ok": true,
+   "detail": "no open CAPA card in this fixture — assignee source checked via membership list only"
+  },
+  {
+   "id": "CR-A05-1 an error notice is announced as an alert and does not follow the user to another screen",
+   "ok": true,
+   "detail": "{\"n1\":{\"text\":\"CR synthetic failure A\",\"role\":\"alert\"},\"n2\":\"\"}"
+  },
+  {
+   "id": "CR-A05-2 a reload never restores an old notice (state is not persisted as a live message)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "CR-A05-3 ordinary import invalid → valid: the failure is shown, the later success clears it, and the audit keeps the failure",
+   "ok": true,
+   "detail": "{\"err\":\"Invalid CSV: Header and one or more rows are required.\",\"after\":\"\",\"lastError\":\"\",\"failAudited\":true}"
+  },
+  {
+   "id": "CR-A05-4 a success message raised in the same action as a navigation is still shown (no lost confirmation)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "CR-A05-5 switching identity clears transient notices from the previous identity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "CR-A06-1 standard import, HDI and onboarding intake each state their own read / not-read formats and limits",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "CR-A06-2 the Assistant file hand-off no longer says XLSX fields are entered by hand (Data Management Imports parses XLSX)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "CR-A06-3 an unsupported workbook gets a truthful reason and the manual path, and is audited",
+   "ok": true,
+   "detail": "Unsupported file type .xlsm: Data Management Imports reads CSV and XLSX only (XLSM/XLSB/XLS, PDF, images and DOCX are not parsed). Attach PDF or images in onboarding document intake and enter fields by hand."
+  },
+  {
+   "id": "CR-A07-1 Bahasa Melayu: every navigation tab of all 15 identities renders without an untranslated dictionary lookup (draft Malay; native review still VALIDATION REQUIRED)",
+   "ok": true,
+   "detail": "0 untranslated (see results/client-ready-ms-missing.json)"
+  },
+  {
+   "id": "CR-A07-2 switching EN → BM → JA → EN keeps the screen, identity and data",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "CR-A09-1 deny by default holds: unknown / missing action, cross-organization, moved membership denied; Procurement can request but not publish",
+   "ok": true,
+   "detail": "{\"unknown\":false,\"missing\":false,\"crossOrg\":false,\"inactive\":false,\"proc\":true,\"procPublish\":false}"
+  },
+  {
+   "id": "CR-H1 no uncaught page errors or console errors during the run",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "CR-H2 no request left the demo origin (no external network)",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

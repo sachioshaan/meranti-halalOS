@@ -1,0 +1,13 @@
+PASS V2-01 Notion brand palette is the token foundation; primary action uses Forest; warning status is not Copper — {"forest":"#213f35","ink":"#172a25","ivory":"#f6f4ec","copper":"#b08055","sage":"#849b8b","copperText":"#8a5f36","action":"rgb(33, 63, 53)","warn":"#7a5215"}
+PASS V2-02 demo controls appear once, in the header, closed by default, with identity/company/role switching, resets and build info — {"count":1,"inHeader":true,"closed":true,"inMain":false,"identity":true,"org":true,"role":true,"reset":true,"build":true}
+PASS V2-03 one compact demo-status strip; the full list of simulated capabilities is one click away — {"bars":1,"short":"Synthetic data · simulated integrations · MERANTI is not a certification authority","full":true,"h":31}
+PASS V2-04 sidebar shows top-level groups with only the active group expanded; every destination is still in the menu — {"exp":["true","false","false","false","false","false","false"],"views":29,"links":29}
+PASS V2-05 expanding another group does not navigate or change permissions; the group opens on demand — {"exp":["true","false","false","false","false","false","false"],"open1":1,"views":29,"links":29,"opened":true,"still":true,"persists":true}
+PASS V2-06 dashboard: priority action and KPI summary share the first row inside the first viewport; no section removed — {"prioTop":206.015625,"kpiBottom":335.703125,"sideBySide":true,"sections":[true,true,true,true,true],"kpis":4}
+PASS V2-07 Connect request detail: main work area (current action, blockers, section controls) beside a context column (status, parties, version, 7-step progress) — {"cols":true,"ratio":71,"current":true,"blockers":true,"tabs":true,"work":true,"steps":7,"step":true,"kv":true,"related":2,"onlyOne":1}
+PASS V2-08 header popovers close with Escape and on an outside click — {"esc":true,"outside":true}
+PASS V2-09 login: build information behind a disclosure, safety warnings kept, mandatory disclaimer shown, brand text marked as placeholder, or the official Tanggam asset from the brand guideline (PM-207) — {"build":true,"disclaimer":true,"mark":false,"placeholder":true,"warnings":true}
+PASS V2-10 onboarding: Back / Save progress / Save & exit / Continue all kept, navigation and saving grouped, Continue last — {"all":true,"order":true,"sameRow":true}
+PASS V2-11 mobile (390 px): content starts near the top, header tools in one row, drawer shows top-level groups with only the active group open — {"h1":176.140625,"pr":279.609375,"rows":1,"groupsHidden":true,"subOpen":1,"groups":7}
+PASS V2-00 no page errors
+RESULT 12 / 12

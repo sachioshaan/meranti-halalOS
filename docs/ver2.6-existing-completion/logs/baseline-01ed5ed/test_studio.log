@@ -1,0 +1,21 @@
+PASS ST-00 one five-stage progress model — Stage 1 of 5: Account & organization · Account
+PASS ST-02 step 4 is Stage 2 · Starting goal (no data cards yet) — Stage 2 of 5: Starting goal · Choose your goal
+PASS ST-01 Stage 3 shows discovery and classify inside the main app — Stage 3 of 5: Data & setup · Discover, import & classify
+PASS ST-03 discovery choices are saved — {"sources":["pdf"],"kinds":["certs"],"rel":false,"task":false,"checked":[]}
+PASS ST-05 imported records listed with type selector — 2 rows
+PASS ST-06 relationships and controlled publish in Stage 3
+PASS ST-08 nothing is published before a person verifies
+PASS ST-09 publish moves verified records into the workspace
+PASS ST-07 Stage 4 first business action shown before the dashboard button
+PASS ST-10 first task refuses unchecked certificates
+PASS ST-11 first task completes and is audited with the certificates checked — ["Certificate expiry dates checked by a person: 1 certificate(s) (ROW-5). Not a compliance approval."]
+PASS ST-11b repeating the task does not duplicate the audit event
+PASS ST-16 activation states listed for Stage 5
+PASS ST-12 ends on the dashboard
+PASS ACT-01 zero certificates: truthful message, no complete button — Stage 4 of 5: First business action · First action, then your workspace
+PASS ACT-02 zero certificates: direct call records no verification, task or First Value — {"n":0,"task":false,"value":false}
+PASS ACT-03 alternate first actions offered
+PASS ST-13 Japanese discovery card
+PASS ST-14 no horizontal overflow on phone
+PASS ST-15 no page errors
+RESULT 20 / 20

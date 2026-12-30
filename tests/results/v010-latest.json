@@ -1,0 +1,829 @@
+{
+ "commit": "81a7dc3+uncommitted",
+ "date": "2026-12-28T07:43:13.042Z",
+ "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+ "pass": 82,
+ "total": 82,
+ "results": [
+  {
+   "id": "ONB-01",
+   "scenario": "First-time visitor sees onboarding before the Dashboard",
+   "expected": "Welcome page; no user; no dashboard",
+   "actual": "EN\nBM\n日本語\nINTERACTIVE DEMO · FICTIONAL DATA\nWelcome to your ",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "ONB-08",
+   "scenario": "Mandatory validation gives actionable errors (what / why / next)",
+   "expected": "Error names the problem, why it matters and what to do",
+   "actual": "Please enter your name. Why: Your name is shown on approvals and the audit trail. Next: Type at least 2 characters, then press Continue. | Enter a valid email format. Why: The email identifies your demo account; nothing is sent. Next: Use the form name@company.com.",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "ONB-05a",
+   "scenario": "Choosing a scheme shows its applicability summary, marked VALIDATION REQUIRED",
+   "expected": "SC07 slaughterhouses + VALIDATION REQUIRED",
+   "actual": "Scheme: SC07 · Slaughterhouses — Slaughterhouses and abattoirs Applicability summary is a proposal: VALIDATION REQUIRED by a qualified halal executive against the current official manual.",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "ONB-04",
+   "scenario": "Repeated Save does not create duplicate records",
+   "expected": "Same org/user/membership/facility/task/document counts",
+   "actual": "{\"c0\":{\"orgs\":1,\"users\":1,\"mem\":17,\"fac\":1,\"tasks\":1,\"docs\":1},\"c1\":{\"orgs\":1,\"users\":1,\"mem\":17,\"fac\":1,\"tasks\":1,\"docs\":1}}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "ONB-03",
+   "scenario": "Save & exit resumes the same step and organization",
+   "expected": "step 4, same org after reload and resume",
+   "actual": "{\"at4\":{\"step\":4,\"org\":\"ORG-A6DE04A98C85\"},\"afterReload\":{\"step\":4,\"org\":\"ORG-A6DE04A98C85\",\"active\":false},\"resumed\":{\"step\":4,\"org\":\"ORG-A6DE04A98C85\",\"active\":true}}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "ONB-07",
+   "scenario": "Optional missing documents do not block workspace access",
+   "expected": "Dashboard shown for the new org; migration Not Started",
+   "actual": "{\"user\":\"USR-E3BD261F1B33\",\"org\":\"ORG-A6DE04A98C85\",\"prio\":true,\"act\":{\"w\":\"Setup Ready\",\"m\":\"Not Started\",\"b\":\"First Action Available\"}}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "ONB-02",
+   "scenario": "Existing activated user reaches the Dashboard",
+   "expected": "Signed in, dashboard visible after reload",
+   "actual": "{\"user\":\"USR-E3BD261F1B33\",\"prio\":true}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "ONB-ERR",
+   "scenario": "No uncaught JavaScript errors in onboarding",
+   "expected": "none",
+   "actual": "",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "ONB-05",
+   "scenario": "All 9 scheme choices persist on the organization and facility and are shown after activation",
+   "expected": "9 codes; org, facility and workspace org carry the code; label shown on dashboard",
+   "actual": "[\"PR:PR/PR\",\"PM:PM/PM\",\"SC03:SC03/SC03\",\"SC04:SC04/SC04\",\"SC05:SC05/SC05\",\"SC06:SC06/SC06\",\"SC07:SC07/SC07\",\"OEM:OEM/OEM\",\"SC09:SC09/SC09\"] | Getting started Workspace Setup Ready Data migration Not Started Business activation First Action Available  Scheme: SC0",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "ONB-05-ERR",
+   "scenario": "No uncaught JavaScript errors across nine registrations",
+   "expected": "none",
+   "actual": "",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "ACT-01",
+   "scenario": "Activation is three separate dimensions; Setup Ready is not First Value",
+   "expected": "After finish: Setup Ready / Not Started / First Action Available for every path",
+   "actual": "{\"existing\":[\"Setup Ready\",\"Not Started\",\"First Action Available\"],\"new\":[\"Setup Ready\",\"Not Started\",\"First Action Available\"],\"connect\":[\"Setup Ready\",\"Not Started\",\"First Action Available\"]}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "ONB-06",
+   "scenario": "All 3 onboarding paths reach First Value with a recorded outcome (actor, org, time, source task)",
+   "expected": "existing: renewal recorded; new: scope + prep tasks; connect: evidence reviewed + response; outcome once",
+   "actual": "{\"existing\":{\"b\":\"First Value Achieved\",\"what\":\"Renewal request recorded for expired certificate HC-DEMO-EXP-001\",\"prep\":0,\"audit\":1,\"again\":1},\"new\":{\"b\":\"First Value Achieved\",\"what\":\"Scheme and scope confirmed; preparation tasks assigned (no submission)\",\"prep\":3,\"audit\":1,\"again\":1},\"connect\":{\"b\":\"First Value Achieved\",\"what\":\"Evidence reviewed and response prepared (nothing shared)\",\"prep\":0",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "ACT-02",
+   "scenario": "Connect path requires evidence review before the response; nothing is shared",
+   "expected": "response needs review; no grant created",
+   "actual": "Evidence reviewed and response prepared (nothing shared)",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "ACT-ERR",
+   "scenario": "No uncaught JavaScript errors in activation paths",
+   "expected": "none",
+   "actual": "{\"existing\":0,\"new\":0,\"connect\":0}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOC-01",
+   "scenario": "Six sample company documents can be registered individually or in bulk",
+   "expected": "1 individually, then all 6 without duplicates",
+   "actual": "{\"one\":1,\"total\":6,\"max\":6}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOC-02",
+   "scenario": "Duplicated documents and duplicated rows are detected",
+   "expected": "second identical file refused; second identical row flagged",
+   "actual": "{\"u1\":7,\"u2\":7,\"err\":\"cert-a-copy.txt: Duplicate of cert-a.txt — not staged again.\",\"dupRows\":[\"\",\"Duplicate of staged row ROW-6\"]}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOC-03",
+   "scenario": "Unknown classification cannot silently become a certificate",
+   "expected": "no candidate created (\"choose the document type first\"); an Unclassified row cannot be verified",
+   "actual": "{\"d3\":{\"cls\":\"unknown\",\"row\":false,\"err\":\"Choose the document type first. Unknown documents stay in “classification required”.\"},\"d3b\":{\"status\":\"Needs review\",\"issues\":[\"Unsupported type\"]}}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOC-11",
+   "scenario": "PDF intake shows the exact Mode C message; extraction method is from the enumeration",
+   "expected": "exact message; method none",
+   "actual": "Document received as a demo candidate. Automated extraction unavailable. Manual review required. / none",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOC-05",
+   "scenario": "Invalid calendar dates are rejected",
+   "expected": "row issue + Invalid Date status",
+   "actual": "{\"issues\":[\"Date must be a real calendar date (YYYY-MM-DD)\"],\"date\":\"invalid\"}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOC-06",
+   "scenario": "Reviewer corrections invalidate stale verification",
+   "expected": "Verified → Needs review, reviewer cleared",
+   "actual": "{\"s1\":\"Verified for import\",\"s2\":\"Needs review\",\"by\":null,\"sig\":\"\"}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOC-10",
+   "scenario": "XLSX import uses the PR #1 parser: deflated workbook read, Excel serial dates converted, formulas never evaluated; macro, corrupt and fake files refused",
+   "expected": "3 rows staged (xlsx parse), expiry 2027-12-31, formula cell empty; macro/corrupt/fake rejected",
+   "actual": "{\"xrows\":[[\"Ingredient\",\"XLSX Palm Oil (fictional)\",\"\"],[\"Certificate\",\"XLSX Coconut Certificate (fictional)\",\"2027-12-31\"],[\"Ingredient\",\"\",\"\"]],\"mac\":\"Extraction failed: XLSX_MACRO_REFUSED: Workbook contains macros (vbaProject.bin). Macro-enabled files are not accepted.\",\"nz\":\"Read failed — manual review\",\"fake\":\"fake.xlsx: Not a valid XLSX workbook.\",\"unit\":{\"stored\":\"Stored Salt\",\"macro\":\"XLSX",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "SEC-02",
+   "scenario": "Unsupported and malformed uploads fail safely with an explanation",
+   "expected": "5/5 refused with a reason; nothing staged",
+   "actual": "[{\"f\":\"x.exe\",\"refused\":true,\"err\":\"x.exe: Unsupported file type: .exe (PDF, PNG, JPG, TXT, CSV,\"},{\"f\":\"fake.pdf\",\"refused\":true,\"err\":\"fake.pdf: Not a valid PDF file.\"},{\"f\":\"empty.txt\",\"refused\":true,\"err\":\"empty.txt: The file is empty.\"},{\"f\":\"big.txt\",\"refused\":true,\"err\":\"big.txt: File is larger than 5 MB.\"},{\"f\":\"png.png\",\"refused\":true,\"err\":\"png.png: Not a valid PNG file.\"}]",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOC-07",
+   "scenario": "Review shows information origin and editing controls in sections A–E",
+   "expected": "A,B,C,D,E; origin; edit/reclassify/match/confirm/reject/defer",
+   "actual": "{\"secs\":[\"A\",\"B\",\"C\",\"D\",\"E\"],\"origin\":true,\"edit\":42,\"actions\":true}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOC-08",
+   "scenario": "Import candidates do not become approved evidence automatically",
+   "expected": "0 published, 0 new documents, 0 verified evidence",
+   "actual": "{\"published\":0,\"docs\":0,\"evidence\":0}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOC-12",
+   "scenario": "Defer and reject keep the row out of the record without approving it",
+   "expected": "Deferred, Excluded",
+   "actual": "[\"Deferred\",\"Excluded\"]",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOC-ERR",
+   "scenario": "No uncaught JavaScript errors in intake",
+   "expected": "none",
+   "actual": "",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOC-09",
+   "scenario": "CSV import remains functional",
+   "expected": "2 rows staged for review",
+   "actual": "[\"Needs review:CSV Sugar\",\"Needs review:CSV Cert\"]",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOC-04",
+   "scenario": "Expired certificates are identified",
+   "expected": "Expired date status",
+   "actual": "{\"s\":\"expired\",\"row\":false}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "CERT-01",
+   "scenario": "Certificate table separates Document | Stated expiry | Date status | Evidence review | Issuer/scope | Next action and never says \"Valid\"",
+   "expected": "separate columns; expired + Not Assessed; no \"Valid\"",
+   "actual": "[\"Document\",\"Stated expiry\",\"Date status\",\"Evidence review\",\"Issuer / scope\",\"Next action\"] [[\"expired\",\"Not Assessed\",\"Verification required\"]]",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "CERT-02",
+   "scenario": "“Expiring soon” window is configurable (30/60/90), audited, and every count uses it",
+   "expected": "30: within/within · 60: soon/within · 90: soon/soon",
+   "actual": "{\"out\":[[30,\"within\",\"within\"],[60,\"soon\",\"within\"],[90,\"soon\",\"soon\"]],\"audit\":4}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "CERT-03",
+   "scenario": "Certificate detail shows date, evidence and issuer/scope separately, next action and history, with the not-authenticity disclaimer",
+   "expected": "detail panel; disclaimer; next action",
+   "actual": "Certificate detail Supplier halal certificate · Coconut Cream (fictional) Certificate number HC-DEMO-EXP-001 Issuer Not captured — verification required Supplier Fictional supplier Stated expiry 2026-",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "CERT-04",
+   "scenario": "An expired date caps evidence at Insufficient Evidence even when every dimension is verified; a mismatch is recorded; history keeps both reviews",
+   "expected": "Insufficient Evidence ×2; Mismatch found; 2 reviews",
+   "actual": "{\"a\":\"Insufficient Evidence\",\"b\":\"Insufficient Evidence\",\"scope\":\"Mismatch found\",\"hist\":2}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "CERT-05",
+   "scenario": "Only HE/QA of the buyer can record a certificate review",
+   "expected": "supplier denied",
+   "actual": "{\"sup\":true,\"can\":false}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "CERT-06",
+   "scenario": "An expired linked certificate offers “Request renewal” that opens the request form with the certificate pre-selected",
+   "expected": "tab request, SP-101 selected, renewal notice",
+   "actual": "{\"label\":\"Replacement required — request renewal\",\"tab\":\"request\",\"sel\":\"SP-101\",\"notice\":true}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "CERT-ERR",
+   "scenario": "No uncaught JavaScript errors in certificate paths",
+   "expected": "none",
+   "actual": "",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "AUTH-01",
+   "scenario": "Buyer A data is not visible to Buyer B (requests, certificates, work items)",
+   "expected": "hidden",
+   "actual": "{\"seen\":false,\"certs\":0,\"work\":false}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "AUTH-02",
+   "scenario": "Supplier cannot view Buyer-private BOM/SKU (dashboard, certificates, request, setup, assistant)",
+   "expected": "no SKU text; bom.private denied; assistant refuses",
+   "actual": "{\"leak\":[],\"can\":false,\"guide\":\"Product impact is private to each buyer and is not shown to suppliers.\"}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "AUTH-03",
+   "scenario": "Unauthorized user (QA) cannot publish",
+   "expected": "not Published; record.publish denied",
+   "actual": "{\"status\":\"Verified for import\",\"can\":false}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "AUTH-04",
+   "scenario": "Organization switching cannot bypass membership",
+   "expected": "forced BUY-A context as supplier user: no work, no certificates, actions denied",
+   "actual": "{\"work\":0,\"certs\":0,\"create\":false,\"review\":false,\"dash\":true}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "AUTH-05",
+   "scenario": "Revoked Grant blocks new Delivery and is explained as a blocker",
+   "expected": "no delivery; Grant Revoked; \"Permission revoked\" blocker",
+   "actual": "{\"del\":0,\"status\":\"Grant Revoked\",\"blockers\":[\"Permission revoked\"]}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "CN-01",
+   "scenario": "Connect workflow follows the required approval sequence (no early delivery/closure; QA before HE)",
+   "expected": "early actions refused; closure after QA",
+   "actual": "{\"early\":\"Requested\",\"seq\":[\"REQUEST_CREATED\",\"DENIED\",\"SUPPLIER_RESPONDED\",\"SYNTHETIC_EXTRACTION\",\"SOURCE_QA_APPROVED\",\"GRANT_APPROVED\",\"DELIVERED\",\"MAPPING_VALIDATED\",\"BUYER_RECEIVED\",\"QA_EFFECTIVENESS_VERIFIED\",\"HE_INTERNAL_CLOSED\"]}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "CN-04",
+   "scenario": "Closed request projects as Completed with every step done, section tabs, related records and audit-based activity",
+   "expected": "Completed; 8 done chips; ≥7 activity entries; Overview tab",
+   "actual": "{\"cat\":\"Completed\",\"done\":8,\"tabs\":[\"Overview\",\"Impact\",\"Review\"],\"act\":10,\"txt\":\"\"}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "CN-02",
+   "scenario": "BOM revision reopens dependent review",
+   "expected": "Mapping Review Required (or unchanged if the closed request has no SKU link)",
+   "actual": "{\"status\":\"Mapping Review Required\",\"sku\":\"SKU-A01\",\"dels\":true,\"revs\":true}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "CN-03",
+   "scenario": "Existing evidence and decision history are retained",
+   "expected": "deliveries and reviews kept; audit grows",
+   "actual": "{\"status\":\"Mapping Review Required\",\"sku\":\"SKU-A01\",\"dels\":true,\"revs\":true}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "INV-01",
+   "scenario": "Supplier invites a buyer; only the buyer HE/Procurement can accept; acceptance creates a relationship but no grant",
+   "expected": "invited; duplicate refused; QA denied; accepted; relationship active; grants unchanged",
+   "actual": "{\"id\":true,\"dup\":true,\"qaDenied\":true,\"accepted\":\"Accepted\",\"rel\":true,\"grants\":true,\"audit\":[\"RELATIONSHIP_ACCEPTED\",\"RELATIONSHIP_INVITED\"]}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "INV-02",
+   "scenario": "Revoking a relationship blocks new deliveries and keeps history",
+   "expected": "no delivery; \"Recipient not authorized\" blocker; history entry",
+   "actual": "{\"del\":0,\"blockers\":[\"Recipient not authorized (business relationship inactive)\"],\"hist\":1}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "AUTH-ERR",
+   "scenario": "No uncaught JavaScript errors in authorization and Connect paths",
+   "expected": "none",
+   "actual": "",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOM-01",
+   "scenario": "Stale approval and duplicate publish are denied; one authoritative record",
+   "expected": "stale → Needs review; published once",
+   "actual": "{\"stale\":\"Needs review\",\"published\":\"Published\",\"n1\":1,\"n2\":1,\"dupAudit\":true}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOM-02",
+   "scenario": "Existing stored data loads unchanged after reload (additive fields only, no destructive migration)",
+   "expected": "same counts",
+   "actual": "{\"req\":0,\"docs\":0,\"ing\":5} → {\"req\":0,\"docs\":0,\"ing\":5}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "AI-05",
+   "scenario": "AI project conversations persist across reload and stay inside their organization",
+   "expected": "question kept for BUY-A only",
+   "actual": "true",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "DOM-ERR",
+   "scenario": "No uncaught JavaScript errors in integrity paths",
+   "expected": "none",
+   "actual": "",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "TASK-01",
+   "scenario": "Task is generated from a source record (expired certificate → work item linked to the document)",
+   "expected": "CERT:DOC:<id> item",
+   "actual": "[\"CERT:DOC:DOC-00374F172FD1\",\"FIRST:TASK-2C7E0E0E5244\"]",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "TASK-02",
+   "scenario": "Duplicate imports do not create duplicate Tasks",
+   "expected": "same count, unique ids",
+   "actual": "{\"a\":3,\"b\":3,\"unique\":true}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "TASK-05",
+   "scenario": "Dashboard priority links to the correct workflow",
+   "expected": "Top = first action or the expired certificate; Start opens it",
+   "actual": "{\"top\":{\"id\":\"CERT:DOC:DOC-00374F172FD1\",\"kind\":\"cert\"},\"opened\":{\"tab\":\"certificates\",\"sel\":\"DOC:DOC-00374F172FD1\",\"scrolled\":false}}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "TASK-03",
+   "scenario": "Completing a Task updates the authoritative record (document) and the work item",
+   "expected": "document renewal requested; outcome; item done",
+   "actual": "{\"doc\":\"Renewal requested (fictional) — awaiting new certificate\",\"outcome\":true,\"item\":\"done\",\"ev\":\"Review Required\"}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "TASK-04",
+   "scenario": "Task completion does not imply halal approval",
+   "expected": "evidence not \"Evidence Verified\"; status not valid/approved",
+   "actual": "{\"doc\":\"Renewal requested (fictional) — awaiting new certificate\",\"outcome\":true,\"item\":\"done\",\"ev\":\"Review Required\"}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "TASK-06",
+   "scenario": "Ranking is deterministic: critical blocker → overdue → high → due-dated → other",
+   "expected": "bad ec both orders",
+   "actual": "{\"r1\":\"badec\",\"r2\":\"badec\"}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "TASK-07",
+   "scenario": "Dashboard KPI equals the filtered list it opens; certificate and SKU counts are separate; alerts come from data",
+   "expected": "Certificates requiring attention = filter count; SKU count separate; Expired alert present",
+   "actual": "{\"k\":{\"apps\":5,\"openReq\":0,\"capa\":3,\"certAttention\":1,\"affectedSku\":3,\"expired\":1,\"soon\":0},\"kpiTxt\":[\"Active applications 5\",\"Open requests 0\",\"Open CAPA 3\",\"Certificates requiring attention 1 3 SKU affected\"],\"att\":1,\"alerts\":[\"1 Expired certificates\",\"3 CAPA still open\",\"5 Application readiness incomplete\"]}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "TASK-ERR",
+   "scenario": "No uncaught JavaScript errors in task paths",
+   "expected": "none",
+   "actual": "",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "CAPA-01",
+   "scenario": "CAPA has 7 steps with severity, assignee and due date; invalid dates rejected; history kept",
+   "expected": "7 steps; bad date refused; Major/farah/2027-01-15",
+   "actual": "{\"steps\":7,\"badDate\":true,\"due\":\"2027-01-15\",\"sev\":\"Major\",\"who\":\"farah\",\"hist\":1}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "CAPA-02",
+   "scenario": "CAPA cannot be closed before QA verification",
+   "expected": "still Impact Review / QA Review Pending",
+   "actual": "Impact Review",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "CAPA-ERR",
+   "scenario": "No uncaught JavaScript errors in CAPA",
+   "expected": "none",
+   "actual": "",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "AI-01",
+   "scenario": "Guidance only uses the acting organization’s records",
+   "expected": "no BUY-A request or SKU in BUY-B answers",
+   "actual": "{\"leak\":[],\"skuLeak\":false}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "AI-02",
+   "scenario": "Multiple conversations remain separated by project",
+   "expected": "question stored only in its project",
+   "actual": "{\"inOther\":false,\"inFirst\":true}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "AI-03",
+   "scenario": "In-page guidance explains the blocker and the next action, labelled simulated",
+   "expected": "Answer + Why + Escalation; SIMULATED label",
+   "actual": "Answer: Supplier review pending  Why: Supplier QA must review and approve the evidence.  Supporting record: REQ-1  Escalation: A person with the right role must review and approve. MERANTI does not ma",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "AI-04",
+   "scenario": "Assistant never claims official certification approval",
+   "expected": "no approval claims across 18 questions; escalation note present",
+   "actual": "{\"claims\":false,\"esc\":true,\"n\":18}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "AI-ERR",
+   "scenario": "No uncaught JavaScript errors in assistant paths",
+   "expected": "none",
+   "actual": "",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "UX-01",
+   "scenario": "Core paths work at 360/390/768/1024/1280/1440 px without page overflow; mobile menu collapses, opens and closes after navigation",
+   "expected": "overflow ≤ 0 everywhere; menu toggle works < 760 px",
+   "actual": "[{\"w\":360,\"over\":{\"home\":0,\"certificates\":0,\"request\":0,\"auditboard\":0,\"setup\":0},\"menuHidden\":true,\"menuOpen\":true,\"closedAfterNav\":true,\"errs\":0},{\"w\":390,\"over\":{\"home\":0,\"certificates\":0,\"request\":0,\"auditboard\":0,\"setup\":0},\"menuHidden\":true,\"menuOpen\":true,\"closedAfterNav\":true,\"errs\":0},{\"w\":768,\"over\":{\"home\":0,\"certificates\":0,\"request\":0,\"auditboard\":0,\"setup\":0},\"errs\":0},{\"w\":1024,\"ove",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "REG-01",
+   "scenario": "All existing Halal OS screens remain navigable from the menu (Buyer HE)",
+   "expected": "every menu entry opens its view",
+   "actual": "{\"home\":true,\"work\":true,\"inbox\":true,\"apps\":true,\"schemes\":true,\"records\":true,\"certificates\":true,\"renewals\":true,\"ihcs\":true,\"auditboard\":true,\"training\":true,\"impact\":true,\"review\":true,\"governance\":true,\"reports\":true,\"regulations\":true,\"request\":true,\"onboarding\":true,\"reviewinbox\":true,\"connected\":true,\"importhistory\":true,\"assistant\":true,\"agentprojects\":true,\"setup\":true,\"approvals\":true,",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "UX-02",
+   "scenario": "English, Bahasa Melayu (draft) and Japanese navigation remain functional",
+   "expected": "html lang en/ms/ja; menus translated; every view opens",
+   "actual": "{\"en\":{\"lang\":\"en\",\"nav\":\"Home|Halal Operations|MERANTI Connect\",\"ok\":true},\"ms\":{\"lang\":\"ms\",\"nav\":\"Utama|Operasi Halal|MERANTI Connect\",\"ok\":true},\"ja\":{\"lang\":\"ja\",\"nav\":\"ホーム|ハラール業務|MERANTI Connect\",\"ok\":true}}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "I18N-02",
+   "scenario": "Switching language keeps entered form values",
+   "expected": "SP-102 still selected",
+   "actual": "SP-102",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "I18N-01",
+   "scenario": "Bahasa Melayu coverage auditor runs and reports untranslated strings (Malay is a draft, not verified)",
+   "expected": "auditor counts missing strings; navigation fully translated",
+   "actual": "dictionary 1300 entries; 1 strings fall back to English on core screens (see v010-i18n-ms-missing.json)",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "UX-04",
+   "scenario": "Dialogs take focus, keep Tab inside and close with Escape",
+   "expected": "focus in dialog; Escape closes",
+   "actual": "{\"inModal\":true,\"closed\":true}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "UX-03",
+   "scenario": "axe-core WCAG 2.2 A/AA: no serious or critical findings on the new v0.10.0 screens",
+   "expected": "0",
+   "actual": "0 violations on 8 screens",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "REG-03",
+   "scenario": "No uncaught JavaScript errors in core user journeys (whole v0.10.0 suite)",
+   "expected": "none",
+   "actual": "",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "SCN-A",
+   "scenario": "Scenario A — New SME: register → purpose → sample data → first task shown → first task completed, using visible buttons",
+   "expected": "First Value Achieved",
+   "actual": "{\"prio\":\"Today's priority\\nReview 2 imported record(s)\\nPriority\\nMedium\\nDue\\nNot set\\nOwner\\nQ\",\"b\":\"First Value Achieved\",\"outcome\":\"Scheme and scope confirmed; preparation tasks assigned (no submission)\",\"errs\":0}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "SCN-B",
+   "scenario": "Scenario B — Expired certificate: alert → filtered list → affected SKU → renewal request with context → new evidence → review → record updated",
+   "expected": "Closed; date within; evidence verified for internal use",
+   "actual": "{\"list\":{\"f\":\"expired\",\"rows\":[\"SP-101\"]},\"status\":\"Closed\",\"date\":\"within\",\"ev\":\"Evidence Verified for Internal Use\",\"errs\":0}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "SCN-C",
+   "scenario": "Scenario C — Supplier QA sees the request, reviews the certificate, grants permission and can read recipient, item, version and scope",
+   "expected": "grant table with recipient, document/version, scope, expiry, A→B≠B→C note",
+   "actual": "Request detail · Approved for Next Step REQ-1 · Halal Certificate · Vanilla Flavouring Overview Evidence Permission Delivery Waiting for Distributor Operations ",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "SCN-D",
+   "scenario": "Scenario D — Distributor: no grant → delivery refused and logged; with grant → delivered within scope; history visible",
+   "expected": "refused then 1 delivery; DELIVERED in activity",
+   "actual": "{\"noGrant\":{\"d\":0,\"denied\":true},\"ok\":{\"d\":1,\"hist\":[\"REQUEST_CREATED\",\"SUPPLIER_RESPONDED\",\"SOURCE_QA_APPROVED\",\"DENIED\",\"GRANT_APPROVED\",\"DELIVERED\"]}}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "SCN-E",
+   "scenario": "Scenario E — Buyer receives, maps, assesses; QA verifies; HE closes internally; history shows the order",
+   "expected": "Closed; QA_VERIFIED before closure",
+   "actual": "{\"status\":\"Closed\",\"order\":true,\"evs\":[\"REQUEST_CREATED\",\"SUPPLIER_RESPONDED\",\"SOURCE_QA_APPROVED\",\"GRANT_APPROVED\",\"DELIVERED\",\"MAPPING_VALIDATED\",\"BUYER_RECEIVED\",\"QA_EFFECTIVENESS_VERIFIED\",\"HE_INTERNAL_CLOSED\"]}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "SCN-F",
+   "scenario": "Scenario F — the Connect flow and every menu screen operate in English, Bahasa Melayu and Japanese",
+   "expected": "Closed in all three; no errors",
+   "actual": "{\"en\":{\"status\":\"Closed\",\"lang\":\"en\",\"errs\":0},\"ms\":{\"status\":\"Closed\",\"lang\":\"ms\",\"errs\":0},\"ja\":{\"status\":\"Closed\",\"lang\":\"ja\",\"errs\":0}}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  },
+  {
+   "id": "SCN-G",
+   "scenario": "Scenario G — required field, invalid date, duplicate, expired certificate, permission denied, revoked grant, invalid file, back navigation and interrupted onboarding are all explained and recoverable without data loss",
+   "expected": "all 9 true",
+   "actual": "{\"required\":true,\"back\":true,\"interrupted\":true,\"invalidFile\":true,\"invalidDate\":true,\"duplicate\":true,\"expired\":true,\"denied\":true,\"revoked\":true}",
+   "result": "PASS",
+   "environment": "Chromium (Playwright) · Node v22.24.0 · linux",
+   "commit": "81a7dc3+uncommitted",
+   "date": "2026-12-28T07:43:13.042Z"
+  }
+ ]
+}

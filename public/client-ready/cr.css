@@ -1,0 +1,6 @@
+/* MERANTI client-ready stabilization (R2): small additions on the Modern Light v2 tokens. */
+.cr-formats{margin:10px 0;padding:10px 12px;border:1px solid var(--line,#dfe6e1);border-radius:10px;background:var(--surface-2,#f7f9f7);font-size:13px;line-height:1.55}
+.cr-formats b{font-weight:600}
+.cr-disabled-reason{margin:6px 0 10px;color:var(--muted,#5d6f66)}
+.toast.cr-toast-error{border-left:4px solid #b42318;background:#fff5f4;color:#7a1a12}
+.cr-build-chip{font-size:11px;color:var(--muted,#5d6f66)}

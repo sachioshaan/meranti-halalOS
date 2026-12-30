@@ -1,0 +1,44 @@
+{
+  "name": "meranti-demo-095",
+  "private": true,
+  "version": "0.9.5",
+  "type": "module",
+  "description": "MERANTI Ver 0.9.5 demo (synthetic data) behind a password gate",
+  "dependencies": {
+    "@vercel/functions": "^3.12.1"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1"
+  },
+  "scripts": {
+    "serve": "node tests/serve.mjs 8096",
+    "test:gate": "node tests/middleware.test.mjs",
+    "test:regression": "node tests/demo.e2e.mjs",
+    "test:v010": "node tests/v010.e2e.mjs",
+    "test:onboarding": "node --test onboarding-studio/tests/*.test.js",
+    "report:onboarding": "node onboarding-studio/scripts/run-tests.mjs --e2e",
+    "test:studio": "node tests/studio-flow.e2e.mjs",
+    "test:m309": "node tests/m309.e2e.mjs",
+    "test:modern-light": "node tests/modern-light.e2e.mjs",
+    "test:modern-light-v2": "node tests/modern-light-v2.e2e.mjs",
+    "screens:modern-light": "node tests/ml-screens.mjs",
+    "test:restore-core": "node tests/restore-core.e2e.mjs",
+    "screens:restore-core": "node tests/rs-screens.mjs",
+    "test:assistant": "node tests/assistant.e2e.mjs",
+    "screens:assistant": "node tests/as-screens.mjs",
+    "test:assistant-fix": "node tests/assistant-fix.e2e.mjs",
+    "test:hdi-parsers": "node --test tests/hdi-parsers.test.mjs",
+    "test:m1211": "node tests/m1211.e2e.mjs",
+    "test:extension": "node tests/extension.e2e.mjs",
+    "test:client-ready": "node tests/client-ready.e2e.mjs",
+    "screens:client-ready": "node tests/cr-screens.mjs",
+    "test:experience": "node tests/experience.e2e.mjs",
+    "screens:experience": "node tests/cx-screens.mjs",
+    "test:journeys": "node tests/journeys.e2e.mjs",
+    "test:completion": "node tests/completion.e2e.mjs",
+    "test:v26": "node tests/v26.e2e.mjs",
+    "test:v27": "node tests/v27.e2e.mjs",
+    "screens:v23": "node tests/v23-screens.mjs",
+    "audit:overrides": "node tools/override-inventory.mjs"
+  }
+}

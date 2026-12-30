@@ -1,0 +1,49 @@
+
+> meranti-demo-095@0.9.5 test:gate
+> node tests/middleware.test.mjs
+
+PASS OPEN-01 no DEMO_PASSWORD → demo served without a password page
+PASS OPEN-02 open mode: /__login sets no cookie and returns to "/" (1124 means nothing)
+PASS OPEN-03 open mode: build info served, no secrets
+[meranti-gate] configuration error: DEMO_COOKIE_SECRET missing or shorter than 32 characters
+PASS SEC-01c DEMO_PASSWORD set but DEMO_COOKIE_SECRET missing → 503, no default secret
+[meranti-gate] configuration error: DEMO_COOKIE_SECRET missing or shorter than 32 characters
+PASS SEC-01d too-short secret → 503 even with the right password
+[meranti-gate] configuration error: DEMO_COOKIE_SECRET missing or shorter than 32 characters
+PASS SEC-01f configuration page names variables but never prints values
+PASS no session → login page (not the demo), no-store
+[meranti-gate] login failed
+PASS former hard-coded fallback 1124 rejected
+[meranti-gate] login failed
+PASS wrong password → 401, no cookie
+PASS correct password → 303 to fixed "/" + HttpOnly Secure SameSite=Lax cookie with explicit Max-Age
+PASS session cookie is a signed token, not the password or a password hash
+PASS valid session → passes through to static file
+PASS direct access to a protected asset without session → login page
+PASS path tricks still hit the gate
+PASS tampered signature → denied
+PASS tampered expiry → denied
+PASS forged cookie → denied
+PASS session valid before expiry
+PASS expired session (12 h + 1 s) → re-authentication required
+PASS rotating DEMO_PASSWORD revokes existing sessions
+PASS rotating DEMO_COOKIE_SECRET revokes existing sessions
+PASS legacy 0.9.5 cookie is no longer accepted
+PASS build info only for authenticated visitors, no secrets
+PASS build info without session → login page
+PASS logout clears the session cookie (Max-Age=0) and redirects to "/"
+[meranti-gate] login failed
+[meranti-gate] login failed
+[meranti-gate] login failed
+[meranti-gate] login failed
+[meranti-gate] login failed
+[meranti-gate] login rate-limited
+PASS repeated failures → 429 rate limit (even with the right password) for that client
+PASS other clients are not blocked
+PASS malformed (JSON) login body → 400
+PASS oversized login body → 413
+PASS no open redirect: "next" parameters are ignored
+PASS GET /__login → redirect to "/" (no login over GET)
+PASS no hard-coded fallback password or salt remains in middleware.js
+PASS client source contains no access password / cookie secret / env lookups
+RESULT 33 / 33

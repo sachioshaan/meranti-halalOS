@@ -1,0 +1,218 @@
+{
+  "format": "meranti-hdi-samples",
+  "version": 1,
+  "notice": "All companies, people, suppliers, certificates and identifiers are fictional. Synthetic demonstration data only.",
+  "scenarios": {
+    "A": "Historical food manufacturing application (Nusantara Foods)",
+    "B": "Renewal with deliberate differences from A",
+    "C": "Incomplete historical application",
+    "D": "Duplicate import: upload scenario A again",
+    "E": "Another organization's application (Harbor Foods)",
+    "invalid": "Invalid, unsupported and unsafe files"
+  },
+  "files": [
+    {
+      "scenario": "A",
+      "path": "samples/hdi/A/Previous_Halal_Application.pdf",
+      "name": "Previous_Halal_Application.pdf",
+      "bytes": 1451,
+      "sha256": "ebdfcab1528d85820bdf32a1523a33e175a5d95fa7e7506c42a5bbde3394bde2",
+      "description": "Text-based PDF: application header (page 1) and declared products (page 2)",
+      "expected": {
+        "appRef": "DEMO-HIST-NF-2022-0187",
+        "scheme": "PR",
+        "submitted": "2022-03-14",
+        "pages": 2
+      }
+    },
+    {
+      "scenario": "A",
+      "path": "samples/hdi/A/Raw_Material_List.xlsx",
+      "name": "Raw_Material_List.xlsx",
+      "bytes": 5172,
+      "sha256": "c25046d969cf60c8f893281a853d1bae3c60677ce89057459c67c11ad68e8311",
+      "description": "XLSX: 5 raw materials \u2014 exact match, possible match, new, supplier conflict, expired certificate",
+      "expected": {
+        "ingredients": 5
+      }
+    },
+    {
+      "scenario": "A",
+      "path": "samples/hdi/A/Product_SKU_List.xlsx",
+      "name": "Product_SKU_List.xlsx",
+      "bytes": 4970,
+      "sha256": "b82706c0d0d740f719d0b0a6350f379cf43ce32754ab2c5d35ebce0b74b930ce",
+      "description": "XLSX: product SKU list (2 existing SKUs, 1 new)",
+      "expected": {
+        "products": 3
+      }
+    },
+    {
+      "scenario": "A",
+      "path": "samples/hdi/A/BOM_Formulation.xlsx",
+      "name": "BOM_Formulation.xlsx",
+      "bytes": 5040,
+      "sha256": "92f3c87d55813a0d2fecb584c640680574c5a6fc0da436fc3427b88c22f847bf",
+      "description": "XLSX: BOM lines per SKU",
+      "expected": {
+        "bomSkus": 3
+      }
+    },
+    {
+      "scenario": "A",
+      "path": "samples/hdi/A/Supplier_List.xlsx",
+      "name": "Supplier_List.xlsx",
+      "bytes": 5050,
+      "sha256": "7bfb0733ce35ee4ad185f4442c9b9ac23072a1ad53a7cdde1e17346d9e0c0340",
+      "description": "XLSX: supplier list \u2014 names a different supplier for Cane Sugar (cross-document conflict)",
+      "expected": {
+        "conflicts": [
+          "Cane Sugar"
+        ]
+      }
+    },
+    {
+      "scenario": "A",
+      "path": "samples/hdi/A/Halal_Certificates.pdf",
+      "name": "Halal_Certificates.pdf",
+      "bytes": 928,
+      "sha256": "f4786be75967fc2e6f8e798e70ec06d0b57bf7a4e2a9b3b66ea3517d1e77cf8c",
+      "description": "Text-based PDF: certificate register (two certificates already expired)",
+      "expected": {
+        "certificates": 4,
+        "expired": [
+          "HC-DEMO-SUG-21",
+          "HC-DEMO-WF-22"
+        ]
+      }
+    },
+    {
+      "scenario": "B",
+      "path": "samples/hdi/B/Renewal_Application.json",
+      "name": "Renewal_Application.json",
+      "bytes": 1772,
+      "sha256": "74cd7afb4e863bc970884296e7ade1ce657f49d41bb3a6692d3cdc34a750af4f",
+      "description": "Structured JSON export (format meranti-historical-export v1): renewal header, products, BOM v2, certificates",
+      "expected": {
+        "appRef": "DEMO-RENEW-NF-2024-0311",
+        "type": "Renewal"
+      }
+    },
+    {
+      "scenario": "B",
+      "path": "samples/hdi/B/Renewal_Raw_Materials.csv",
+      "name": "Renewal_Raw_Materials.csv",
+      "bytes": 435,
+      "sha256": "ec5ad87b6341392d3220d81c9eadd36843a95cdcaf72a0fa2b14f6804fbf0d52",
+      "description": "CSV: renewal raw materials \u2014 new Pandan Extract, Coconut Cream supplier changed, Cane Sugar removed, expired wafer certificate",
+      "expected": {
+        "ingredients": 4
+      }
+    },
+    {
+      "scenario": "C",
+      "path": "samples/hdi/C/Incomplete_Application.csv",
+      "name": "Incomplete_Application.csv",
+      "bytes": 255,
+      "sha256": "1f0e617416d3e2aed4e0965d3f6406e3d272871d5bae4bd9b6098e81e7a0c5ed",
+      "description": "CSV key/value: facility missing, impossible submission date (31/02), status unknown",
+      "expected": {
+        "missing": [
+          "facility"
+        ],
+        "invalid": [
+          "submitted"
+        ]
+      }
+    },
+    {
+      "scenario": "C",
+      "path": "samples/hdi/C/Incomplete_Raw_Materials.csv",
+      "name": "Incomplete_Raw_Materials.csv",
+      "bytes": 220,
+      "sha256": "96e2b0c2f201dbe1872c52130860b99b09efb302d627b00919172e4c945b43cb",
+      "description": "CSV: missing certificate number, unknown manufacturer, missing expiry",
+      "expected": {
+        "ingredients": 3
+      }
+    },
+    {
+      "scenario": "C",
+      "path": "samples/hdi/C/Incomplete_BOM.csv",
+      "name": "Incomplete_BOM.csv",
+      "bytes": 61,
+      "sha256": "febfd903d1cfa217c5efd35576235d8cdf990c24e83e8ba57e1fa9308c34d994",
+      "description": "CSV: BOM for SKU-Z99, which is not mapped to any known product",
+      "expected": {
+        "unmappedSku": "SKU-Z99"
+      }
+    },
+    {
+      "scenario": "E",
+      "path": "samples/hdi/E/Other_Company_Application.pdf",
+      "name": "Other_Company_Application.pdf",
+      "bytes": 975,
+      "sha256": "298883afb1924e9fc69d2e2a8f9be24204b4d36f182daa3c1ebaab07a7f0f39e",
+      "description": "Text-based PDF belonging to a different fictional company (Harbor Foods)",
+      "expected": {
+        "company": "Harbor Foods Sdn. Bhd."
+      }
+    },
+    {
+      "scenario": "invalid",
+      "path": "samples/hdi/invalid/Corrupted_Workbook.xlsx",
+      "name": "Corrupted_Workbook.xlsx",
+      "bytes": 2485,
+      "sha256": "c407fe03632c7556e3240b9c714a2d669a4053d3ac2638df0f3dcc868e69b39b",
+      "description": "Truncated XLSX (must be reported as damaged, never crash)",
+      "expected": {
+        "status": "Invalid"
+      }
+    },
+    {
+      "scenario": "invalid",
+      "path": "samples/hdi/invalid/Empty.csv",
+      "name": "Empty.csv",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "description": "Empty file",
+      "expected": {
+        "status": "Empty"
+      }
+    },
+    {
+      "scenario": "invalid",
+      "path": "samples/hdi/invalid/Scanned_Certificate.png",
+      "name": "Scanned_Certificate.png",
+      "bytes": 49,
+      "sha256": "987c39f47f3c4f9f37e8bc8561602af9a49a2a29e193cd2d50b7e0b942517655",
+      "description": "Image (needs OCR, which is not implemented) \u2014 reported as unsupported",
+      "expected": {
+        "status": "Unsupported"
+      }
+    },
+    {
+      "scenario": "invalid",
+      "path": "samples/hdi/invalid/Unsafe_Content.csv",
+      "name": "Unsafe_Content.csv",
+      "bytes": 186,
+      "sha256": "a14cffb2888dceefbf23c2f1eaefc88c5f8ded96d5ac150aee1fb441f6cf1b76",
+      "description": "Markup and a formula in cells \u2014 shown as plain text, never executed or evaluated",
+      "expected": {
+        "status": "Extracted",
+        "warnings": 1
+      }
+    },
+    {
+      "scenario": "invalid",
+      "path": "samples/hdi/invalid/Scanned_No_Text.pdf",
+      "name": "Scanned_No_Text.pdf",
+      "bytes": 642,
+      "sha256": "496a4c7e8db3a1078560aa1ff8ef0e88b2b616826b335960549345463ee6d67f",
+      "description": "PDF without a text layer \u2014 reported as needing OCR (unsupported)",
+      "expected": {
+        "status": "Unsupported"
+      }
+    }
+  ]
+}

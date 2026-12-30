@@ -1,0 +1,48 @@
+PASS AST-001 MERANTI Assistant is reachable from the existing AI Assistant group; AI Assistant projects entry kept — {"tab":"assistant","link":true,"agent":true,"cards":["Retrieve","Renew","Apply","Sync"]}
+PASS AST-002 each of the four cards starts its own working workflow (stepper shown); cancelling changes no business record — retrieve:true,renew:true,apply:true,sync:true
+PASS SEC-001 another organization’s historical record is neither listed nor selectable (direct call denied and audited) — {"step":2,"ref":null,"audit":"DENIED"}
+PASS RET-001 a historical synthetic application is retrieved from the simulated MYeHALAL source and previewed with provenance — {"step":4}
+PASS RET-002 existing master data is matched and reused (SKUs, ingredient, organization flagged as possible match, never auto-confirmed) — {"step":4,"exact":["SKU-A01","SKU-A03","Vanilla Ingredient"],"possible":["BUY-A","Natural Vanilla Flavouring"],"conflict":["FAC-A1","HC-DEMO-VAN-23"],"dup":["Vanilla Ingredient"],"newr":["DEMO-MYE-HIST-2023-0412","SKU-A09","Cane Sugar","DEMO-SAN-2023"],"missing":["Wafer Flour Blend","DEMO-MYE-HIST-2023-0412"],"prov":true}
+PASS RET-003 duplicate rows in the source are detected and skipped; unknown values stay unknown — {"dup":["Vanilla Ingredient"],"missing":["Wafer Flour Blend","DEMO-MYE-HIST-2023-0412"]}
+PASS RET-004 conflicts need an authorized decision: Procurement cannot resolve, review cannot be confirmed while items are open, QA/HE resolution recorded — {"proc":null,"conf":{"step":5,"review":true,"fac":"Keep MERANTI value and record the source value as a remark"}}
+PASS SEC-004 a decision changed after the review makes the review stale; publication is refused until the review is confirmed again — {"denied":true,"stale":true}
+PASS SEC-002 QA can verify staged rows but cannot publish them or the application record (Halal Executive only) — {"appDenied":true,"rowAfterQA":"Verified for import"}
+PASS RET-005 controlled publication: eligible rows go through the existing Review Inbox (verify → publish, unverified masters), then the HE publishes one historical application record — {"st":{"job":"IMPORT-29","rows":["Ingredient:Natural Vanilla Flavouring:Needs review","Ingredient:Cane Sugar:Needs review","Certificate:Facility sanitation certificate:Needs review"],"again":"IMPORT-29","ingBefore":4},"pub":{"app":"APP-2501","stage":"Historical record (imported)","ext":"External status unverified — source states: Certified (historical record, simulated)","filing":null,"prov":"DEMO-MYE-HIST-2023-0412","skus":["SKU-A01","SKU-A03"],"remark":"Facility address: Lot 12, Jalan Demo 3, Shah Alam (fictional) | Historical record from the simulated MYeHALAL fixture. Decision date not available in the source.","rows":["Published","Published","Published"],"ings":["Natural Vanilla Flavouring:Unverified","Cane Sugar:Unverified"]}}
+PASS RET-007 repeated retrieval is idempotent: the record is recognised as already retrieved and the published ingredient is matched, not staged again — {"same":true,"appItem":"Duplicate candidate / Already retrieved — reuse APP-2501","cane":"Exact match"}
+PASS RET-006 the published application opens in existing Application Management; the Assistant store holds only workflow records — {"tab":"apps","h":"Vanilla Beverage Range","inList":true,"store":["sessions","jobs","seq"]}
+PASS REN-001 a filed/retrieved application initialises a renewal comparison — {"sid":"AST-0007","unchanged":7,"sup":["Cane Sugar"],"bom":["SKU-A03 (v1 → v1)"],"exp":["Facility sanitation certificate"],"cert":["Vanilla Flavouring Halal Certificate"],"removed":["SKU-A09"]}
+PASS REN-002 previous vs current comparison classifies unchanged, modified and removed items — {"sid":"AST-0007","unchanged":7,"sup":["Cane Sugar"],"bom":["SKU-A03 (v1 → v1)"],"exp":["Facility sanitation certificate"],"cert":["Vanilla Flavouring Halal Certificate"],"removed":["SKU-A09"]}
+PASS REN-003 the changed supplier is detected (Cane Sugar: former supplier → current supplier) — ["Cane Sugar"]
+PASS REN-004 the BOM revision is detected (SKU-A03 formulation changed) — ["SKU-A03 (v1 → v1)"]
+PASS REN-005 expired evidence without a current replacement is detected — ["Facility sanitation certificate"]
+PASS REN-006 the renewal draft reuses unchanged SKUs, creates linked tasks without invented due dates, and still needs readiness + the company approval workflow — {"ren":{"id":"APP-2502","type":"Renewal","parent":"APP-2501","skus":["SKU-A01","SKU-A03"],"tasks":7,"taskApp":7,"dup":1},"enf":{"blocked":true,"blockers":6,"tpl":2}}
+PASS REN-007 the previous application is not modified by the renewal workflow
+PASS APP-003 all nine scheme families are selectable and use the existing scheme registry — PR,PM,SC03,SC04,SC05,SC06,SC07,OEM,SC09
+PASS UX-005 invalid input is refused with a message and the workflow stays recoverable; the corrected input continues — {"err":{"stay":1,"toast":"Enter the intended application name."},"step2":2}
+PASS UX-004 an in-progress workflow is saved and resumes at the same step with its selections after a reload — {"step":2,"skus":["SKU-A02"],"checked":" SKU-A02 · Vanilla Dessert"}
+PASS APP-004 missing information is listed before the draft is created (derived from the existing readiness rules) — 6
+PASS APP-001 a new application draft is created end to end in the canonical store — {"id":"APP-2503","type":"New","stage":"Draft","skus":["SKU-A02"],"ings":["I-A2"],"prov":"MERANTI Assistant · Apply","inApps":true}
+PASS APP-002 existing master data is reused by reference (SKU → BOM → ingredient I-A2), nothing copied — {"id":"APP-2503","type":"New","stage":"Draft","skus":["SKU-A02"],"ings":["I-A2"],"prov":"MERANTI Assistant · Apply","inApps":true}
+PASS APP-005 simulated field mapping shows value, source, mapping and validation status; app-owned fields are corrected into the application, master-owned fields cannot be edited from the preview — {"map":{"reg":"Manual input required","fac":"Mapped","f":"Missing","src":true,"label":true,"masterTry":"Nusantara Foods"},"corr":{"val":"None (demo)","v":2,"stage":"Preparing","st":"Mapped"}}
+PASS APP-006 the draft continues in Application Management with its history — {"tab":"apps","h":"Vanilla Snack Line","hist":["SAVED","CREATED"]}
+PASS SYN-001 simulated MYeHALAL reconciliation: matched, conflicting facility, external-only, MERANTI-only and a failed malformed row — {"id":"SYNC-0001","types":["APP-2409:Matched","APP-2410:Conflict","DEMO-MYE-APP-7777:External simulation only","(no identifier):Failed","APP-2408:MERANTI only","APP-2409-L:MERANTI only","APP-2410-L:MERANTI only","APP-2501:MERANTI only","APP-2502:MERANTI only","APP-2503:MERANTI only"],"label":true}
+PASS SYN-002 simulated MyHALALINGREDIENTS reconciliation: matched, different (older) version and missing reference — {"id":"SYNC-0002","types":["I-A1:Matched","I-A2:Different version","I-IMP-43:Matched","Glucose Syrup:Missing reference","I-IMP-40:MERANTI only"],"label":true}
+PASS SYN-003 simulated e-Cert reconciliation: matched certificate, superseded version and an unmapped certificate — {"id":"SYNC-0003","types":["SP-101:Matched","SP-102:Different version","DEMO-ECERT-9001:Mapping required"],"label":true}
+PASS SYN-004 discrepancies show both the MERANTI and the simulated external value — ["HC-DEMO-COCO-26 · exp 2027-08-31 · v1 ≠ HC-DEMO-COCO-27 · exp 2028-08-31 · Active (simulated) — supersedes HC-DEMO-COCO-26","— ≠ DEMO-ECERT-9001 · exp 2027-01-31"]
+PASS SYN-005 only QA/HE resolve discrepancies; resolution creates a follow-up task or defers, and never overwrites MERANTI records — {"procOpen":"Open","r1":"Resolved / Follow-up task TASK-SYNC-ecert-Certificate-SP-102-Different-version-HC-DEMO-COCO-27-e","r2":"Deferred","done":true,"untouched":true,"task":true}
+PASS SYN-006 repeating a reconciliation creates a new history entry but no duplicate tasks or staged rows; earlier resolutions are carried over — {"carried":2,"tasks":true,"drafts":true,"jobs":2}
+PASS SYN-007 reconciliation history records job id, organization, system, scope, actor, time, counts and versions; resolutions are audited — {"rows":4,"fields":true,"audit":true,"integ":true}
+PASS SEC-003 direct function calls are guarded: supplier user, forged organization context (session of another org) and an inactive membership are all refused without mutation — {"supNav":false,"supStart":true,"forged":null,"inactive":false,"apps":true,"jobs":true}
+PASS SEC-005 no request leaves the demo host during all Assistant workflows (no external transfer)
+PASS UX-001 Sync workflow completes in English — Completed
+PASS UX-002 Sync workflow completes in Bahasa Melayu — Completed
+PASS UX-003 Sync workflow completes in Japanese — Completed
+PASS REG-001 Core Halal OS Applications still open (full restore-core suite run separately)
+PASS REG-002 MERANTI Connect request creation still works
+PASS REG-003 Data onboarding still opens
+PASS REG-004 the company approval template is unchanged and Assistant drafts cannot be decided before submission — {"tpl":"QA review → Halal Executive approval","canDecide":false}
+PASS REG-005 pre-existing applications are unchanged and earlier audit events are still present — {"appsKept":true,"auditKept":true}
+PASS REG-006 existing AI Assistant projects still open next to MERANTI Assistant
+PASS UX-006 the workflow completes at 390 px without page-level horizontal overflow (wide tables scroll inside their card) — {"over0":0,"over1":0,"done":"Completed"}
+PASS AS-00 no page errors
+RESULT 47 / 47

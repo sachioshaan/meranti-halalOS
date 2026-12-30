@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>MERANTI Connector PoC</title><link rel="stylesheet" href="sidepanel.css"></head>
+<body>
+<header><b>MERANTI Connector PoC</b><span class="sim">SIMULATED · mock portal only</span></header>
+<p class="note">Load an approved transfer package exported from MERANTI (Browser Connector Demo → “Download transfer package”). Only fields approved in MERANTI can be filled, and only after you confirm here. Nothing is submitted.</p>
+<section><label for="pkg">1. Transfer package (JSON)</label><input id="pkg" type="file" accept="application/json,.json"><div id="pkg-status" role="status"></div></section>
+<section><label for="tab">2. Mock portal tab</label><div class="row"><select id="tab"></select><button id="refresh" type="button">Refresh</button></div><button id="read" type="button" disabled>Read the form and preview</button></section>
+<section id="preview-sec" hidden><h2>3. Preview</h2><div id="preview"></div><label class="chk"><input id="confirm" type="checkbox"> I confirm the transfer of the selected fields to the mock form</label><button id="fill" type="button" disabled>Fill selected fields</button></section>
+<section id="result-sec" hidden><h2>4. Result (re-read and verified)</h2><div id="result"></div></section>
+<script src="fieldmaps.js"></script><script src="adapter.js"></script><script src="sidepanel.js"></script>
+</body>
+</html>

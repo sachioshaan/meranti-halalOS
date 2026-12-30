@@ -1,0 +1,78 @@
+{
+  "format": "meranti-historical-export",
+  "version": 1,
+  "notice": "SYNTHETIC DEMO DOCUMENT - fictional data, not an official record",
+  "application": {
+    "applicationReference": "DEMO-RENEW-NF-2024-0311",
+    "companyName": "Nusantara Foods Sdn. Bhd.",
+    "registrationNo": "DEMO-SSM-000123",
+    "facility": "FAC-A1",
+    "facilityAddress": "Fictional address",
+    "scheme": "PR",
+    "type": "Renewal",
+    "title": "Vanilla Beverage Range - renewal 2024",
+    "submitted": "2024-03-01",
+    "decided": null,
+    "status": "Submitted (as stated in this export)"
+  },
+  "products": [
+    {
+      "sku": "SKU-A01",
+      "name": "Vanilla Oat Drink"
+    },
+    {
+      "sku": "SKU-A03",
+      "name": "Vanilla Beverage"
+    },
+    {
+      "sku": "SKU-A07",
+      "name": "Coconut Vanilla Latte"
+    }
+  ],
+  "bom": [
+    {
+      "sku": "SKU-A01",
+      "version": 2,
+      "ingredients": [
+        "Vanilla Ingredient"
+      ]
+    },
+    {
+      "sku": "SKU-A03",
+      "version": 2,
+      "ingredients": [
+        "Vanilla Ingredient",
+        "Pandan Extract"
+      ]
+    },
+    {
+      "sku": "SKU-A07",
+      "version": 2,
+      "ingredients": [
+        "Coconut Cream",
+        "Vanilla Ingredient",
+        "Wafer Flour Blend"
+      ]
+    }
+  ],
+  "certificates": [
+    {
+      "certificateNo": "HC-DEMO-VAN-26",
+      "holder": "Evergreen Ingredients",
+      "product": "Vanilla Flavouring",
+      "expiry": "2027-09-30"
+    },
+    {
+      "certificateNo": "HC-DEMO-WF-22",
+      "holder": "Tanjung Mills (fictional)",
+      "product": "Wafer Flour Blend",
+      "expiry": "2023-12-31"
+    },
+    {
+      "certificateNo": "HC-DEMO-PAN-24",
+      "holder": "Meridian Distribution",
+      "product": "Pandan Extract",
+      "expiry": "2026-12-31"
+    }
+  ]
+}
